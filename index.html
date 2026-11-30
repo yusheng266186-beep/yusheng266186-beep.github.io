@@ -424,6 +424,7 @@
             <h3 id="modelAdmin-title" tabindex="-1">黄金分析模型后台</h3>
             <button class="model-admin-button" id="modelAdmin-logout" type="button" hidden>退出后台</button>
           </div>
+          <p class="model-admin-note" id="modelAdmin-live-provider" hidden></p>
           <form id="modelAdmin-login" class="model-admin-login" method="post">
             <label for="modelAdmin-code">动态验证码</label>
             <p id="modelAdmin-codeHint">输入验证器中「AURUM 黄金分析后台」的 6 位验证码。</p>
@@ -436,7 +437,7 @@
           <div id="modelAdmin-workspace" class="model-admin-workspace" hidden>
             <div class="model-admin-current">
               <div class="model-admin-section-head">
-                <h4>生产配置</h4>
+                <h4>旧接口配置</h4>
                 <button class="model-admin-button" type="button" id="modelAdmin-reload">回读云端</button>
               </div>
               <dl class="model-admin-receipt" id="modelAdmin-receipt" hidden>
@@ -448,7 +449,7 @@
             </div>
             <div id="modelAdmin-configuration" hidden>
               <form id="modelAdmin-selection" class="model-admin-configuration" aria-labelledby="modelAdmin-selectionTitle" method="post">
-                <h4 id="modelAdmin-selectionTitle">切换模型</h4>
+                <h4 id="modelAdmin-selectionTitle">设置旧接口模型</h4>
                 <div class="model-admin-fields">
                   <div class="model-select" id="modelAdmin-provider" data-label="服务"></div>
                   <div class="model-select" id="modelAdmin-model" data-label="模型"></div>
@@ -457,9 +458,9 @@
                 </div>
                 <div class="model-admin-actions">
                   <button class="model-admin-button" type="button" id="modelAdmin-test">测试连通</button>
-                  <button class="model-admin-button model-admin-primary" type="submit" id="modelAdmin-save">保存并切换</button>
+                  <button class="model-admin-button model-admin-primary" type="submit" id="modelAdmin-save">保存旧接口配置</button>
                 </div>
-                <p class="model-admin-note">下一轮符合调度条件的新闻审阅会使用已保存的配置。</p>
+                <p class="model-admin-note">此设置不影响线上 Dot 新闻研判。</p>
               </form>
               <div class="model-admin-quota" id="modelAdmin-quota" role="region" aria-labelledby="modelAdmin-quotaTitle" hidden>
                 <div class="model-admin-section-head">

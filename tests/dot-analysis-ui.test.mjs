@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const ui=readFileSync(new URL('../assets/analysis-ui.js',import.meta.url),'utf8');
+const ids=new Map(),element=id=>{if(!ids.has(id))ids.set(id,{textContent:'',innerHTML:'',hidden:false,open:false,value:'0',max:'1',min:'0',style:{setProperty(){}},addEventListener(){},dispatchEvent(){},contains(){return false;}});return ids.get(id);};
+const facts=[{id:'P-CLOSE',kind:'price',label:'收盘',publishedAt:'2026-11-30'},{id:'P-RETURN20',kind:'price',label:'窗口走势',publishedAt:'2026-11-30'}];
+const desk={ready:true,inputKey:'test',price:{origin:'2026-11-30',close:800},sourceTimes:{news:'2026-11-30T00:00:00Z'},reading:{supportive:[],opposing:[],tension:'方向待核实',position:'确认收盘',structure:'已闭市'},facts,checklist:[],gaps:[],levels:[{id:'upper',label:'上沿',threshold:801,invalidation:800,reason:'以收盘检验'}],intelligenceView:{stats:{reviewed:0}}};
+const mode='公开新闻入库后提交 Dot 审阅，校验通过后随数据更新发布';
+const receipt=(provider,model,text)=>({provider,model,status:'ready',toolsRegistered:0,generatedAt:'2026-11-30T06:32:46Z',headline:text,interpretations:[{text,evidenceIds:['P-CLOSE']}],questions:[{text:'原文是否一致？',evidenceIds:['P-RETURN20']}]});
+test('Dot production displays verified Dot text; stale legacy narration never gets Dot attribution',()=>{
+ const document={getElementById:element,addEventListener(){},querySelectorAll(){return[];}};
+ const w={AurumAnalysis:{build:()=>desk,hash:JSON.stringify,safeUrl:()=>''},AurumAnalysisNotes:{reconcile:()=>[]},AurumResearchIntelligence:{compatible:(_d,n)=>!!n,overlay:d=>d},addEventListener(){}};
+ vm.runInNewContext(ui,{window:w,document,localStorage:{},structuredClone,Event:class{},console});
+ const live=w.AurumAnalysisUI;
+ assert.equal(live.providerStatus(),'结构化研究引擎');
+ live.render({analysisDesk:{aiPolicy:{mode},narration:receipt('workbuddy-account','deepseek-v4.1-flash','旧接口内容')}});
+ assert.match(element('analysisAIMode').textContent,/等待新分析/);
+ assert.doesNotMatch(element('analysisInterpretations').innerHTML,/旧接口内容/);
+ assert.match(element('modelAdmin-live-provider').textContent,/Dot 负责/);
+ live.render({analysisDesk:{aiPolicy:{mode},narration:receipt('dot','dot','这是验收通过的 Dot 分析')}});
+ assert.equal(element('analysisAIMode').textContent,'Dot');
+ assert.match(element('analysisInterpretations').innerHTML,/这是验收通过的 Dot 分析/);
+ assert.match(element('analysisAINote').textContent,/Dot 已核对/);
+ assert.match(live.advice('analysis').title,/ · Dot$/);
+ assert.equal(live.providerStatus(),'Dot · 新闻研判');
+});
