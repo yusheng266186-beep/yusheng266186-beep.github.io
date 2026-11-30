@@ -19,6 +19,7 @@ const errors = {
   AUTH_REPLAY: '这组验证码已使用，请等验证器换码。',
   AUTH_RATE_LIMIT: '尝试次数过多，请稍等一分钟再登录。',
   AUTH_NOT_CONFIGURED: '云端验证码服务暂不可用。',
+  LIVE_ROUTING_REQUIRED: '后台已更新，请刷新页面后重试。',
   REVISION_CONFLICT: '云端配置已更新，请回读后重新选择。',
   MODEL_NOT_CONFIGURED: '所选服务当前没有可用凭据。',
   MODEL_AUTH_FAILED: '模型或账号的授权失败。',
@@ -81,7 +82,7 @@ function leave(focus = shouldRestoreFocus()) {
   credentials = state = undefined;
   clearTimeout(expiry);
   try { sessionStorage.removeItem(storageKey); } catch {}
-  for (const id of ['workspace', 'logout', 'configuration', 'receipt']) $(id).hidden = true;
+  for (const id of ['workspace', 'logout', 'configuration', 'receipt', 'route-note']) $(id).hidden = true;
   for (const picker of Object.values(pickers)) picker.setOptions([]);
   for (const id of ['active-model', 'active-provider', 'active-account', 'quota-account', 'quota-windows', 'quota-updated']) $(id).replaceChildren();
   $('login').hidden = false;
@@ -183,6 +184,7 @@ function renderEfforts(value) {
 function renderModels(selection = {}) {
   const provider = state.providers.find(row => row.id === pickers.provider.value);
   const hasAccounts = provider?.id === 'openai-codex';
+  $('model').hidden = $('effort').hidden = provider?.id === 'dot';
   pickers.model.setOptions((provider?.models || []).map(row => option(row.id, row.name)), selection.model || provider?.defaultModel);
   renderEfforts(selection.effort);
   $('account').hidden = !hasAccounts;
@@ -193,6 +195,16 @@ function renderModels(selection = {}) {
 }
 
 function render() {
+  const supported = state.liveRouting === 1;
+  $('route-note').hidden = false;
+  $('route-note').textContent = supported
+    ? '采集任务下一轮读取配置。新分析发布之前，页面会标明正在等待；历史结果保留原署名。'
+    : '云端切换接口尚未更新。线上仍按上方状态运行，暂不能在此切换。';
+  if (!supported) {
+    $('configuration').hidden = $('receipt').hidden = true;
+    syncButtons();
+    return;
+  }
   const {selection, updatedAt} = state.active;
   const provider = state.providers.find(row => row.id === selection.provider);
   const model = provider?.models.find(row => row.id === selection.model);
@@ -217,7 +229,9 @@ function lock(locked) {
 
 function syncButtons() {
   const ready = state && validSelection(selection());
-  $('test').disabled = $('save').disabled = busy || !ready;
+  $('save').disabled = busy || !state?.liveRouting || !ready;
+  $('test').disabled = $('save').disabled || pickers.provider.value === 'dot';
+  $('test').hidden = pickers.provider.value === 'dot';
   $('calibrate').disabled = busy || selectedAccount()?.status !== 'ready';
 }
 
@@ -308,7 +322,7 @@ $('calibrate').addEventListener('click', () => {
 });
 $('test').addEventListener('click', () => {
   const selected = selection();
-  if (!state || !validSelection(selected)) return;
+  if (state?.liveRouting !== 1 || selected.provider === 'dot' || !validSelection(selected)) return;
   action('正在发送模型测试…', async () => {
     const result = await request('test', {selection: selected});
     return '连通测试通过 · ' + result.model + ' / ' + result.reasoningEffort + ' · ' + (result.latencyMs / 1000).toFixed(1) + ' 秒';
@@ -317,11 +331,11 @@ $('test').addEventListener('click', () => {
 $('selection').addEventListener('submit', event => {
   event.preventDefault();
   const selected = selection();
-  if (!state || !validSelection(selected)) return;
+  if (state?.liveRouting !== 1 || !validSelection(selected)) return;
   action('正在保存生产配置…', async () => {
-    state.active = await request('switch', {expectedRevision: state.active.revision, selection: selected});
+    state.active = await request('switch', {liveRouting: 1, expectedRevision: state.active.revision, selection: selected});
     render();
-    return '切换已保存。';
+    return '切换已保存，等待下一轮采集确认。';
   });
 });
 

@@ -77,6 +77,8 @@ jobs:
           AURUM_REVIEW_BACKLOG: ${{ github.event_name == 'workflow_dispatch' && inputs.review_backlog || false }}
           FORCE_ANALYSIS_AI: ${{ inputs.force_analysis_ai || false }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          AURUM_MODEL_ENDPOINT: ${{ secrets.AURUM_MODEL_ENDPOINT }}
+          AURUM_MODEL_RUNNER_KEY: ${{ secrets.AURUM_MODEL_RUNNER_KEY }}
           AURUM_DOT_MODE: 'production'
           AURUM_DOT_SIGNAL_PR: '36'
         run: node scripts/run-update-service.mjs

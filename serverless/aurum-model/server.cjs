@@ -25,10 +25,9 @@ const accounts = createControl({
     await accounts.run(key, job);
   }
 });
-const defaults = {
-  provider: 'openai-codex', model: 'gpt-6.1-terra', effort: 'max',
-  accountId: env.AURUM_DEFAULT_ACCOUNT_ID
-};
+const dotSelection = Object.freeze({provider: 'dot', model: 'dot', effort: 'managed'});
+const liveSelection = record => record.liveRouting === 1 ? record.selection : dotSelection;
+const route = record => ({schema: 1, revision: record.revision, provider: liveSelection(record).provider});
 const probePrompt = {
   system: '只输出 JSON 对象，字段 value 是整数。计算 37 乘 19。禁止 Markdown 和代码围栏。',
   input: {task: '37×19'}, outputFormat: 'html'
@@ -71,9 +70,16 @@ async function current() {
     if (await store.get(revisionKey(mid))) low = mid;
     else high = mid;
   }
-  return low ? (await store.get(revisionKey(low))).value : {revision: 0, selection: defaults, updatedAt: null};
+  return low ? (await store.get(revisionKey(low))).value : {revision: 0, selection: dotSelection, updatedAt: null};
 }
 
+function isDotSelection(selection) {
+  if (selection?.provider !== 'dot') return false;
+  if (Object.keys(selection).length !== 3 || selection.model !== 'dot' || selection.effort !== 'managed') {
+    throw problem('MODEL_SELECTION_INVALID');
+  }
+  return true;
+}
 async function resolveGeneration(selection) {
   if (!object(selection) || Object.keys(selection).some(key => !['provider', 'model', 'effort', 'accountId'].includes(key)) ||
       ['provider', 'model', 'effort'].some(key => typeof selection[key] !== 'string') || selection.provider === 'openai-chatgpt' || selection.effort === 'ultra') {
@@ -111,7 +117,10 @@ async function state() {
       id, name, efforts: Object.fromEntries(Object.entries(efforts).filter(([key]) => key !== 'ultra'))
     }))
   }));
-  return {active, providers, accounts: pool.accounts, accountRevision: pool.revision};
+  return {liveRouting: 1, active: {...active, selection: liveSelection(active), updatedAt: active.liveRouting === 1 ? active.updatedAt : null},
+    providers: [{id: 'dot', label: 'Dot', configured: true, defaultModel: 'dot',
+      models: [{id: 'dot', name: 'Dot 新闻研判', efforts: {managed: '由 Dot 管理'}}]}, ...providers],
+    accounts: pool.accounts, accountRevision: pool.revision};
 }
 
 async function handle(req, res) {
@@ -123,7 +132,7 @@ async function handle(req, res) {
   }
   const path = new URL(req.url, 'http://localhost').pathname;
   const accountId = /^\/admin\/accounts\/([a-f0-9]{32})\/quota$/.exec(path)?.[1];
-  const readOnly = ['/admin/state', '/runner/config'].includes(path);
+  const readOnly = ['/admin/state', '/runner/config', '/runner/route'].includes(path);
   if (!readOnly && !accountId && !['/admin/session', '/admin/logout', '/admin/switch', '/admin/test', '/runner/research'].includes(path)) {
     return send(res, 404, {error: 'NOT_FOUND'});
   }
@@ -161,25 +170,29 @@ async function handle(req, res) {
     if (!account) throw problem('CODEX_ACCOUNT_NOT_FOUND', 404);
     return send(res, 200, {account, accountRevision: pool.revision});
   }
+  if (path === '/runner/route') return send(res, 200, route(await current()));
   if (path === '/runner/config') {
-    const {revision, selection} = await current();
-    return send(res, 200, {...modelInfo(await resolveGeneration(selection)), revision});
+    const saved = await current(), selection = liveSelection(saved);
+    if (selection.provider === 'dot') throw problem('MODEL_DOT_ASYNC', 409);
+    return send(res, 200, {...modelInfo(await resolveGeneration(selection)), revision: saved.revision});
   }
 
   const disconnected = new AbortController();
   res.once('close', () => disconnected.abort());
   const body = await json(req);
   if (path === '/admin/switch') {
+    if (body.liveRouting !== 1) throw problem('LIVE_ROUTING_REQUIRED', 409);
     if (!Number.isSafeInteger(body.expectedRevision) || body.expectedRevision < 0) throw problem('INVALID_REVISION');
-    await resolveGeneration(body.selection);
+    if (!isDotSelection(body.selection)) await resolveGeneration(body.selection);
     if (body.expectedRevision !== (await current()).revision) throw problem('REVISION_CONFLICT', 409);
-    const next = {revision: body.expectedRevision + 1, selection: body.selection, updatedAt: new Date().toISOString()};
+    const next = {liveRouting: 1, revision: body.expectedRevision + 1, selection: body.selection, updatedAt: new Date().toISOString()};
     if (!await store.create(revisionKey(next.revision), next)) throw problem('REVISION_CONFLICT', 409);
     return send(res, 200, next);
   }
   const deadline = AbortSignal.timeout(runner ? 260_000 : 66_000);
   const signal = AbortSignal.any([disconnected.signal, deadline]);
   if (path === '/admin/test') {
+    if (isDotSelection(body.selection)) throw problem('MODEL_DOT_ASYNC', 409);
     const generation = await resolveGeneration(body.selection);
     const started = Date.now(), response = await complete(probePrompt, generation, signal, true);
     let result;
@@ -189,10 +202,11 @@ async function handle(req, res) {
   }
   if (!object(body.input) || !Array.isArray(body.input.evidence) || !body.input.evidence.length || body.input.evidence.length > 60) throw problem('EVIDENCE_INVALID');
   const {SYSTEM, BULK_SYSTEM} = await import('./research-prompt.mjs');
-  const {selection, revision} = await current();
-  if (body.expectedRevision !== undefined && body.expectedRevision !== revision) throw problem('MODEL_REVISION_CONFLICT', 409);
+  const saved = await current(), {revision} = saved, selection = liveSelection(saved);
+  if (selection.provider === 'dot') throw problem('MODEL_DOT_ASYNC', 409);
+  if (body.expectedRevision !== revision || body.expectedProvider !== selection.provider) throw problem('MODEL_REVISION_CONFLICT', 409);
   const generation = await resolveGeneration(selection);
-  const system = body.expectedRevision === undefined ? SYSTEM : BULK_SYSTEM;
+  const system = body.bulk === true ? BULK_SYSTEM : SYSTEM;
   let response;
   try {
     response = await complete({system, input: body.input, outputFormat: 'html'}, generation, signal);
@@ -200,6 +214,7 @@ async function handle(req, res) {
     if (deadline.aborted) throw problem('MODEL_UPSTREAM_TIMEOUT', 504);
     throw error;
   }
+  if ((await current()).revision !== revision) throw problem('MODEL_REVISION_CONFLICT', 409);
   if (typeof response.output !== 'string' || !response.output.trim() || response.output.length > 160_000) throw problem('MODEL_INCOMPLETE', 502);
   const usage = Object.fromEntries(['input', 'output', 'thinking'].map(key => [key, Number(response.usage?.[key]) || 0]));
   return send(res, 200, {...modelInfo(generation), revision, output: response.output, usage});

@@ -25,3 +25,17 @@ test('Dot production displays verified Dot text; stale legacy narration never ge
  assert.match(live.advice('analysis').title,/ · Dot$/);
  assert.equal(live.providerStatus(),'Dot · 新闻研判');
 });
+
+test('changing the published route suppresses the previous service until the matching revision publishes',()=>{
+ const document={getElementById:element,addEventListener(){},querySelectorAll(){return[];}};
+ const w={AurumAnalysis:{build:()=>desk,hash:JSON.stringify,safeUrl:()=>''},AurumAnalysisNotes:{reconcile:()=>[]},AurumResearchIntelligence:{compatible:(_d,n)=>!!n,overlay:d=>d},addEventListener(){}};
+ vm.runInNewContext(ui,{window:w,document,localStorage:{},structuredClone,Event:class{},console});
+ const live=w.AurumAnalysisUI;
+ const route={provider:'workbuddy-account',revision:7,status:'verified'};
+ const n={...receipt('dot','dot','前一轮分析'),configRevision:6};
+ live.render({analysisDesk:{aiPolicy:{liveRoute:route},narration:n}});
+ assert.doesNotMatch(element('analysisInterpretations').innerHTML,/前一轮分析/);
+ assert.match(element('modelAdmin-live-provider').textContent,/DeepSeek/);
+ live.render({analysisDesk:{aiPolicy:{liveRoute:route},narration:{...receipt(route.provider,'deepseek-v4.1-flash','当前服务的新内容'),configRevision:7}}});
+ assert.match(element('analysisInterpretations').innerHTML,/当前服务的新内容/);
+});

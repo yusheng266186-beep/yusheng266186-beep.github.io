@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080909"><meta name="color-scheme" content="dark"><meta name="description" content="AURUM 黄金市场档案。观察上海金 AU9999 的真实走势，检验情景假设，记录每一次模拟练习。"><title>AURUM · 黄金市场档案</title><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/fonts.css?v=5.4.0"><link rel="stylesheet" href="assets/styles.css?v=5.4.0"><link rel="stylesheet" href="assets/cinematic.css?v=5.4.0"><link rel="stylesheet" href="assets/layout.css?v=5.4.0"><link rel="stylesheet" href="assets/analysis.css?v=5.4.0"><link rel="stylesheet" href="assets/native-controls.css?v=5.4.0"><link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-variable.woff2" crossorigin><link rel="preload" as="image" href="assets/gold-sculpture-poster.webp" fetchpriority="high"><link rel="stylesheet" href="admin/admin.css?v=4"><script src="assets/control-ui.js?v=5.4.0" type="module"></script><script src="admin/admin.js?v=5" type="module"></script></head><body data-chapter="overview"><a class="skip-link" href="#mainContent">跳到主要内容</a><svg class="icon-sprite" aria-hidden="true">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080909"><meta name="color-scheme" content="dark"><meta name="description" content="AURUM 黄金市场档案。观察上海金 AU9999 的真实走势，检验情景假设，记录每一次模拟练习。"><title>AURUM · 黄金市场档案</title><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/fonts.css?v=5.4.0"><link rel="stylesheet" href="assets/styles.css?v=5.4.0"><link rel="stylesheet" href="assets/cinematic.css?v=5.4.0"><link rel="stylesheet" href="assets/layout.css?v=5.4.0"><link rel="stylesheet" href="assets/analysis.css?v=5.4.0"><link rel="stylesheet" href="assets/native-controls.css?v=5.4.0"><link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-variable.woff2" crossorigin><link rel="preload" as="image" href="assets/gold-sculpture-poster.webp" fetchpriority="high"><link rel="stylesheet" href="admin/admin.css?v=4"><script src="assets/control-ui.js?v=5.4.0" type="module"></script><script src="admin/admin.js?v=6" type="module"></script></head><body data-chapter="overview"><a class="skip-link" href="#mainContent">跳到主要内容</a><svg class="icon-sprite" aria-hidden="true">
       <symbol id="i-grid" viewBox="0 0 24 24">
         <rect x="3" y="3" width="7" height="7" rx="1"></rect>
         <rect x="14" y="3" width="7" height="7" rx="1"></rect>
@@ -437,7 +437,7 @@
           <div id="modelAdmin-workspace" class="model-admin-workspace" hidden>
             <div class="model-admin-current">
               <div class="model-admin-section-head">
-                <h4>旧接口配置</h4>
+                <h4>已保存的线上配置</h4>
                 <button class="model-admin-button" type="button" id="modelAdmin-reload">回读云端</button>
               </div>
               <dl class="model-admin-receipt" id="modelAdmin-receipt" hidden>
@@ -447,9 +447,10 @@
                 <div><dt>更新时间</dt><dd id="modelAdmin-active-time"></dd></div>
               </dl>
             </div>
+            <p class="model-admin-note" id="modelAdmin-route-note" hidden></p>
             <div id="modelAdmin-configuration" hidden>
               <form id="modelAdmin-selection" class="model-admin-configuration" aria-labelledby="modelAdmin-selectionTitle" method="post">
-                <h4 id="modelAdmin-selectionTitle">设置旧接口模型</h4>
+                <h4 id="modelAdmin-selectionTitle">切换线上研判服务</h4>
                 <div class="model-admin-fields">
                   <div class="model-select" id="modelAdmin-provider" data-label="服务"></div>
                   <div class="model-select" id="modelAdmin-model" data-label="模型"></div>
@@ -458,9 +459,8 @@
                 </div>
                 <div class="model-admin-actions">
                   <button class="model-admin-button" type="button" id="modelAdmin-test">测试连通</button>
-                  <button class="model-admin-button model-admin-primary" type="submit" id="modelAdmin-save">保存旧接口配置</button>
+                  <button class="model-admin-button model-admin-primary" type="submit" id="modelAdmin-save">保存并切换</button>
                 </div>
-                <p class="model-admin-note">此设置不影响线上 Dot 新闻研判。</p>
               </form>
               <div class="model-admin-quota" id="modelAdmin-quota" role="region" aria-labelledby="modelAdmin-quotaTitle" hidden>
                 <div class="model-admin-section-head">

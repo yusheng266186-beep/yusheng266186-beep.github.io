@@ -5,13 +5,16 @@ import {drainResearchQueue} from './research-queue.mjs';
 import {VERSION,generateResearch,updateCases,researchInput,readResearchConfig} from './research-agent.mjs';
 import {buildSnapshot} from './news-factor-pipeline.mjs';
 import {addFactFingerprints,batch,isFresh,accept} from './dot-news-pipeline.mjs';
+import {bindLiveResearch} from './live-model-route.mjs';
 import {enrichArticles} from './article-evidence.mjs';
 const require=createRequire(import.meta.url),Analysis=require('../assets/analysis-engine.js'),Intelligence=require('../assets/research-intelligence.js'),json=async file=>{try{return JSON.parse(await readFile(file,'utf8'));}catch{return null;}},save=async(file,data)=>{await writeFile(file+'.tmp',JSON.stringify(data,null,2)+'\n');await rename(file+'.tmp',file);};
 const endpoint=process.env.AURUM_MODEL_ENDPOINT,token=process.env.AURUM_MODEL_RUNNER_KEY;
 const backend=endpoint&&token?{url:endpoint,token}:null;
 const legacyKey=process.env.GITHUB_ACTIONS!=='true'?process.env.AURUM_CODEBUDDY_API_KEY:null;
 const dotMode=process.env.AURUM_DOT_MODE, dotActive=dotMode==='production', dotEnabled=dotActive||dotMode==='shadow';
-const configured=!!(backend||legacyKey)&&!dotActive;
+const liveRoute=JSON.parse(process.env.AURUM_LIVE_ROUTE||'null'), paused=liveRoute?.status==='unavailable';
+const external=liveRoute?.status==='verified'&&liveRoute.provider!=='dot';
+const configured=liveRoute?external&&!!backend:!!(backend||legacyKey)&&!dotActive;
 const [history,news,research,publication,previous,oldUsage]=await Promise.all(['data/market-history.json','data/news.json','data/research-factors.json','data/forecast-publication.json','data/analysis-desk.json','data/analysis-ai-usage.json'].map(json));
 // Retain complete recent days so uncapped daily usage remains accurate beyond 150 attempts.
 const since=new Date(Date.now()+8*3600000-7*86400000).toISOString().slice(0,10),usage={schema:1,attempts:(Array.isArray(oldUsage?.attempts)?oldUsage.attempts:[]).filter(a=>a.day>=since)};
@@ -20,16 +23,21 @@ const old=previous?.intelligence?.version===VERSION?previous.intelligence:{versi
 const articles=desk.ready?await enrichArticles(desk,old,{now,captureNow:Date.now}):old.articles||[];
 now=Date.now();desk=Analysis.build({history,news,research,publication},now);
 const view=Intelligence.current(desk,old,now),work=desk.ready?researchInput(desk,old,articles,now):null;
-const backlogFile=process.env.AURUM_BACKLOG_STATE;
+const backlogFile=!liveRoute||external?process.env.AURUM_BACKLOG_STATE:null;
 let bulk=backlogFile?await json(backlogFile):null;
-if(!dotActive&&backlogFile&&!bulk&&work&&backend){
+if(configured&&!dotActive&&backlogFile&&!bulk&&work&&backend){
  const configuration=await readResearchConfig(backend);
+ if(liveRoute&&configuration.revision!==liveRoute.revision)throw Error('MODEL_REVISION_CONFLICT');
  bulk={runId:process.env.GITHUB_RUN_ID,startedAt:new Date(now).toISOString(),targetIds:work.pendingIds,configuration,
   batchSize:RESEARCH_POLICY.newItemsPerCall,failures:0,attempts:0,status:'running'};
  await save(backlogFile,bulk);
 }
 const bulkOptions=()=>bulk?{targetIds:bulk.targetIds,batchSize:bulk.batchSize}:{};
-const compatible=desk.ready&&Intelligence.compatible(desk,previous?.narration)&&previous?.narration?.protocol===VERSION&&['ready','partial'].includes(previous.narration.status);
+const routeMatches=!liveRoute?true:liveRoute.provider==='dot'
+ ?previous?.narration?.provider==='dot'&&previous?.narration?.model==='dot'&&
+   (liveRoute.revision===null||previous.narration.configRevision===liveRoute.revision)
+ :previous?.narration?.provider===liveRoute.provider&&previous.narration.configRevision===liveRoute.revision;
+const compatible=routeMatches&&desk.ready&&Intelligence.compatible(desk,previous?.narration)&&previous?.narration?.protocol===VERSION&&['ready','partial'].includes(previous.narration.status);
 const selection=decision({desk,previous:compatible?{narration:{...previous.narration,inputKey:desk.inputKey}}:null,usage,now,configured,backlog:work?.backlog||0,force:process.argv.includes('--refresh-ai')});
 const bulkPending=bulk&&work?researchInput(desk,old,articles,now,bulkOptions()).backlog:0;
 const shouldCall=backlogFile?Boolean(bulk&&bulkPending&&configured&&bulk.status!=='blocked'):selection.call;
@@ -50,7 +58,7 @@ if(dotEnabled&&desk.ready&&(!backlogFile||dotActive)){
    if(dotActive){
     intelligence={...intelligence,model:'dot',reviews:{...intelligence.reviews,...result.reviews},
       lastRun:{at:new Date(now).toISOString(),submitted:w.ids.length,accepted:w.ids.length,warnings:[],usage:{input:0,output:0}}};
-    if(result.narration)desk.narration=result.narration;
+    if(result.narration)desk.narration={...result.narration,...(liveRoute?.revision!=null?{configRevision:liveRoute.revision}:{})};
    }
    const ack={key:w.key,mode:dotMode,accepted:w.ids.length,narration:!!result.narration,at:new Date(now).toISOString(),sourceSha:received.sourceSha};
    accepted.push(ack);
@@ -87,7 +95,7 @@ async function checkpoint(queue){
    configuration:bulk.configuration,...(bulk.lastError?{lastError:bulk.lastError}:{})};
  }
  desk.aiPolicy={...RESEARCH_POLICY,model:intelligence.model,toolsRegistered:0,usedToday:usage.attempts.filter(a=>a.day===next.day).length,pendingItems:pending,activeIntervalMinutes:next.intervalMinutes,nextEligibleAt:next.nextEligibleAt,schedulingReason:next.reason,queue,...(progress?{lastBulkReview:progress}:{}),
-  continueImmediately:!!(bulk&&progress?.remaining&&queue.callsMade&&queue.stopReason!=='provider-error'&&progress.status==='running'),mode:dotActive?'公开新闻入库后提交 Dot 审阅，校验通过后随数据更新发布':'每半小时最多研判一次；新增消息留存至下一窗口，复用已核对内容'};
+  ...(liveRoute?{liveRoute}:{}),continueImmediately:!!(bulk&&progress?.remaining&&queue.callsMade&&queue.stopReason!=='provider-error'&&progress.status==='running'),mode:paused?'控制服务未确认，暂停新研判；继续更新行情和新闻':dotActive?'公开新闻入库后提交 Dot 审阅，校验通过后随数据更新发布':'每半小时最多研判一次；新增消息留存至下一窗口，复用已核对内容'};
  await save('data/analysis-desk.json',desk);
 }
 await checkpoint({callsMade:0,attemptedItems:0,completedItems:0,stopReason:'not-required'});
@@ -99,7 +107,7 @@ if(shouldCall&&!dotActive){
    const time=Date.now(),day=new Date(time+8*3600000).toISOString().slice(0,10);
    activeAttempt={day,startedAt:new Date(time).toISOString(),inputKey:desk.inputKey,protocol:VERSION,model:backend?null:Intelligence.MODEL,status:'dispatched',queuedItems:input.workIds.length,...(bulk?{bulkRunId:bulk.runId}:{})};usage.attempts.push(activeAttempt);await save('data/analysis-ai-usage.json',usage);
    if(bulk){bulk.attempts++;await save(backlogFile,bulk);}
-   return generateResearch(desk,{backend,expectedRevision:bulk?.configuration.revision,key:legacyKey,previous:intelligence,articles,now:time,input});
+   return generateResearch(desk,{backend,expectedRevision:liveRoute?.revision??bulk?.configuration.revision,fetchImpl:external?bindLiveResearch(liveRoute,!!bulk):undefined,key:legacyKey,previous:intelligence,articles,now:time,input});
   },
   onResult:async(result,input,queue)=>{
    const {reviews,relations,followUps,...narration}=result;
