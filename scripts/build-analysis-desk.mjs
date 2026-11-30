@@ -62,7 +62,10 @@ if(dotEnabled&&desk.ready&&(!backlogFile||dotActive)){
   }
  }
  const queued=keep.flatMap(w=>w.ids);
- const source=researchInput(desk,intelligence,articles,now,{excludeIds:queued});
+ // Dot reviews the public headline and summary. A fetched article body alone does not invalidate that review.
+ // The existing event fingerprint still changes when the public evidence itself is revised.
+ const reviewedByDot=Object.values(Intelligence.current(desk,intelligence,now).reviews).filter(r=>r.model==='dot').map(r=>r.id);
+ const source=researchInput(desk,intelligence,articles,now,{excludeIds:[...queued,...reviewedByDot]});
  const selected=addFactFingerprints(batch(desk,source),desk);
  if(selected&&keep.length<12&&!keep.some(w=>w.key===selected.key))keep.push(selected);
  if(keep.length||raw.length)await save(qfile,{schema:1,jobs:keep,accepted:accepted.slice(-48)});
