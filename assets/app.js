@@ -1474,7 +1474,7 @@
   function baseDeskForAdvice(){return window.AurumAnalysis?.build({history:state.history,news:state.news,research:state.research,publication:state.publication});}
   function renderDecisionContext() {
     $("modelStatus").innerHTML = '<i></i><b>' +
-      escapeHtml(window.AurumAnalysisUI?.providerStatus()||"结构化研究引擎") +
+      escapeHtml(window.AurumAnalysisUI?.providerStatus?.()||"结构化研究引擎") +
       "</b>";
   }
 
