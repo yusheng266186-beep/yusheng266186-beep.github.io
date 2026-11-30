@@ -1,157 +1,6 @@
 {
   "schema": 1,
-  "jobs": [
-    {
-      "schema": 1,
-      "key": "9f2aef1dff66605432132122140433663f6f916b4bc72c37e6fe1d1953abbdbc",
-      "ids": [
-        "N-6caa9128758e84f4"
-      ],
-      "fingerprints": {
-        "N-6caa9128758e84f4": "0e5c6889c054dcbd"
-      },
-      "input": {
-        "asOf": "2026-11-30T21:01:38.347Z",
-        "anchor": "2026-11-30",
-        "inputKey": "c8685a3a5f8231a0",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-11-30T15:30:00+08:00",
-            "knownAt": "2026-11-30T20:15:02.085Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-11-30T15:30:00+08:00",
-            "knownAt": "2026-11-30T20:15:02.085Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T14:58:01.941Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T14:58:01.941Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-11-27T00:00:00Z",
-            "knownAt": "2026-11-27T19:49:36.282Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-11-27T00:00:00Z",
-            "knownAt": "2026-11-28T02:42:25.212Z",
-            "observedChange": "权益波动代理上升"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-11-27T00:00:00Z",
-            "knownAt": "2026-11-27T19:49:36.282Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-11-27T00:00:00Z",
-            "knownAt": "2026-11-27T19:49:36.282Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-oil",
-            "type": "factor",
-            "factorId": "oil",
-            "label": "WTI 原油",
-            "source": "oil",
-            "publishedAt": "2026-11-24T00:00:00Z",
-            "knownAt": "2026-11-25T20:38:13.956Z",
-            "observedChange": "原油价格下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-11-24T00:00:00Z",
-            "knownAt": "2026-11-30T20:30:45.862Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-11-27T00:00:00Z",
-            "knownAt": "2026-11-27T19:49:36.282Z",
-            "observedChange": "10 年盈亏平衡通胀近似下降"
-          },
-          {
-            "id": "N-6caa9128758e84f4",
-            "type": "event",
-            "label": "Oil Futures Settles Mixed as Market Considers OPEC+ Decision",
-            "summary": "Oil futures settled mixed as the market weighed the implications of OPEC+ delaying to June its policy on 2027 quotas as members continue to discuss output capacity.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-11-30T20:58:00.000Z",
-            "knownAt": "2026-11-30T21:01:36.595Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "4d3619cafd13bdd4",
-          "P-RETURN20": "02ed1bda1e50067c",
-          "F-cny": "3c5e6dd93f37ffd1",
-          "F-usd": "361e30d78e3f1a1b",
-          "F-realRates": "9a398e7cea44d222",
-          "F-risk": "4d411faddfbbf193",
-          "F-nominal2y": "041b43cae62af5d2",
-          "F-yieldCurve": "9dde7f966c9a3058",
-          "F-oil": "750dc696f1771aee",
-          "F-positioning": "8b12f0b68a768ef2",
-          "F-inflation": "d8ed91f05ff69f8c",
-          "N-6caa9128758e84f4": "0e5c6889c054dcbd"
-        }
-      }
-    }
-  ],
+  "jobs": [],
   "accepted": [
     {
       "key": "679108f832cbb16748d1d385fe85a79e2efeb7aad7c70ce02d358b4af9111eb3",
@@ -448,6 +297,14 @@
       "narration": true,
       "at": "2026-11-30T21:00:50.021Z",
       "sourceSha": "29a5afad0d001a568699c9815740ca6a2b57c286"
+    },
+    {
+      "key": "9f2aef1dff66605432132122140433663f6f916b4bc72c37e6fe1d1953abbdbc",
+      "mode": "production",
+      "accepted": 1,
+      "narration": true,
+      "at": "2026-11-30T21:06:38.290Z",
+      "sourceSha": "7ac33cd001aa4eb4779b47e5e6034cdb2c248dac"
     }
   ]
 }
