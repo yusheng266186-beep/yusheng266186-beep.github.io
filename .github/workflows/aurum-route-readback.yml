@@ -38,7 +38,14 @@ jobs:
               else:
                   print('route_response_invalid')
           except urllib.error.HTTPError as exc:
-              print('route_http_'+str(exc.code))
+              code=''
+              try:
+                  value=json.loads(exc.read(4096)).get('error','')
+                  if value in ('MODEL_SERVICE_UNAVAILABLE','COS_UNAVAILABLE','COS_REQUEST_FAILED','COS_CONFIG_REQUIRED','AUTH_REQUIRED','ACCESS_DENIED','STORE_UNAVAILABLE','STORE_READ_FAILED','COS_READ_FAILED','COS_ERROR','CONFIG_NOT_FOUND') or re.fullmatch(r'(COS|STORE)_[A-Z0-9_]{2,40}',value):
+                      code=value
+              except Exception:
+                  pass
+              print('route_http_'+str(exc.code)+(('_'+code) if code else '_unclassified'))
           except Exception as exc:
               print('route_error_'+type(exc).__name__)
           PY
