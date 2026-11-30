@@ -1,0 +1,70 @@
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {validateResearch} from './research-agent.mjs';
+const require=createRequire(import.meta.url),I=require('../assets/research-intelligence.js');
+export const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
+export const model='dot',schema=1,receiptBranch='aurum-dot-receipts';
+const ident=/^[a-f0-9]{64}$/,shaRE=/^[a-f0-9]{40}$/;
+// use public, already-published source snippets only, never imported article bodies or model credentials
+export function batch(desk,input,workIds=input.workIds){
+ if(!workIds?.length)return null;
+ const facts=new Map(desk.facts.map(row=>[row.id,row]));
+ const ids=[...new Set(workIds)].filter(id=>facts.get(id)?.kind==='event').sort();
+ if(!ids.length)return null;
+ const fingerprints=Object.fromEntries(ids.map(id=>[id,I.fingerprint(facts.get(id))]));
+ const key=digest(fingerprints);
+ const evidence=input.evidence.filter(row=>row.type!=='event'||ids.includes(row.id)).map(row=>Object.fromEntries(
+   ['id','type','factorId','label','summary','source','publishedAt','knownAt','conditional','observedChange'].filter(k=>row[k]!==undefined).map(k=>[k,row[k]])
+ ));
+ if(ids.some(id=>!evidence.some(row=>row.id===id)))throw Error('DOT_WORK_EVIDENCE_MISSING');
+ return {schema,key,ids,fingerprints,input:{asOf:input.asOf,anchor:input.anchor,inputKey:input.inputKey,evidence}};
+}
+export function isFresh(desk,work){
+ const facts=new Map(desk.facts.map(row=>[row.id,row]));
+ return work.ids.every(id=>facts.has(id)&&I.fingerprint(facts.get(id))===work.fingerprints[id]);
+}
+export function dispatchSignal(key,sha,runId) {
+ if(!ident.test(key)||!shaRE.test(sha)||!/^\d{1,20}$/.test(runId))throw Error('DOT_INVALID_SIGNAL');
+ return 'AURUM_DOT_NEWS_V1 '+key+' '+sha+' '+runId;
+}
+export function accept(desk,work,receipt,now=Date.now()) {
+ if(!ident.test(work.key)||receipt?.schema!==schema||receipt?.key!==work.key||!shaRE.test(receipt.sourceSha)||receipt?.provider!==model||receipt.workDigest!==digest(work))throw Error('DOT_INVALID_RECEIPT');
+ if(!isFresh(desk,work))throw Error('DOT_EVIDENCE_DRIFT');
+ // No unrequested content, no duplicate/surplus reviews, no partial acknowledgement.
+ if(!Array.isArray(receipt.output?.newsReviews))throw Error('DOT_INVALID_RECEIPT');
+ const claimed=receipt.output.newsReviews.map(x=>x?.id).sort();
+ if(JSON.stringify(claimed)!==JSON.stringify(work.ids))throw Error('DOT_INCOMPLETE_RECEIPT');
+ const result=validateResearch(receipt.output,work.input,desk,now,model);
+ if(Object.keys(result.reviews).sort().join('|')!==work.ids.join('|')||
+    Object.values(result.reviews).some(r=>!r.factor))throw Error('DOT_INCOMPLETE_RECEIPT');
+ // Validate all referenced fields against the snapshot and current fact fingerprints.
+ const current=new Map(desk.facts.map(row=>[row.id,row]));
+ const byId=new Map(work.input.evidence.map(row=>[row.id,row]));
+ const refsMatch=id=>{
+  const row=current.get(id),old=byId.get(id);
+  if(!row||!old)return false;
+  // Numeric input must still describe the same observed direction, independent of snapshot time.
+  if(old.type!=='event'){
+   const raw=work.input.evidenceByFingerprint?.[id];
+   if(raw&&I.fingerprint(row)!==raw)return false;
+   if(!raw)return false;
+  }
+  return true;
+ };
+ const interpretations=result.interpretations.filter(x=>x.evidenceIds.every(refsMatch));
+ const questions=result.questions.filter(x=>x.evidenceIds.every(refsMatch));
+ const headline=interpretations.length?result.headline:'新增新闻已核对，综合解读待确认';
+ const narration=interpretations.length&&questions.length&&work.input.anchor===desk.price.origin
+  ?{headline,interpretations,questions,status:result.warnings.length?'partial':'ready',inputKey:desk.inputKey,anchor:desk.price.origin,
+    protocol:I.version,provider:model,model,returnedModel:model,generatedAt:new Date(now).toISOString(),inputAsOf:work.input.asOf,
+    basis:Object.fromEntries([...new Set([...interpretations,...questions].flatMap(x=>x.evidenceIds))].map(id=>[id,I.fingerprint(current.get(id))])),
+    warnings:result.warnings,reviewedCount:work.ids.length,submittedCount:work.ids.length,toolsRegistered:0,hypotheses:[],usage:{input:0,output:0}}
+  :null;
+ return {reviews:result.reviews,narration};
+}
+export function addFactFingerprints(work,desk) {
+ if(!work)return work;
+ const ids=new Set(work.input.evidence.map(x=>x.id));
+ work.input.evidenceByFingerprint=Object.fromEntries(desk.facts.filter(f=>ids.has(f.id)).map(f=>[f.id,I.fingerprint(f)]));
+ return work;
+}

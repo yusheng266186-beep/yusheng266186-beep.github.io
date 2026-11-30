@@ -1,9 +1,11 @@
-import {readFile,writeFile,readdir,appendFile} from 'node:fs/promises';
+import {readFile,writeFile,readdir,appendFile,mkdtemp,rm} from 'node:fs/promises';
 import {execFile,spawn} from 'node:child_process';import {promisify} from 'node:util';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
+import {tmpdir} from 'node:os';
 import {runUpdateWindow,dataPaths} from './update-service.mjs';
-import {dispatchWorkflow} from './actions-api.mjs';
+import {actionsApi,dispatchWorkflow} from './actions-api.mjs';
+import {dispatchSignal} from './dot-news-pipeline.mjs';
 import {buildHealth} from './pipeline-utils.mjs';
 if(process.env.GITHUB_ACTIONS!=='true')throw Error('Service only runs in its disposable GitHub Actions checkout');
 const run=promisify(execFile),sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -11,6 +13,8 @@ const git=async(...args)=>(await run('git',args,{maxBuffer:4e6,timeout:90000})).
 const bot=['-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com'];
 // Reload workflow secrets when the active invocation predates the model backend.
 const digest=async()=>createHash('sha256').update(await readFile('scripts/run-update-service.mjs')).digest('hex');
+const dotMode=process.env.AURUM_DOT_MODE, dotEnabled=['shadow','production'].includes(dotMode), channel=process.env.AURUM_DOT_SIGNAL_PR;
+const sent=new Set();
 const original=await digest(),startedAt=new Date().toISOString(),bulk=process.env.AURUM_REVIEW_BACKLOG==='true';
 const rounds=bulk?30:Number(process.env.UPDATE_ROUNDS||8);
 const backlogFile=bulk?join(process.env.RUNNER_TEMP,'aurum-backlog-'+process.env.GITHUB_RUN_ID+'.json'):'';
@@ -41,6 +45,19 @@ const results=await runUpdateWindow({rounds,maxRounds:bulk?30:8,continueService:
   const env={...process.env,AURUM_BACKLOG_STATE:backlogFile,AURUM_SOURCE_SHA:await git('rev-parse','HEAD'),AURUM_UPDATE_STARTED_AT:startedAt,AURUM_UPDATE_ROUND:String(round),AURUM_UPDATE_ROUNDS:String(rounds),AURUM_NEXT_ATTEMPT_AT:nextAttemptAt};
   if(round>1)for(const key of ['FORCE_HISTORY','FORCE_COMPONENTS','FORCE_ANALYSIS_AI'])env[key]='false';
   let failure=null;
+  let receipts;
+  if(dotEnabled){
+   receipts=await mkdtemp(join(process.env.RUNNER_TEMP||tmpdir(),'aurum-dot-'));
+   env.AURUM_DOT_RECEIPTS_DIR=receipts;
+   try{
+    await git('fetch','origin','refs/heads/aurum-dot-receipts');
+    const q=await json('data/dot-news-queue.json');
+    for(const w of (q.jobs||[]).slice(0,12))if(/^[a-f0-9]{64}$/.test(w.key)){
+     try{const content=await git('show','FETCH_HEAD:receipts/'+w.key+'.json');if(content.length<=120000)await writeFile(join(receipts,w.key+'.json'),content);}
+     catch{}
+    }
+   }catch{console.warn('::warning::Dot receipts unavailable; collection continues.');}
+  }
   try{await collect(env);}catch(error){
    failure=error;
    for(const [p,bytes] of backup)if(p.endsWith('.json')){try{JSON.parse(await readFile(p,'utf8'));}catch{await writeFile(p,bytes);}}
@@ -52,7 +69,22 @@ const results=await runUpdateWindow({rounds,maxRounds:bulk?30:8,continueService:
   // The public bundle must describe the same receipt as its companion JSON.
   const h=await json('data/pipeline-health.json'),bundle=await json('data/research-bundle.json'),snapshot=await json('data/site-snapshot.json'),analysis=await json('data/analysis-desk.json');
   if(!h.generatedAt||bundle.health?.generatedAt!==h.generatedAt||snapshot.health?.generatedAt!==h.generatedAt)throw Error('Collection receipt and public snapshots disagree');
+  if(receipts)await rm(receipts,{recursive:true,force:true});
   const changed=await publish(dataPaths(await readdir('data')));
+  if(dotEnabled&&/^\d{1,7}$/.test(channel||'')){
+   try{
+    const q=await json('data/dot-news-queue.json'),sourceSha=await git('rev-parse','HEAD');
+    const rows=await actionsApi('issues/'+channel+'/comments?per_page=100&sort=created&direction=desc');
+    for(const c of rows)if(c.user?.id===41898282&&c.user?.login==='github-actions[bot]'){
+     const m=/^AURUM_DOT_NEWS_V1 ([a-f0-9]{64}) /.exec(c.body||'');if(m)sent.add(m[1]);
+    }
+    for(const w of (q.jobs||[]).filter(w=>!sent.has(w.key)).slice(0,2)){
+     const body=dispatchSignal(w.key,sourceSha,String(process.env.GITHUB_RUN_ID||''));
+     await actionsApi('issues/'+channel+'/comments',{method:'POST',body:{body}});
+     sent.add(w.key);
+    }
+   }catch{console.warn('::warning::Dot signal not submitted; next collection round will retry.');}
+  }
   // GITHUB_TOKEN pushes do not trigger Pages; dispatch explicitly each round.
   await dispatchWorkflow('pages.yml');
   console.log(JSON.stringify({round,changed,status:h.status,completedAt:h.generatedAt,newsCheckedAt:h.news?.checkedAt,quoteAsOf:h.quote?.asOf}));

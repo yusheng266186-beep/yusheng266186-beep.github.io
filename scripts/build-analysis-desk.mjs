@@ -4,12 +4,14 @@ import {decision,RESEARCH_POLICY} from './research-policy.mjs';
 import {drainResearchQueue} from './research-queue.mjs';
 import {VERSION,generateResearch,updateCases,researchInput,readResearchConfig} from './research-agent.mjs';
 import {buildSnapshot} from './news-factor-pipeline.mjs';
+import {addFactFingerprints,batch,isFresh,accept} from './dot-news-pipeline.mjs';
 import {enrichArticles} from './article-evidence.mjs';
 const require=createRequire(import.meta.url),Analysis=require('../assets/analysis-engine.js'),Intelligence=require('../assets/research-intelligence.js'),json=async file=>{try{return JSON.parse(await readFile(file,'utf8'));}catch{return null;}},save=async(file,data)=>{await writeFile(file+'.tmp',JSON.stringify(data,null,2)+'\n');await rename(file+'.tmp',file);};
 const endpoint=process.env.AURUM_MODEL_ENDPOINT,token=process.env.AURUM_MODEL_RUNNER_KEY;
 const backend=endpoint&&token?{url:endpoint,token}:null;
 const legacyKey=process.env.GITHUB_ACTIONS!=='true'?process.env.AURUM_CODEBUDDY_API_KEY:null;
-const configured=!!(backend||legacyKey);
+const dotMode=process.env.AURUM_DOT_MODE, dotActive=dotMode==='production', dotEnabled=dotActive||dotMode==='shadow';
+const configured=!!(backend||legacyKey)&&!dotActive;
 const [history,news,research,publication,previous,oldUsage]=await Promise.all(['data/market-history.json','data/news.json','data/research-factors.json','data/forecast-publication.json','data/analysis-desk.json','data/analysis-ai-usage.json'].map(json));
 // Retain complete recent days so uncapped daily usage remains accurate beyond 150 attempts.
 const since=new Date(Date.now()+8*3600000-7*86400000).toISOString().slice(0,10),usage={schema:1,attempts:(Array.isArray(oldUsage?.attempts)?oldUsage.attempts:[]).filter(a=>a.day>=since)};
@@ -33,6 +35,34 @@ const bulkPending=bulk&&work?researchInput(desk,old,articles,now,bulkOptions()).
 const shouldCall=backlogFile?Boolean(bulk&&bulkPending&&configured&&bulk.status!=='blocked'):selection.call;
 desk.narration=compatible?previous.narration:{status:'structured',inputKey:desk.inputKey,reason:selection.reason||'模型正在补齐本轮证据；最新结构化研究继续更新'};
 let intelligence={...old,version:VERSION,model:old.model||null,articles,reviews:view.reviews,relations:view.relations},activeAttempt;
+if(dotEnabled&&desk.ready&&!backlogFile){
+ const qfile='data/dot-news-queue.json',q=await json(qfile);
+ const raw=Array.isArray(q?.jobs)?q.jobs:[];
+ const queue=raw.filter(w=>w?.schema===1&&Array.isArray(w.ids)&&w.fingerprints&&Date.parse(w.input?.asOf)>now-2*60*60*1000&&isFresh(desk,w)).slice(0,12);
+ const keep=[];
+ for(const w of queue){
+  const local=process.env.AURUM_DOT_RECEIPTS_DIR;
+  const received=local&&/^[a-f0-9]{64}$/.test(w.key)?await json(local+'/'+w.key+'.json'):null;
+  if(!received){keep.push(w);continue;}
+  try{
+   const result=accept(desk,w,received,now);
+   if(dotActive){
+    intelligence={...intelligence,model:'dot',reviews:{...intelligence.reviews,...result.reviews},
+      lastRun:{at:new Date(now).toISOString(),submitted:w.ids.length,accepted:w.ids.length,warnings:[],usage:{input:0,output:0}}};
+    if(result.narration)desk.narration=result.narration;
+   }
+   console.log(JSON.stringify({dotReceipt:w.key,mode:dotMode,accepted:w.ids.length,narration:!!result.narration}));
+  }catch(error){
+   keep.push(w);
+   console.error('Dot receipt rejected: '+(/^DOT_[A-Z_]+$/.test(error.message)?error.message:'VALIDATION'));
+  }
+ }
+ const queued=keep.flatMap(w=>w.ids);
+ const source=researchInput(desk,intelligence,articles,now,{excludeIds:queued});
+ const selected=addFactFingerprints(batch(desk,source),desk);
+ if(selected&&keep.length<12&&!keep.some(w=>w.key===selected.key))keep.push(selected);
+ if(keep.length||raw.length)await save(qfile,{schema:1,jobs:keep});
+}
 async function checkpoint(queue){
  const time=Date.now();
  if(desk.ready)intelligence.cases=updateCases(intelligence.cases,desk,null,history,time);
@@ -54,7 +84,7 @@ async function checkpoint(queue){
  await save('data/analysis-desk.json',desk);
 }
 await checkpoint({callsMade:0,attemptedItems:0,completedItems:0,stopReason:'not-required'});
-if(shouldCall){
+if(shouldCall&&!dotActive){
  const suppliedDeadline=Date.parse(process.env.AURUM_ANALYSIS_DEADLINE||''),deadline=Number.isFinite(suppliedDeadline)?suppliedDeadline:Date.now()+300000;
  const queue=await drainResearchQueue({deadline,maxCalls:bulk?6:RESEARCH_POLICY.maxCallsPerCycle,requestReserveMs:backend?275000:115000,
   buildInput:(excludeIds,time)=>researchInput(desk,intelligence,articles,time,{excludeIds,...bulkOptions()}),
