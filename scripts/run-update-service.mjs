@@ -12,7 +12,7 @@ const run=promisify(execFile),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const git=async(...args)=>(await run('git',args,{maxBuffer:4e6,timeout:90000})).stdout.trim();
 const bot=['-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com'];
 // Reload workflow secrets when the active invocation predates the model backend.
-const digest=async()=>createHash('sha256').update(await readFile('scripts/run-update-service.mjs')).digest('hex');
+const digest=async()=>createHash('sha256').update(await readFile('scripts/run-update-service.mjs')).update(await readFile('.github/workflows/refresh-research.yml')).digest('hex');
 const dotMode=process.env.AURUM_DOT_MODE, dotEnabled=['shadow','production'].includes(dotMode), channel=process.env.AURUM_DOT_SIGNAL_PR;
 const sent=new Set();
 const original=await digest(),startedAt=new Date().toISOString(),bulk=process.env.AURUM_REVIEW_BACKLOG==='true';
@@ -49,14 +49,20 @@ const results=await runUpdateWindow({rounds,maxRounds:bulk?30:8,continueService:
   if(dotEnabled){
    receipts=await mkdtemp(join(process.env.RUNNER_TEMP||tmpdir(),'aurum-dot-'));
    env.AURUM_DOT_RECEIPTS_DIR=receipts;
-   try{
-    await git('fetch','origin','refs/heads/aurum-dot-receipts');
-    const q=await json('data/dot-news-queue.json');
-    for(const w of (q.jobs||[]).slice(0,12))if(/^[a-f0-9]{64}$/.test(w.key)){
-     try{const content=await git('show','FETCH_HEAD:receipts/'+w.key+'.json');if(content.length<=120000)await writeFile(join(receipts,w.key+'.json'),content);}
-     catch{}
+   const q=await json('data/dot-news-queue.json');
+   const list=(Array.isArray(q.jobs)?q.jobs:[]).filter(w=>/^[a-f0-9]{64}$/.test(w?.key||'')&&!(dotMode==='shadow'&&q.accepted?.some?.(a=>a.key===w.key&&a.mode==='shadow'))).slice(0,12);
+   await Promise.all(list.map(async w=>{
+    try{
+     const data=await actionsApi('contents/receipts/'+w.key+'.json?ref=aurum-dot-receipts');
+     if(data.type!=='file'||data.encoding!=='base64'||!Number.isSafeInteger(data.size)||data.size<2||data.size>120000)throw Error('Unexpected receipt byte count');
+     const bytes=Buffer.from(data.content,'base64');
+     if(bytes.length!==data.size)throw Error('Receipt size differs');
+     await writeFile(join(receipts,w.key+'.json'),bytes);
+     console.log(JSON.stringify({dotReceiptRead:w.key,bytes:bytes.length,mode:dotMode}));
+    }catch(error){
+     if(!/HTTP 404$/.test(error.message))console.warn('::warning::Dot receipt read failed ('+w.key.slice(0,12)+'); collection continues.');
     }
-   }catch{console.warn('::warning::Dot receipts unavailable; collection continues.');}
+   }));
   }
   try{await collect(env);}catch(error){
    failure=error;

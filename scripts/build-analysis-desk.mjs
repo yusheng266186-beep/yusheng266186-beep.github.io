@@ -39,8 +39,9 @@ if(dotEnabled&&desk.ready&&!backlogFile){
  const qfile='data/dot-news-queue.json',q=await json(qfile);
  const raw=Array.isArray(q?.jobs)?q.jobs:[];
  const queue=raw.filter(w=>w?.schema===1&&Array.isArray(w.ids)&&w.fingerprints&&Date.parse(w.input?.asOf)>now-2*60*60*1000&&isFresh(desk,w)).slice(0,12);
- const keep=[];
+ const keep=[],accepted=Array.isArray(q?.accepted)?q.accepted.slice(-48):[];
  for(const w of queue){
+  if(!dotActive&&accepted.some(a=>a.key===w.key&&a.mode==='shadow')){keep.push(w);continue;}
   const local=process.env.AURUM_DOT_RECEIPTS_DIR;
   const received=local&&/^[a-f0-9]{64}$/.test(w.key)?await json(local+'/'+w.key+'.json'):null;
   if(!received){keep.push(w);continue;}
@@ -51,7 +52,10 @@ if(dotEnabled&&desk.ready&&!backlogFile){
       lastRun:{at:new Date(now).toISOString(),submitted:w.ids.length,accepted:w.ids.length,warnings:[],usage:{input:0,output:0}}};
     if(result.narration)desk.narration=result.narration;
    }
-   console.log(JSON.stringify({dotReceipt:w.key,mode:dotMode,accepted:w.ids.length,narration:!!result.narration}));
+   const ack={key:w.key,mode:dotMode,accepted:w.ids.length,narration:!!result.narration,at:new Date(now).toISOString(),sourceSha:received.sourceSha};
+   accepted.push(ack);
+   if(!dotActive)keep.push(w);
+   console.log(JSON.stringify({dotReceipt:w.key,...ack}));
   }catch(error){
    keep.push(w);
    console.error('Dot receipt rejected: '+(/^DOT_[A-Z_]+$/.test(error.message)?error.message:'VALIDATION'));
@@ -61,7 +65,7 @@ if(dotEnabled&&desk.ready&&!backlogFile){
  const source=researchInput(desk,intelligence,articles,now,{excludeIds:queued});
  const selected=addFactFingerprints(batch(desk,source),desk);
  if(selected&&keep.length<12&&!keep.some(w=>w.key===selected.key))keep.push(selected);
- if(keep.length||raw.length)await save(qfile,{schema:1,jobs:keep});
+ if(keep.length||raw.length)await save(qfile,{schema:1,jobs:keep,accepted:accepted.slice(-48)});
 }
 async function checkpoint(queue){
  const time=Date.now();
