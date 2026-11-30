@@ -22,7 +22,7 @@ now=Date.now();desk=Analysis.build({history,news,research,publication},now);
 const view=Intelligence.current(desk,old,now),work=desk.ready?researchInput(desk,old,articles,now):null;
 const backlogFile=process.env.AURUM_BACKLOG_STATE;
 let bulk=backlogFile?await json(backlogFile):null;
-if(backlogFile&&!bulk&&work&&backend){
+if(!dotActive&&backlogFile&&!bulk&&work&&backend){
  const configuration=await readResearchConfig(backend);
  bulk={runId:process.env.GITHUB_RUN_ID,startedAt:new Date(now).toISOString(),targetIds:work.pendingIds,configuration,
   batchSize:RESEARCH_POLICY.newItemsPerCall,failures:0,attempts:0,status:'running'};
@@ -35,7 +35,7 @@ const bulkPending=bulk&&work?researchInput(desk,old,articles,now,bulkOptions()).
 const shouldCall=backlogFile?Boolean(bulk&&bulkPending&&configured&&bulk.status!=='blocked'):selection.call;
 desk.narration=compatible?previous.narration:{status:'structured',inputKey:desk.inputKey,reason:selection.reason||'模型正在补齐本轮证据；最新结构化研究继续更新'};
 let intelligence={...old,version:VERSION,model:old.model||null,articles,reviews:view.reviews,relations:view.relations},activeAttempt;
-if(dotEnabled&&desk.ready&&!backlogFile){
+if(dotEnabled&&desk.ready&&(!backlogFile||dotActive)){
  const qfile='data/dot-news-queue.json',q=await json(qfile);
  const raw=Array.isArray(q?.jobs)?q.jobs:[];
  const queue=raw.filter(w=>w?.schema===1&&Array.isArray(w.ids)&&w.fingerprints&&Date.parse(w.input?.asOf)>now-2*60*60*1000&&isFresh(desk,w)).slice(0,12);
@@ -84,7 +84,7 @@ async function checkpoint(queue){
    configuration:bulk.configuration,...(bulk.lastError?{lastError:bulk.lastError}:{})};
  }
  desk.aiPolicy={...RESEARCH_POLICY,model:intelligence.model,toolsRegistered:0,usedToday:usage.attempts.filter(a=>a.day===next.day).length,pendingItems:pending,activeIntervalMinutes:next.intervalMinutes,nextEligibleAt:next.nextEligibleAt,schedulingReason:next.reason,queue,...(progress?{lastBulkReview:progress}:{}),
-  continueImmediately:!!(bulk&&progress?.remaining&&queue.callsMade&&queue.stopReason!=='provider-error'&&progress.status==='running'),mode:'每半小时最多研判一次；新增消息留存至下一窗口，复用已核对内容'};
+  continueImmediately:!!(bulk&&progress?.remaining&&queue.callsMade&&queue.stopReason!=='provider-error'&&progress.status==='running'),mode:dotActive?'公开新闻入库后提交 Dot 审阅，校验通过后随数据更新发布':'每半小时最多研判一次；新增消息留存至下一窗口，复用已核对内容'};
  await save('data/analysis-desk.json',desk);
 }
 await checkpoint({callsMade:0,attemptedItems:0,completedItems:0,stopReason:'not-required'});
