@@ -91,3 +91,61 @@ test('the provider label does not abort page startup before any analysis has arr
   assert.equal(provider.hidden,false);
   assert.match(provider.textContent,/example/);
 });
+
+test('only recent, bounded original-news previews survive a revisit', () => {
+  const source = extract('  var NEWS_PREVIEW_KEY', '  async function fetchSiteSnapshot(');
+  const now = Date.parse('2026-12-01T02:40:00Z'), stamp = ms => new Date(now+ms).toISOString();
+  const writes = new Map();
+  const storage = {getItem:k=>writes.get(k),setItem:(k,v)=>writes.set(k,v),removeItem:k=>writes.delete(k)};
+  const context = {localStorage:storage, Date:class extends Date {static now(){return now;}}, Core:{timestamp:x=>x}};
+  const {read, save} = runInNewContext(source+';({read:readNewsPreview,save:saveNewsPreview})', context);
+  save({generatedAt:stamp(-2500), newsStatus:{checkedAt:stamp(-4500)}, newsPreview:[{title:'原文'}]});
+  assert.equal(read().items[0].title,'原文');
+  assert.equal(read().checkedAt,stamp(-4500), 'do not substitute the local read time');
+  for (const when of [stamp(-721000), stamp(1001), 'bad date']) {
+    writes.set('aurum-news-preview-v1',JSON.stringify({generatedAt:when,items:[{}]}));
+    assert.equal(read(),null);
+  }
+  save({generatedAt:stamp(0),newsPreview:[{title:'a'.repeat(20000)}]});
+  assert.equal(read(),null);
+  assert.doesNotThrow(()=>runInNewContext(source+';readNewsPreview()', {...context,localStorage:{getItem(){throw Error('disabled');}}}));
+});
+
+test('the normal loader consumes the minute-matched early request once and falls back on invalid data', async () => {
+  const source = extract('  async function fetchSiteSnapshot()', '  function adoptSiteSnapshot(');
+  const now=Date.parse('2026-12-01T02:40:00Z'), url = 'data/site-snapshot.json?_='+Math.floor(now/60000);
+  const window = {__aurumSnapshotRequest:{url,task:Promise.resolve({ok:true,id:1})}};
+  let fallback = 0;
+  const fetchSiteSnapshot = runInNewContext(source+';fetchSiteSnapshot', {
+    window, Date:class extends Date {static now(){return now;}},
+    SiteData:{valid:x=>x?.ok}, fetchJson: async value=>{assert.equal(value,url);return {id:++fallback+1};}
+  });
+  assert.equal((await fetchSiteSnapshot()).id,1);
+  assert.equal(window.__aurumSnapshotRequest,null);
+  assert.equal((await fetchSiteSnapshot()).id,2);
+  window.__aurumSnapshotRequest={url,task:Promise.resolve(null)};
+  assert.equal((await fetchSiteSnapshot()).id,3);
+  window.__aurumSnapshotRequest={url:url+'0',task:Promise.resolve({ok:true,id:9})};
+  assert.equal((await fetchSiteSnapshot()).id,4);
+});
+
+test('the fully filtered briefing is not blocked by the prediction ledger',async()=>{
+  const paths = ['ledger','news','analysisDesk','history','research'];
+  const resources = Object.fromEntries(paths.map(name=>[name,{version:'v1'}]));
+  let finishLedger, resolvePaint;
+  const ledger = new Promise(resolve=>{finishLedger=resolve;});
+  const painted = new Promise(resolve=>{resolvePaint=resolve;});
+  const loadedSections=new Map();
+  const load=runInNewContext(extract('  async function loadChapterData()', '  function sectionIsCurrent(')+';loadChapterData',{
+    state:{siteSnapshot:{resources}},loadedSections,document:{body:{dataset:{chapter:'intelligence'}}},
+    SiteData:{forChapter:()=>paths},$:()=>({open:false}),applySection:()=>true,
+    getSection:async name=>{if(name==='ledger')await ledger;return {name};},
+    renderNewsFeed:()=>{if(loadedSections.has('research'))resolvePaint();}
+  });
+  const done=load();
+  await painted;
+  assert.equal(loadedSections.has('ledger'),false);
+  assert.ok(loadedSections.has('analysisDesk'));
+  finishLedger();
+  await done;
+});

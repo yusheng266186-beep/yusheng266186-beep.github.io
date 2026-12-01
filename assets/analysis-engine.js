@@ -4,8 +4,8 @@
  const version='analysis-desk-1',mean=a=>a.reduce((s,x)=>s+x,0)/Math.max(1,a.length),finite=Number.isFinite,dayMs=864e5;
  const url=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:null;}catch{return null;}};
  function hash(value){const s=JSON.stringify(value);let a=2166136261,b=2246822519;for(let i=0;i<s.length;i++){a=Math.imul(a^s.charCodeAt(i),16777619);b=Math.imul(b^s.charCodeAt(i),3266489917);}return (a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0');}
- const groups={cny:'汇率',usd:'汇率',realRates:'利率',nominal2y:'利率',yieldCurve:'利率',inflation:'通胀',risk:'风险',oil:'能源',positioning:'资金持仓',policy:'政策',demand:'需求',flows:'资金',supply:'供给',unresolved:'待核实'};
- const units={cny:'人民币 / 美元',usd:'美元 / 欧元',realRates:'%',nominal2y:'%',yieldCurve:'百分点',inflation:'%',risk:'点',oil:'美元 / 桶',positioning:'%'};
+ const groups={broadUsd:'汇率',sofr:'利率',cny:'汇率',usd:'汇率',realRates:'利率',nominal2y:'利率',yieldCurve:'利率',inflation:'通胀',risk:'风险',oil:'能源',positioning:'资金持仓',policy:'政策',demand:'需求',flows:'资金',supply:'供给',unresolved:'待核实'};
+ const units={broadUsd:'指数点',sofr:'%',cny:'人民币 / 美元',usd:'美元 / 欧元',realRates:'%',nominal2y:'%',yieldCurve:'百分点',inflation:'%',risk:'点',oil:'美元 / 桶',positioning:'%'};
  function build(input={},asOf=Date.now()){
   const time=typeof asOf==='number'?asOf:Date.parse(asOf);if(!finite(time))throw Error('研究时点无效');
   const history=input.history||{},rows=Core.closedDaily(history.daily,history.generatedAt,time).closed.filter(r=>Date.parse(r.observedAt)<=time),last=rows.at(-1),facts=[],gaps=[];

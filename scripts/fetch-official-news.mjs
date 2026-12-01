@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { mergeFeedResults,failedFeedSnapshot,goldRelevant,feedReceipt } from "./news-utils.mjs";
 import {fetchText} from "./fetch-utils.mjs";
+import {centralBankFeeds, fetchCentralBankFeed} from "./central-bank-feeds.mjs";
 import Evidence from "../assets/evidence.js";
 
 const sources = [
@@ -23,11 +24,12 @@ const sources = [
 const outputPath = path.resolve("data/news.json");
 const settled = await Promise.allSettled([
   ...sources.map(fetchSource),
+  ...centralBankFeeds.map(source=>fetchCentralBankFeed(source)),
   fetchSgeNotices(),fetchSinaNews()
 ]);
 let previous = {};
 try { previous = JSON.parse(await readFile(outputPath,"utf8")); } catch {}
-const sourceNames=[...sources.map(s => s[1]), "上海黄金交易所","新浪财经滚动"];
+const sourceNames=[...sources.map(s => s[1]), ...centralBankFeeds.map(source=>source.name), "上海黄金交易所","新浪财经滚动"];
 let nextPayload;
 try{nextPayload=mergeFeedResults(previous,settled,sourceNames);}
 catch(error){await writeFile(outputPath,JSON.stringify(failedFeedSnapshot(previous,settled,sourceNames,new Date().toISOString()),null,2));throw error;}

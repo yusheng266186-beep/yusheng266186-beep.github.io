@@ -79,7 +79,12 @@
     {name:"BEA / BLS / ECB",tier:"官方资讯",description:"经济发布、通胀、就业及政策声明；不可用来源显式保留失败状态",url:"https://www.bea.gov/news"},
     {name:"BBC World / CNBC Economy",tier:"新闻发布者",description:"补充地缘与经济事件，保留发布者原文与首次见到的版本",url:"https://feeds.bbci.co.uk/news/world/rss.xml"},
     {name:"新浪财经滚动",tier:"中文财经",description:"黄金、汇率、利率与地缘快讯，标明实际提供方及原文时间",url:"https://finance.sina.com.cn/roll/"},
-    {name:"CNBC / WSJ / MarketWatch",tier:"财经发布者",description:"补充市场与大宗商品报道；过滤无关金额和科技新闻",url:"https://www.cnbc.com/rss-feeds/"}
+    {name:"CNBC / WSJ / MarketWatch",tier:"财经发布者",description:"补充市场与大宗商品报道；过滤无关金额和科技新闻",url:"https://www.cnbc.com/rss-feeds/"},
+    {name:"日本银行",tier:"官方资讯",description:"官网公告、货币政策与国债操作",url:"https://www.boj.or.jp/en/whatsnew/"},
+    {name:"加拿大央行",tier:"官方资讯",description:"政策利率、货币政策框架与官方声明",url:"https://www.bankofcanada.ca/rss-feeds/"},
+    {name:"澳洲联储",tier:"官方资讯",description:"货币政策声明和经济展望",url:"https://www.rba.gov.au/publications/smp/"},
+    {name:"圣路易斯联储 FRED",tier:"自动数据",description:"美联储贸易加权广义美元指数，日度观测",url:"https://fred.stlouisfed.org/series/DTWEXBGS"},
+    {name:"纽约联储 SOFR",tier:"自动数据",description:"美国国债抵押隔夜融资利率，日度观测",url:"https://www.newyorkfed.org/markets/reference-rates/sofr"}
   ];
 
   var state = {
@@ -248,10 +253,54 @@
     }
   }
 
+  var NEWS_PREVIEW_KEY = "aurum-news-preview-v1";
+  var NEWS_PREVIEW_MAX_AGE = 12 * 60 * 1000;
+  var NEWS_PREVIEW_MAX_BYTES = 16384;
+  function readNewsPreview() {
+    try {
+      var raw = localStorage.getItem(NEWS_PREVIEW_KEY);
+      if (!raw || raw.length > NEWS_PREVIEW_MAX_BYTES) return null;
+      var saved = JSON.parse(raw);
+      var generatedAt = Date.parse(saved.generatedAt);
+      var age = Date.now() - generatedAt;
+      if (!(age >= 0 && age <= NEWS_PREVIEW_MAX_AGE) ||
+        !Array.isArray(saved.items) || saved.items.length < 1 || saved.items.length > 5) return null;
+      return {items: saved.items, checkedAt: Core.timestamp(saved.checkedAt), expiresAt: generatedAt + NEWS_PREVIEW_MAX_AGE};
+    } catch {return null;}
+  }
+
+  function saveNewsPreview(snapshot) {
+    try {
+      if (!Array.isArray(snapshot.newsPreview) || !snapshot.newsPreview.length || snapshot.newsPreview.length > 5) {
+        localStorage.removeItem(NEWS_PREVIEW_KEY);
+        return;
+      }
+      var age = Date.now() - Date.parse(snapshot.generatedAt);
+      if (!(age >= 0 && age <= NEWS_PREVIEW_MAX_AGE)) return;
+      var raw = JSON.stringify({generatedAt:snapshot.generatedAt, checkedAt:snapshot.newsStatus?.checkedAt || snapshot.newsStatus?.generatedAt,
+        items:snapshot.newsPreview});
+      if (raw.length <= NEWS_PREVIEW_MAX_BYTES) localStorage.setItem(NEWS_PREVIEW_KEY, raw);
+      else localStorage.removeItem(NEWS_PREVIEW_KEY);
+    } catch {}
+  }
+
+  async function fetchSiteSnapshot() {
+    var url = "data/site-snapshot.json?_=" + Math.floor(Date.now()/60000);
+    var started = window.__aurumSnapshotRequest;
+    window.__aurumSnapshotRequest = null;
+    if (started?.url === url) {
+      var snapshot = await started.task;
+      if (SiteData.valid(snapshot)) return snapshot;
+    }
+    return fetchJson(url);
+  }
+
   function adoptSiteSnapshot(snapshot) {
     if (!SiteData.valid(snapshot)) throw Error("新版站点快照未通过结构校验");
     if (state.siteSnapshot && Date.parse(snapshot.generatedAt) <= Date.parse(state.siteSnapshot.generatedAt)) return false;
     state.siteSnapshot = snapshot;
+    state.newsPreviewCache = null;
+    saveNewsPreview(snapshot);
     adoptPipelineHealth(snapshot.health);
     if (snapshot.market) {
       adoptPublishedMarket(snapshot.market);
@@ -314,7 +363,8 @@
     var names = SiteData.forChapter(chapter, {reports: chapter === "forecast" && $("forecastDetails").open || chapter === "intelligence" && $("forecastResearchArchive").open,
       study: chapter === "forecast" && $("forecastStudy").open});
     var requests = names.map(function (name) {return [name, snapshot.resources[name]];}).filter(function ([name, record]) {return record && loadedSections.get(name) !== record.version;});
-    var changed = false, failed = [];
+    var changed = false, failed = [], newsRendered = false;
+    var briefingSections = ["news", "analysisDesk", "history", "research"];
     await Promise.all(requests.map(async function ([name, record]) {
       var value;
       try { value = await getSection(name, record); } catch {}
@@ -322,7 +372,13 @@
       if (value && applySection(name, value)) {
         loadedSections.set(name, record.version);
         changed = true;
-        if (name === "news" && document.body.dataset.chapter === "intelligence") renderNewsFeed();
+        if (document.body.dataset.chapter === "intelligence") {
+          var complete = !newsRendered && briefingSections.every(function (key) {
+            return snapshot.resources[key] && loadedSections.get(key) === snapshot.resources[key].version;
+          });
+          if (name === "news" || complete) renderNewsFeed();
+          if (complete) newsRendered = true;
+        }
       } else failed.push(name);
     }));
     return {changed: changed, failed: failed};
@@ -358,7 +414,7 @@
     state.researchRefreshing=true;state.lastResearchAt=Date.now();
     renderResearchHealth();
     try {
-      var changed = adoptSiteSnapshot(await fetchJson("data/site-snapshot.json?_=" + Math.floor(Date.now()/60000)));
+      var changed = adoptSiteSnapshot(await fetchSiteSnapshot());
       state.lastResearchCheckedAt = new Date().toISOString();
       if (changed) redrawPublishedData();
       var details = await loadChapterData();
@@ -1391,7 +1447,9 @@
     var hasNews = loadedSections.has("news") || !!DATA.news;
     var preview = onlineChapter && !hasNews;
     var reviewing = onlineChapter && !raw && !["analysisDesk", "history", "research"].every(function (name) {return loadedSections.has(name);});
-    var items = preview ? normalizeNews({items:state.siteSnapshot?.newsPreview}).items : state.news.items;
+    var cachedPreview = preview && !state.siteSnapshot ? (state.newsPreviewCache ??= readNewsPreview() || false) : null;
+    if (cachedPreview && cachedPreview.expiresAt < Date.now()) cachedPreview = state.newsPreviewCache = false;
+    var items = preview ? normalizeNews({items:state.siteSnapshot?.newsPreview || cachedPreview?.items}).items : state.news.items;
     var provisional = preview || reviewing;
     // Don't present unreviewed originals as the finished gold-related list.
     // Once available, the full list still uses the same evidence and review gates.
@@ -1404,7 +1462,10 @@
     $("newsFreshness").textContent = items.length ? "最新收录原文 · "+formatShortDate(new Date(items[0].publishedAt)) : preview && !state.researchFailures?.length ? "更新中" : "暂无有效发布";
     var staleNewsSources=state.news.sourceStatus.filter(function(source){return source.freshness==='stale';}).map(function(source){return source.source;});
     var changeNote=state.news.changes?" · 本轮新增 "+state.news.changes.added+" 条、修订 "+state.news.changes.revised+" 条":"";
-    $("newsSourceState").textContent = (provisional && items.length ? "原文预览 · 黄金相关性尚待核对。 " : "") + "最近采集 "+formatDateTime(state.news.checkedAt||state.news.generatedAt)+" · "+state.news.sourceStatus.filter(function(source){return source.ok;}).length+" / "+state.news.sourceStatus.length+" 渠道可用"+changeNote+(state.news.lastChangeAt?" · 最近入库 "+formatDateTime(state.news.lastChangeAt):"")+(staleNewsSources.length?"。原文停更："+staleNewsSources.join("、"):"")+((state.researchFailures||[]).length?" · 本次核对失败，保留原记录":"");
+    $("newsSourceState").textContent = cachedPreview && items.length
+      ? "上次预览 · " + (cachedPreview.checkedAt ? "采集于 " + formatDateTime(cachedPreview.checkedAt) + " · " : "") +
+        (navigator.onLine === false ? "离线，待联网核对。" : state.researchFailures?.length ? "未能核对更新，保留上次预览。" : "正在核对更新。")
+      : (provisional && items.length ? "原文预览 · 黄金相关性尚待核对。 " : "") + "最近采集 "+formatDateTime(state.news.checkedAt||state.news.generatedAt)+" · "+state.news.sourceStatus.filter(function(source){return source.ok;}).length+" / "+state.news.sourceStatus.length+" 渠道可用"+changeNote+(state.news.lastChangeAt?" · 最近入库 "+formatDateTime(state.news.lastChangeAt):"")+(staleNewsSources.length?"。原文停更："+staleNewsSources.join("、"):"")+((state.researchFailures||[]).length?" · 本次核对失败，保留原记录":"");
     var pending = (state.researchFailures || []).some(name => name === "news" || name === "analysisDesk" || typeof name === "number") ? "完整快照暂不可用，稍后重试。" : preview ? "正在读取完整快照。" : "正在核对黄金相关性。";
     var html = filtered.length ? filtered.slice(0,state.newsLimit).map(renderNewsItem).join("") : provisional
       ? '<div class="news-empty"><strong>' + pending + '</strong></div>'
