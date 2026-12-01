@@ -284,6 +284,22 @@
     } catch {}
   }
 
+  async function withFetchDeadline(ms, run) {
+    // Android WebViews can have AbortController without AbortSignal.timeout.
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer;
+    try {
+      return await Promise.race([run(controller?.signal), new Promise(function (_, reject) {
+        timer = setTimeout(function () {
+          if (controller) controller.abort();
+          reject(Error("数据请求超时"));
+        }, ms);
+      })]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function fetchSiteSnapshot() {
     var url = "data/site-snapshot.json?_=" + Math.floor(Date.now()/60000);
     var started = window.__aurumSnapshotRequest;
@@ -292,7 +308,13 @@
       var snapshot = await started.task;
       if (SiteData.valid(snapshot)) return snapshot;
     }
-    return fetchJson(url);
+    try {
+      var current = await fetchJson(url);
+      if (SiteData.valid(current)) return current;
+    } catch {}
+    // Stable first-party URL also works in embedded browsers that block a
+    // cache-busting query. The same schema and freshness checks still apply.
+    return fetchJson("data/site-snapshot.json", 5000);
   }
 
   function adoptSiteSnapshot(snapshot) {
@@ -316,12 +338,12 @@
   function getSection(name, record) {
     var active = inflightSections.get(name);
     if (active?.version === record.version) return active.task;
-    var url = "data/" + SiteData.files[name] + "?rev=" + record.sha256.slice(0, 24);
+    var path = "data/" + SiteData.files[name];
+    var url = path + "?rev=" + record.sha256.slice(0, 24);
     var priority = document.body.dataset.chapter === "intelligence" ? (name === "news" ? "high" : "low") : "auto";
-    var signal = AbortSignal.timeout(15000);
-    var task = (async function () {
-      async function read(cache) {
-        var response = await fetch(url, {cache: cache, priority: priority, signal: signal});
+    var task = withFetchDeadline(15000, async function (signal) {
+      async function read(cache, requestUrl) {
+        var response = await fetch(requestUrl || url, {cache: cache, priority: priority, signal: signal});
         if (!response.ok) throw Error("HTTP " + response.status);
         return SiteData.decodeResource(await response.arrayBuffer(), record.sha256);
       }
@@ -329,10 +351,12 @@
       // under this URL during deployment, bypass the browser cache and recheck it.
       try { return await read("force-cache"); }
       catch (error) {
-        if (error.message !== "Data changed during publication") throw error;
-        return read("reload");
+        if (signal?.aborted) throw error;
+        if (error.message === "Data changed during publication") return read("reload");
+        if (name === "news") return read("no-store", path);
+        throw error;
       }
-    })();
+    });
     inflightSections.set(name, {version: record.version, task: task});
     task.finally(function () {if (inflightSections.get(name)?.task === task) inflightSections.delete(name);}).catch(function () {});
     return task;
@@ -455,10 +479,12 @@
     adoptPipelineHealth(bundle.health);return changed;
   }
 
-  async function fetchJson(url) {
-    var response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(12000) });
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    return response.json();
+  async function fetchJson(url, timeout) {
+    return withFetchDeadline(timeout || 12000, async function (signal) {
+      var response = await fetch(url, { cache: "no-store", signal: signal });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    });
   }
 
   async function refreshQuote(options) {
@@ -1462,10 +1488,12 @@
     $("newsFreshness").textContent = items.length ? "最新收录原文 · "+formatShortDate(new Date(items[0].publishedAt)) : preview && !state.researchFailures?.length ? "更新中" : "暂无有效发布";
     var staleNewsSources=state.news.sourceStatus.filter(function(source){return source.freshness==='stale';}).map(function(source){return source.source;});
     var changeNote=state.news.changes?" · 本轮新增 "+state.news.changes.added+" 条、修订 "+state.news.changes.revised+" 条":"";
+    var checkedAt = state.news.checkedAt || (Date.parse(state.news.generatedAt) > 0 ? state.news.generatedAt : null);
     $("newsSourceState").textContent = cachedPreview && items.length
       ? "上次预览 · " + (cachedPreview.checkedAt ? "采集于 " + formatDateTime(cachedPreview.checkedAt) + " · " : "") +
         (navigator.onLine === false ? "离线，待联网核对。" : state.researchFailures?.length ? "未能核对更新，保留上次预览。" : "正在核对更新。")
-      : (provisional && items.length ? "原文预览 · 黄金相关性尚待核对。 " : "") + "最近采集 "+formatDateTime(state.news.checkedAt||state.news.generatedAt)+" · "+state.news.sourceStatus.filter(function(source){return source.ok;}).length+" / "+state.news.sourceStatus.length+" 渠道可用"+changeNote+(state.news.lastChangeAt?" · 最近入库 "+formatDateTime(state.news.lastChangeAt):"")+(staleNewsSources.length?"。原文停更："+staleNewsSources.join("、"):"")+((state.researchFailures||[]).length?" · 本次核对失败，保留原记录":"");
+      : !checkedAt ? (provisional && items.length ? "原文预览 · " : "") + (navigator.onLine === false ? "当前离线，尚未读取采集记录。" : state.researchFailures?.length ? "未能读取采集记录。可点上方「核对更新」重试。" : "正在读取采集记录。")
+      : (provisional && items.length ? "原文预览 · 黄金相关性尚待核对。 " : "") + "最近采集 "+formatDateTime(checkedAt)+" · "+state.news.sourceStatus.filter(function(source){return source.ok;}).length+" / "+state.news.sourceStatus.length+" 渠道可用"+changeNote+(state.news.lastChangeAt?" · 最近入库 "+formatDateTime(state.news.lastChangeAt):"")+(staleNewsSources.length?"。原文停更："+staleNewsSources.join("、"):"")+((state.researchFailures||[]).length?" · 本次核对失败，保留原记录":"");
     var pending = (state.researchFailures || []).some(name => name === "news" || name === "analysisDesk" || typeof name === "number") ? "完整快照暂不可用，稍后重试。" : preview ? "正在读取完整快照。" : "正在核对黄金相关性。";
     var html = filtered.length ? filtered.slice(0,state.newsLimit).map(renderNewsItem).join("") : provisional
       ? '<div class="news-empty"><strong>' + pending + '</strong></div>'
@@ -1489,7 +1517,8 @@
     setText("researchPipelineDetail",(health?"资讯渠道 "+health.news.available+" / "+health.news.total+" 可用，市场来源 "+health.factors.available+" / "+health.factors.total+"。":"")+(delayed&&health?"已 "+Math.floor(age*60)+" 分钟没有新回执，自动恢复任务会检查断档；旧数据保留原时点。":"后台持续采集，每轮目标间隔 5 分钟；页面每 1 分钟核对。")+(state.news.failedSources.length?" 暂未获取："+state.news.failedSources.slice(0,3).join("、")+(state.news.failedSources.length>3?"等 "+state.news.failedSources.length+" 个渠道":"")+"。":"")+((state.researchFailures||[]).length?" 本次页面核对失败，将退避重试。":"")+(state.lastResearchCheckedAt?" 本页核对 "+formatDateTime(state.lastResearchCheckedAt)+"。":""));
     setText("researchPipelineClock",health?.generatedAt?formatDateTime(health.generatedAt):"尚无回执");
     setText("researchPublishedClock",state.news.items[0]?.publishedAt?formatDateTime(state.news.items[0].publishedAt):"暂无原文");
-    setText("researchDailyClock",state.news.checkedAt||state.news.generatedAt?formatDateTime(state.news.checkedAt||state.news.generatedAt):"暂无核对记录");
+    var checkedAt = state.news.checkedAt || (Date.parse(state.news.generatedAt) > 0 ? state.news.generatedAt : null);
+    setText("researchDailyClock",checkedAt ? formatDateTime(checkedAt) : "暂无核对记录");
     $("refreshResearchBtn").disabled=state.researchRefreshing||offline;setText("refreshResearchBtn",state.researchRefreshing?"正在核对…":"核对更新 ↻");
     $("researchRunLink").hidden=!health?.runUrl;$("researchRunLink").href=safeUrl(health?.runUrl);
   }

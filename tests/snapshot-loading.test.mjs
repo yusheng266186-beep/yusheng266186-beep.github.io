@@ -7,7 +7,8 @@ import {buildSiteSnapshot} from '../scripts/site-snapshot.mjs';
 const app = await readFile('assets/app.js','utf8');
 const extract = (from, to) => app.slice(app.indexOf(from),app.indexOf(to));
 const newsUI = extract('  function renderNewsFeed()', '  function renderResearchHealth()');
-const loading = extract('  function getSection(', '  function applySection(') +
+const deadline = extract('  async function withFetchDeadline(', '  async function fetchSiteSnapshot(');
+const loading = deadline + extract('  function getSection(', '  function applySection(') +
   extract('  async function loadChapterData()', '  function sectionIsCurrent(');
 const fixture = JSON.parse(await readFile('data/site-snapshot.json', 'utf8'));
 const news = JSON.parse(await readFile('data/news.json','utf8'));
@@ -32,7 +33,7 @@ test('preview displays originals without claiming gold relevance or a partial to
   let curated = 0;
   const render = runInNewContext(newsUI+';renderNewsFeed', {
     state, loadedSections, DATA:{}, document:{body:{dataset:{chapter:'intelligence'}}},
-    location:{protocol:'https:'}, $:el, normalizeNews:x=>x, formatShortDate:()=>'', formatDateTime:()=>'', SOURCES:[],
+    location:{protocol:'https:'}, navigator:{onLine:true}, $:el, normalizeNews:x=>x, formatShortDate:()=>'', formatDateTime:()=>'', SOURCES:[],
     setText:(id,text)=>{el(id).textContent=text;}, renderNewsItem:x=>x.title,
     window:{AurumAnalysis:{build:()=>({ready:true})},AurumResearchIntelligence:{feed:()=>{curated++;return [item];}}}
   });
@@ -58,7 +59,7 @@ test('news paints before a stalled desk; a stale CDN object is reloaded and veri
     loadedSections:new Map(),inflightSections:new Map(),document:{body:{dataset:{chapter:'intelligence'}}},
     SiteData:{files:{news:newsURL,analysisDesk:deskURL},forChapter:()=>['news','analysisDesk'],
       decodeResource:(value,sha)=>{if(value!==sha)throw Error('Data changed during publication');return value;}},
-    AbortSignal, $:()=>({open:false}),
+    AbortSignal:{}, AbortController, setTimeout, clearTimeout, $:()=>({open:false}),
     async fetch(url,options){
       calls.push([url,options.priority,options.cache]);
       if(url.includes(deskURL)) await deskResponse;
@@ -118,7 +119,7 @@ test('the normal loader consumes the minute-matched early request once and falls
   let fallback = 0;
   const fetchSiteSnapshot = runInNewContext(source+';fetchSiteSnapshot', {
     window, Date:class extends Date {static now(){return now;}},
-    SiteData:{valid:x=>x?.ok}, fetchJson: async value=>{assert.equal(value,url);return {id:++fallback+1};}
+    SiteData:{valid:x=>x?.ok}, fetchJson: async value=>{assert.equal(value,url);return {ok:true,id:++fallback+1};}
   });
   assert.equal((await fetchSiteSnapshot()).id,1);
   assert.equal(window.__aurumSnapshotRequest,null);
@@ -148,4 +149,28 @@ test('the fully filtered briefing is not blocked by the prediction ledger',async
   assert.ok(loadedSections.has('analysisDesk'));
   finishLedger();
   await done;
+});
+
+test('an Android-style browser without AbortSignal.timeout can load the snapshot, even if the query URL fails', async()=>{
+  const source = deadline + extract('  async function fetchSiteSnapshot()', '  function adoptSiteSnapshot(') +
+    extract('  async function fetchJson(', '  async function refreshQuote(');
+  const calls=[];
+  const snapshot=runInNewContext(source+';fetchSiteSnapshot',{
+    window:{}, SiteData:{valid:row=>row?.schema===1}, AbortSignal:{}, AbortController, setTimeout, clearTimeout,
+    async fetch(url,{signal}) {
+      assert.ok(signal && !signal.aborted);
+      calls.push(url);
+      if(url.includes('?')) throw TypeError('WebView blocked query');
+      return {ok:true,json:async()=>({schema:1,newsPreview:[{title:'快照'}]})};
+    }
+  });
+  assert.equal((await snapshot()).newsPreview[0].title,'快照');
+  assert.deepEqual(calls.map(url=>url.includes('?')),[true,false]);
+});
+
+test('request deadline still aborts a stuck body without relying on AbortSignal.timeout',async()=>{
+  const fn=runInNewContext(deadline+';withFetchDeadline',{AbortSignal:{},AbortController,setTimeout,clearTimeout});
+  let signal;
+  await assert.rejects(fn(5,s=>{signal=s;return new Promise(()=>{});}),/超时/);
+  assert.equal(signal.aborted,true);
 });
