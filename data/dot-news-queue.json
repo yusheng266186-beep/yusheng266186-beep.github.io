@@ -3,34 +3,52 @@
   "jobs": [
     {
       "schema": 1,
-      "key": "b4e4a744d5cafa01867cd0229f43944b7a2a04a8d54259c1bbde60594fa27e1d",
+      "key": "f0765aa9e4dc07ea7d4eba941b2f4b1fc48a9f14e1e3765f0a51bba7c5e1c276",
       "ids": [
-        "N-6e7e506c7eb76454"
+        "N-0d961bb2efd7ecf4",
+        "N-18cfbe5416f52c42",
+        "N-195937f66949ec90",
+        "N-2e654f937df8888f",
+        "N-4cb440db72e9bf7b",
+        "N-548eb612062da44e",
+        "N-5ccc4a6146020ac7",
+        "N-6e7e506c7eb76454",
+        "N-a86f24ec2df712e6",
+        "N-ed47f57fdc9d0635"
       ],
       "fingerprints": {
-        "N-6e7e506c7eb76454": "fabb53b2958f0936"
+        "N-0d961bb2efd7ecf4": "8c60ab6914f5c1ab",
+        "N-18cfbe5416f52c42": "e3626de09858d0ac",
+        "N-195937f66949ec90": "5ed8e550a04ee79a",
+        "N-2e654f937df8888f": "038db89e4ef56b02",
+        "N-4cb440db72e9bf7b": "87d541bfa41a7eb7",
+        "N-548eb612062da44e": "26152f6b89c9262d",
+        "N-5ccc4a6146020ac7": "ee08718825f5d7e8",
+        "N-6e7e506c7eb76454": "fabb53b2958f0936",
+        "N-a86f24ec2df712e6": "6a671e6d773f5f7d",
+        "N-ed47f57fdc9d0635": "55a5bba261d01a42"
       },
       "input": {
-        "asOf": "2026-12-01T02:12:47.089Z",
-        "anchor": "2026-11-30",
-        "inputKey": "4906872b15249013",
+        "asOf": "2026-12-01T19:04:03.128Z",
+        "anchor": "2026-12-01",
+        "inputKey": "9f8c0ee0fb481284",
         "evidence": [
           {
             "id": "P-CLOSE",
             "type": "price",
             "label": "最近已确认收盘",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-11-30T15:30:00+08:00",
-            "knownAt": "2026-11-30T20:15:02.085Z",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-01T15:30:00+08:00",
+            "knownAt": "2026-12-01T14:07:48.538Z",
             "observedChange": "最近已确认收盘，非正在成交的实时报价"
           },
           {
             "id": "P-RETURN20",
             "type": "price",
             "label": "20个交易记录涨跌",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-11-30T15:30:00+08:00",
-            "knownAt": "2026-11-30T20:15:02.085Z",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-01T15:30:00+08:00",
+            "knownAt": "2026-12-01T14:07:48.538Z",
             "observedChange": "过去窗口的价格下降"
           },
           {
@@ -39,9 +57,9 @@
             "factorId": "cny",
             "label": "人民币 / 美元",
             "source": "ecb",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T14:58:01.941Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "knownAt": "2026-12-01T14:59:25.696Z",
+            "observedChange": "人民币/美元下降；人民币相对美元走强"
           },
           {
             "id": "F-usd",
@@ -49,147 +67,8 @@
             "factorId": "usd",
             "label": "美元 / 欧元代理",
             "source": "ecb",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T14:58:01.941Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T21:11:32.866Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-11-27T00:00:00Z",
-            "knownAt": "2026-11-28T02:42:25.212Z",
-            "observedChange": "权益波动代理上升"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T21:11:32.866Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T21:11:32.866Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-11-24T00:00:00Z",
-            "knownAt": "2026-11-30T20:30:45.862Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T21:11:32.866Z",
-            "observedChange": "10 年盈亏平衡通胀近似下降"
-          },
-          {
-            "id": "N-6e7e506c7eb76454",
-            "type": "event",
-            "label": "锚定“白色石油”价格支点 一份锂积蓄新能源产业发展势能",
-            "summary": "开栏语：产业链供应链安全稳定，是经济发展的关键支撑。当前，外部环境复杂多变，大宗商品价格波动加剧，实体企业经营面临压力。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-11-30T22:23:38.000Z",
-            "knownAt": "2026-12-01T00:10:38.186Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "4d3619cafd13bdd4",
-          "P-RETURN20": "02ed1bda1e50067c",
-          "F-cny": "3c5e6dd93f37ffd1",
-          "F-usd": "361e30d78e3f1a1b",
-          "F-realRates": "08f1179aa4ea835a",
-          "F-risk": "4d411faddfbbf193",
-          "F-nominal2y": "ef7dcf2f800ded61",
-          "F-yieldCurve": "2959c4a2204ad43c",
-          "F-positioning": "8b12f0b68a768ef2",
-          "F-inflation": "e73df9b00ca72484",
-          "N-6e7e506c7eb76454": "fabb53b2958f0936"
-        }
-      }
-    },
-    {
-      "schema": 1,
-      "key": "88d31c8f26aa685b11a1720d7bf7fb78c6fbac77cc81dacde3e2be5f0bb2d710",
-      "ids": [
-        "N-548eb612062da44e"
-      ],
-      "fingerprints": {
-        "N-548eb612062da44e": "26152f6b89c9262d"
-      },
-      "input": {
-        "asOf": "2026-12-01T03:45:12.584Z",
-        "anchor": "2026-11-30",
-        "inputKey": "6b87d77166700667",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-11-30T15:30:00+08:00",
-            "knownAt": "2026-12-01T02:17:42.792Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-11-30T15:30:00+08:00",
-            "knownAt": "2026-12-01T02:17:42.792Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T14:58:01.941Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T14:58:01.941Z",
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "knownAt": "2026-12-01T14:59:25.696Z",
             "observedChange": "美元/欧元上升；美元相对欧元走强"
           },
           {
@@ -268,9 +147,64 @@
             "factorId": "sofr",
             "label": "纽约联储 SOFR",
             "source": "纽约联储",
-            "publishedAt": "2026-11-27T00:00:00Z",
-            "knownAt": "2026-12-01T03:19:13.126Z",
+            "publishedAt": "2026-11-30T00:00:00Z",
+            "knownAt": "2026-12-01T13:01:06.370Z",
             "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-0d961bb2efd7ecf4",
+            "type": "event",
+            "label": "欧洲股市连续第四日上涨 矿业股和能源股领涨",
+            "summary": "欧洲股市连续第四个交易日上涨，延续了从AI相关动荡中反弹的势头。 斯托克欧洲600指数收盘上涨0.8%。随着油价攀升，能源股领涨。矿业股和银行股也走高，汽车股则下跌。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-01T18:52:12.000Z",
+            "knownAt": "2026-12-01T18:54:00.968Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-2e654f937df8888f",
+            "type": "event",
+            "label": "特朗普重申美国不再需要与伊朗达成协议",
+            "summary": "美国总统特朗普向记者表示，美国不需要与伊朗达成协议。 “我们无意以任何方式或形式寻求达成协议，”他在白宫表示。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-01T18:51:27.000Z",
+            "knownAt": "2026-12-01T18:54:00.968Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-a86f24ec2df712e6",
+            "type": "event",
+            "label": "Comex Gold Settles 1.03% Lower at $3600.40",
+            "summary": "Gold settled 1% lower and silver fell 0.3%, with both metals down for a second-consecutive session.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-01T18:40:00.000Z",
+            "knownAt": "2026-12-01T18:44:01.538Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-195937f66949ec90",
+            "type": "event",
+            "label": "UN says Israel and Hezbollah may have committed war crimes in Lebanon conflict",
+            "summary": "Israel rejects the report as biased, saying the message from the UN human rights office is that “terrorism pays”.",
+            "source": "BBC World",
+            "publishedAt": "2026-12-01T17:47:29.000Z",
+            "knownAt": "2026-12-01T17:58:18.945Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-18cfbe5416f52c42",
+            "type": "event",
+            "label": "欧洲债市：油价飙升推动德国国债创9月份以来最大跌幅",
+            "summary": "德国国债收益率曲线熊平，债券价格料创9月份以来最大跌幅，受油价飙升以及美国JOLTS职位空缺和ISM制造业数据强于预期推动。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-01T17:29:15.000Z",
+            "knownAt": "2026-12-01T17:58:18.945Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
           },
           {
             "id": "N-548eb612062da44e",
@@ -282,13 +216,57 @@
             "knownAt": "2026-11-30T23:39:47.785Z",
             "conditional": true,
             "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-6e7e506c7eb76454",
+            "type": "event",
+            "label": "锚定“白色石油”价格支点 一份锂积蓄新能源产业发展势能",
+            "summary": "开栏语：产业链供应链安全稳定，是经济发展的关键支撑。当前，外部环境复杂多变，大宗商品价格波动加剧，实体企业经营面临压力。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-11-30T22:23:38.000Z",
+            "knownAt": "2026-12-01T00:10:38.186Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-4cb440db72e9bf7b",
+            "type": "event",
+            "label": "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says, as fighting escalates",
+            "summary": "The war, initiated by the U.S. and Israel against Iran in late February, has drawn Gulf states into the broadening conflict, disrupting global energy supplies.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-01T04:06:48.000Z",
+            "knownAt": "2026-12-01T04:10:04.892Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-ed47f57fdc9d0635",
+            "type": "event",
+            "label": "黄金短期让位股票？渣打下调黄金评级至中性、上调股票至超配",
+            "summary": "来源：金十 渣打银行正在调整股票与黄金之间的资产配置。随着美国经济数据展现韧性、美元保持强势，以及美股从近期低点反弹，该行认为黄金短期面临的下行压力有所增加...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-01T03:03:16.000Z",
+            "knownAt": "2026-12-01T05:22:08.933Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-5ccc4a6146020ac7",
+            "type": "event",
+            "label": "沙特领导的联军称胡塞武装向利雅得发射巡航导弹",
+            "summary": "沙特领导的驻也门联军周二表示，随着双方冲突持续，伊朗支持的胡塞武装向沙特阿拉伯首都利雅得发射了两枚巡航导弹和多架无人机。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-01T06:15:25.000Z",
+            "knownAt": "2026-12-01T06:33:37.212Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
           }
         ],
         "evidenceByFingerprint": {
-          "P-CLOSE": "6c3c8e90789759c8",
-          "P-RETURN20": "a6229cc034648df0",
-          "F-cny": "3c5e6dd93f37ffd1",
-          "F-usd": "361e30d78e3f1a1b",
+          "P-CLOSE": "eedda4e96bed5f29",
+          "P-RETURN20": "804e4fb0056e8644",
+          "F-cny": "a91955c9c5d34389",
+          "F-usd": "51cae3754768dbe7",
           "F-realRates": "08f1179aa4ea835a",
           "F-risk": "2cca616a1ac4ed4a",
           "F-nominal2y": "ef7dcf2f800ded61",
@@ -296,7 +274,16 @@
           "F-positioning": "8b12f0b68a768ef2",
           "F-inflation": "e73df9b00ca72484",
           "F-broadUsd": "e1fff5189dcac536",
-          "F-sofr": "75fa0fe6ea27aa5c",
+          "F-sofr": "04ed9a5b237750b1",
+          "N-0d961bb2efd7ecf4": "8c60ab6914f5c1ab",
+          "N-2e654f937df8888f": "038db89e4ef56b02",
+          "N-a86f24ec2df712e6": "6a671e6d773f5f7d",
+          "N-195937f66949ec90": "5ed8e550a04ee79a",
+          "N-18cfbe5416f52c42": "e3626de09858d0ac",
+          "N-5ccc4a6146020ac7": "ee08718825f5d7e8",
+          "N-4cb440db72e9bf7b": "87d541bfa41a7eb7",
+          "N-ed47f57fdc9d0635": "55a5bba261d01a42",
+          "N-6e7e506c7eb76454": "fabb53b2958f0936",
           "N-548eb612062da44e": "26152f6b89c9262d"
         }
       }
