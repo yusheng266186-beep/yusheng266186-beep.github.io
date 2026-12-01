@@ -1,0 +1,93 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {runInNewContext} from 'node:vm';
+import {buildSiteSnapshot} from '../scripts/site-snapshot.mjs';
+
+const app = await readFile('assets/app.js','utf8');
+const extract = (from, to) => app.slice(app.indexOf(from),app.indexOf(to));
+const newsUI = extract('  function renderNewsFeed()', '  function renderResearchHealth()');
+const loading = extract('  function getSection(', '  function applySection(') +
+  extract('  async function loadChapterData()', '  function sectionIsCurrent(');
+const fixture = JSON.parse(await readFile('data/site-snapshot.json', 'utf8'));
+const news = JSON.parse(await readFile('data/news.json','utf8'));
+
+test('the first response contains five dated originals, but not the news archive', () => {
+  const snapshot = buildSiteSnapshot({...fixture, news}, {});
+  const recent = news.items.filter(row => Number.isFinite(Date.parse(row.publishedAt)))
+    .sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0,5);
+  assert.deepEqual(snapshot.newsPreview.map(row => row.publishedAt),recent.map(row => row.publishedAt));
+  assert.deepEqual(snapshot.newsPreview.map(row => row.url),recent.map(row => row.url));
+  assert.ok(snapshot.newsPreview.every(row => !('versions' in row)));
+  assert.ok(Buffer.byteLength(JSON.stringify(snapshot)) < 160 * 1024);
+});
+
+test('preview displays originals without claiming gold relevance or a partial total; the full feed retains its curation', () => {
+  const nodes = {};
+  const el = id => nodes[id] ||= {};
+  const item = {title:'一条原文',category:'macro',publishedAt:fixture.generatedAt};
+  const loadedSections = new Map();
+  const state = {newsQuery:'',newsFilter:'all',newsLimit:5,news:{items:[item],sourceStatus:[]},
+    siteSnapshot:{newsPreview:[item]}, analysisDesk:{intelligence:{}}};
+  let curated = 0;
+  const render = runInNewContext(newsUI+';renderNewsFeed', {
+    state, loadedSections, DATA:{}, document:{body:{dataset:{chapter:'intelligence'}}},
+    location:{protocol:'https:'}, $:el, normalizeNews:x=>x, formatShortDate:()=>'', formatDateTime:()=>'', SOURCES:[],
+    setText:(id,text)=>{el(id).textContent=text;}, renderNewsItem:x=>x.title,
+    window:{AurumAnalysis:{build:()=>({ready:true})},AurumResearchIntelligence:{feed:()=>{curated++;return [item];}}}
+  });
+  render();
+  assert.match(el('newsList').innerHTML,/一条原文/);
+  assert.match(el('newsSourceState').textContent,/原文预览/);
+  assert.doesNotMatch(el('newsResultCount').textContent,/1 \/ 1/);
+  assert.equal(el('moreNews').hidden,true);
+  assert.equal(curated,0);
+  loadedSections.set('news','v1'); loadedSections.set('analysisDesk','a1'); loadedSections.set('history','h1'); loadedSections.set('research','r1'); render();
+  assert.equal(curated,1);
+  assert.equal(el('newsResultCount').textContent,'已显示 1 / 1 条');
+});
+
+test('news paints before a stalled desk; a stale CDN object is reloaded and verified',async()=>{
+  const calls=[], applied=[];
+  const newsURL='news.json',deskURL='analysis-desk.json';
+  let finishDesk, paint;
+  const deskResponse=new Promise(resolve=>{finishDesk=resolve;});
+  const painted=new Promise(resolve=>{paint=resolve;});
+  const fn=runInNewContext(loading+';loadChapterData',{
+    state:{siteSnapshot:{resources:{news:{sha256:'a'.repeat(64),version:'one'},analysisDesk:{sha256:'b'.repeat(64),version:'two'}}}},
+    loadedSections:new Map(),inflightSections:new Map(),document:{body:{dataset:{chapter:'intelligence'}}},
+    SiteData:{files:{news:newsURL,analysisDesk:deskURL},forChapter:()=>['news','analysisDesk'],
+      decodeResource:(value,sha)=>{if(value!==sha)throw Error('Data changed during publication');return value;}},
+    AbortSignal, $:()=>({open:false}),
+    async fetch(url,options){
+      calls.push([url,options.priority,options.cache]);
+      if(url.includes(deskURL)) await deskResponse;
+      return {ok:true,arrayBuffer:()=>url.includes(deskURL)?'b'.repeat(64):options.cache==='reload'?'a'.repeat(64):'stale'};
+    },
+    applySection:(name,value)=>{applied.push(name);return !!value;},renderNewsFeed:paint
+  });
+  const done=fn();
+  await painted;
+  assert.deepEqual(applied,['news']);
+  assert.deepEqual(calls.map(row=>row.slice(1)),[['high','force-cache'],['low','force-cache'],['high','reload']]);
+  finishDesk();
+  const result=await done;
+  assert.equal(result.changed,true);
+  assert.deepEqual(applied,['news','analysisDesk']);
+});
+
+test('the provider label does not abort page startup before any analysis has arrived', async()=>{
+  const ui = await readFile('assets/analysis-ui.js','utf8');
+  const render = ui.slice(ui.indexOf(' function render(input)'),ui.indexOf(' function advice(type)'));
+  const provider={};
+  const fn=runInNewContext('let latest,published;'+render+';render',{
+    $:id=>id==='modelAdmin-live-provider'?provider:null,
+    dotResponsible:()=>false,modelLabel:x=>x
+  });
+  fn({analysisDesk:null});
+  assert.equal(provider.hidden,true);
+  assert.equal(provider.textContent,'');
+  fn({analysisDesk:{narration:{model:'example',provider:'openai-codex',configRevision:1},aiPolicy:{liveRoute:{provider:'openai-codex',revision:1}}}});
+  assert.equal(provider.hidden,false);
+  assert.match(provider.textContent,/example/);
+});

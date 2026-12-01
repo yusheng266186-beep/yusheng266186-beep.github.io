@@ -267,10 +267,22 @@
   function getSection(name, record) {
     var active = inflightSections.get(name);
     if (active?.version === record.version) return active.task;
+    var url = "data/" + SiteData.files[name] + "?rev=" + record.sha256.slice(0, 24);
+    var priority = document.body.dataset.chapter === "intelligence" ? (name === "news" ? "high" : "low") : "auto";
+    var signal = AbortSignal.timeout(15000);
     var task = (async function () {
-      var response = await fetch("data/" + SiteData.files[name] + "?rev=" + record.sha256.slice(0, 24), {cache:"no-cache", signal:AbortSignal.timeout(15000)});
-      if (!response.ok) throw Error("HTTP " + response.status);
-      return SiteData.decodeResource(await response.arrayBuffer(), record.sha256);
+      async function read(cache) {
+        var response = await fetch(url, {cache: cache, priority: priority, signal: signal});
+        if (!response.ok) throw Error("HTTP " + response.status);
+        return SiteData.decodeResource(await response.arrayBuffer(), record.sha256);
+      }
+      // These URLs are hash-versioned. If a CDN served a different publication
+      // under this URL during deployment, bypass the browser cache and recheck it.
+      try { return await read("force-cache"); }
+      catch (error) {
+        if (error.message !== "Data changed during publication") throw error;
+        return read("reload");
+      }
     })();
     inflightSections.set(name, {version: record.version, task: task});
     task.finally(function () {if (inflightSections.get(name)?.task === task) inflightSections.delete(name);}).catch(function () {});
@@ -302,14 +314,17 @@
     var names = SiteData.forChapter(chapter, {reports: chapter === "forecast" && $("forecastDetails").open || chapter === "intelligence" && $("forecastResearchArchive").open,
       study: chapter === "forecast" && $("forecastStudy").open});
     var requests = names.map(function (name) {return [name, snapshot.resources[name]];}).filter(function ([name, record]) {return record && loadedSections.get(name) !== record.version;});
-    var results = await Promise.allSettled(requests.map(function ([name, record]) {return getSection(name, record);}));
     var changed = false, failed = [];
-    results.forEach(function (result, index) {
-      var [name, record] = requests[index];
+    await Promise.all(requests.map(async function ([name, record]) {
+      var value;
+      try { value = await getSection(name, record); } catch {}
       if (state.siteSnapshot.resources[name]?.version !== record.version || loadedSections.get(name) === record.version) return;
-      if (result.status === "fulfilled" && applySection(name, result.value)) {loadedSections.set(name, record.version); changed = true;}
-      else failed.push(name);
-    });
+      if (value && applySection(name, value)) {
+        loadedSections.set(name, record.version);
+        changed = true;
+        if (name === "news" && document.body.dataset.chapter === "intelligence") renderNewsFeed();
+      } else failed.push(name);
+    }));
     return {changed: changed, failed: failed};
   }
 
@@ -327,11 +342,13 @@
 
   async function revealChapterData() {
     if (!state.siteSnapshot) return refreshResearchData(true);
+    if (document.body.dataset.chapter === "intelligence") renderNewsFeed();
     var details = await loadChapterData();
     if (details.changed) redrawPublishedData();
     if (details.failed.length) {
       state.researchFailures = details.failed;
       renderResearchHealth();
+      if (document.body.dataset.chapter === "intelligence") renderNewsFeed();
     }
   }
 
@@ -348,6 +365,7 @@
       state.researchFailures = details.failed;
       state.researchFailureCount = details.failed.length ? (state.researchFailureCount||0)+1 : 0;
       if (details.changed) redrawPublishedData();
+      else if (document.body.dataset.chapter === "intelligence") renderNewsFeed();
     } catch(error) {state.researchFailures=[0,1,2,3];state.researchFailureCount=(state.researchFailureCount||0)+1;renderIntelligence();}
     finally {state.researchRefreshing=false;renderResearchHealth();}
   }
@@ -1363,21 +1381,38 @@
   function renderIntelligence() {
     renderResearchHealth();
     window.AurumAnalysisUI?.render({history:state.history,news:state.news,research:state.research,publication:state.publication,analysisDesk:state.analysisDesk,notify:showToast});
+    renderNewsFeed();
+  }
+
+  function renderNewsFeed() {
     var query = state.newsQuery.trim().toLocaleLowerCase();
-    var baseDesk = window.AurumAnalysis?.build({history:state.history,news:state.news,research:state.research,publication:state.publication});
-    var curated = window.AurumResearchIntelligence?.feed(state.news.items,baseDesk,state.analysisDesk?.intelligence,{all:state.newsFilter === "raw"}) || state.news.items;
+    var raw = state.newsFilter === "raw";
+    var onlineChapter = location.protocol !== "file:" && document.body.dataset.chapter === "intelligence";
+    var hasNews = loadedSections.has("news") || !!DATA.news;
+    var preview = onlineChapter && !hasNews;
+    var reviewing = onlineChapter && !raw && !["analysisDesk", "history", "research"].every(function (name) {return loadedSections.has(name);});
+    var items = preview ? normalizeNews({items:state.siteSnapshot?.newsPreview}).items : state.news.items;
+    var provisional = preview || reviewing;
+    // Don't present unreviewed originals as the finished gold-related list.
+    // Once available, the full list still uses the same evidence and review gates.
+    var baseDesk = !provisional && window.AurumAnalysis?.build({history:state.history,news:state.news,research:state.research,publication:state.publication});
+    var curated = !provisional && window.AurumResearchIntelligence?.feed(items,baseDesk,state.analysisDesk?.intelligence,{all:raw}) || items;
     var filtered = curated.filter(function (item) {
       var category = ["all","raw"].includes(state.newsFilter) || (state.newsFilter === "high" ? item.weight >= 60 : item.category === state.newsFilter);
       return category && (!query || (item.title+" "+item.source).toLocaleLowerCase().includes(query));
     });
-    $("newsFreshness").textContent = state.news.items.length ? "最新收录原文 · "+formatShortDate(new Date(state.news.items[0].publishedAt)) : "暂无有效发布";
+    $("newsFreshness").textContent = items.length ? "最新收录原文 · "+formatShortDate(new Date(items[0].publishedAt)) : preview && !state.researchFailures?.length ? "更新中" : "暂无有效发布";
     var staleNewsSources=state.news.sourceStatus.filter(function(source){return source.freshness==='stale';}).map(function(source){return source.source;});
     var changeNote=state.news.changes?" · 本轮新增 "+state.news.changes.added+" 条、修订 "+state.news.changes.revised+" 条":"";
-    $("newsSourceState").textContent = "最近采集 "+formatDateTime(state.news.checkedAt||state.news.generatedAt)+" · "+state.news.sourceStatus.filter(function(source){return source.ok;}).length+" / "+state.news.sourceStatus.length+" 渠道可用"+changeNote+(state.news.lastChangeAt?" · 最近入库 "+formatDateTime(state.news.lastChangeAt):"")+(staleNewsSources.length?"。原文停更："+staleNewsSources.join("、"):"")+((state.researchFailures||[]).length?" · 本次核对失败，保留原记录":"");
-    var html = filtered.length ? filtered.slice(0,state.newsLimit).map(renderNewsItem).join("") : '<div class="news-empty"><strong>暂时没有匹配的原文。</strong><p>试试其他关键词，或切换资讯类别。</p></div>';
+    $("newsSourceState").textContent = (provisional && items.length ? "原文预览 · 黄金相关性尚待核对。 " : "") + "最近采集 "+formatDateTime(state.news.checkedAt||state.news.generatedAt)+" · "+state.news.sourceStatus.filter(function(source){return source.ok;}).length+" / "+state.news.sourceStatus.length+" 渠道可用"+changeNote+(state.news.lastChangeAt?" · 最近入库 "+formatDateTime(state.news.lastChangeAt):"")+(staleNewsSources.length?"。原文停更："+staleNewsSources.join("、"):"")+((state.researchFailures||[]).length?" · 本次核对失败，保留原记录":"");
+    var pending = (state.researchFailures || []).some(name => name === "news" || name === "analysisDesk" || typeof name === "number") ? "完整快照暂不可用，稍后重试。" : preview ? "正在读取完整快照。" : "正在核对黄金相关性。";
+    var html = filtered.length ? filtered.slice(0,state.newsLimit).map(renderNewsItem).join("") : provisional
+      ? '<div class="news-empty"><strong>' + pending + '</strong></div>'
+      : '<div class="news-empty"><strong>暂时没有匹配的原文。</strong><p>试试其他关键词，或切换资讯类别。</p></div>';
     if (state.newsHTML !== html) { $("newsList").innerHTML = html; state.newsHTML = html; }
-    setText("newsResultCount", "已显示 "+Math.min(state.newsLimit,filtered.length)+" / "+filtered.length+" 条");
-    $("moreNews").hidden = filtered.length <= state.newsLimit;
+    setText("newsResultCount", provisional ? (items.length ? "暂显示最新原文 · " + pending : "") : "已显示 "+Math.min(state.newsLimit,filtered.length)+" / "+filtered.length+" 条");
+    $("moreNews").hidden = provisional || filtered.length <= state.newsLimit;
+    if ($("sourceGrid").childElementCount) return;
     $("sourceGrid").innerHTML = SOURCES.map(function (source) {
       return '<a class="source-card" href="' + safeUrl(source.url) +
         '" target="_blank" rel="noreferrer"><div><span>' + escapeHtml(source.tier) +
