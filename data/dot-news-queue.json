@@ -1,177 +1,7 @@
 {
   "schema": 1,
-  "jobs": [
-    {
-      "schema": 1,
-      "key": "93c839ab24e421f146d0e82fb8519bee6b95cf9587e83b6144cde97225328af4",
-      "ids": [
-        "N-ef50481c8cb25dce"
-      ],
-      "fingerprints": {
-        "N-ef50481c8cb25dce": "e3b3db42b279fcfa"
-      },
-      "input": {
-        "asOf": "2026-12-02T13:31:57.160Z",
-        "anchor": "2026-12-02",
-        "inputKey": "c9e778af5fce9df1",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-02T15:30:00+08:00",
-            "knownAt": "2026-12-02T09:06:49.360Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-02T15:30:00+08:00",
-            "knownAt": "2026-12-02T09:06:49.360Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-01T00:00:00Z",
-            "knownAt": "2026-12-01T14:59:25.696Z",
-            "observedChange": "人民币/美元下降；人民币相对美元走强"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-01T00:00:00Z",
-            "knownAt": "2026-12-01T14:59:25.696Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T21:11:32.866Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-01T00:00:00Z",
-            "knownAt": "2026-12-02T02:18:11.069Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T21:11:32.866Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T21:11:32.866Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-11-24T00:00:00Z",
-            "knownAt": "2026-11-30T20:30:45.862Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T21:11:32.866Z",
-            "observedChange": "10 年盈亏平衡通胀近似下降"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-11-27T00:00:00Z",
-            "knownAt": "2026-12-01T03:19:13.126Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-01T00:00:00Z",
-            "knownAt": "2026-12-02T13:01:49.335Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-ef50481c8cb25dce",
-            "type": "event",
-            "label": "GDP by County and Personal Income by County, 2025",
-            "summary": "Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from a 127.2 percent increase in Esmeralda County, NV, to a 32.4 percent decline in Haskell County, KS. Personal income, in current dollars, increased in 3,087 counties, and decreased in 28 counties in 2025. County-level changes ranged from a 49.5 percent incr",
-            "source": "BEA Economic Releases",
-            "publishedAt": "2026-12-02T13:30:00.000Z",
-            "knownAt": "2026-12-02T13:31:52.504Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "a8913a8a37aaa214",
-          "P-RETURN20": "ce185030576d94ba",
-          "F-cny": "a91955c9c5d34389",
-          "F-usd": "51cae3754768dbe7",
-          "F-realRates": "08f1179aa4ea835a",
-          "F-risk": "b22904a54307ca2b",
-          "F-nominal2y": "ef7dcf2f800ded61",
-          "F-yieldCurve": "2959c4a2204ad43c",
-          "F-positioning": "8b12f0b68a768ef2",
-          "F-inflation": "e73df9b00ca72484",
-          "F-broadUsd": "e1fff5189dcac536",
-          "F-sofr": "2b7cbaa13d2ba3b5",
-          "N-ef50481c8cb25dce": "e3b3db42b279fcfa"
-        }
-      }
-    }
-  ],
+  "jobs": [],
   "accepted": [
-    {
-      "key": "a43b85d45becddee34094de3902d4648ef3a2a00f920cb27ae3bdc5a41ae8f4c",
-      "mode": "production",
-      "accepted": 4,
-      "narration": true,
-      "at": "2026-12-01T19:24:45.961Z",
-      "sourceSha": "5484f7112b2c106bfde7d4758e3af961c5f418c4"
-    },
     {
       "key": "9a4b1e797a059539f228de8ccd2b41ec230e0153d7797a413aca697177864309",
       "mode": "production",
@@ -547,6 +377,14 @@
       "narration": true,
       "at": "2026-12-02T13:26:54.331Z",
       "sourceSha": "a5e75f524c7c91b76b09fe9e426224f2d07e86a8"
+    },
+    {
+      "key": "93c839ab24e421f146d0e82fb8519bee6b95cf9587e83b6144cde97225328af4",
+      "mode": "production",
+      "accepted": 1,
+      "narration": true,
+      "at": "2026-12-02T13:37:54.004Z",
+      "sourceSha": "406fd55e7947865aad46357a51dd888410d31979"
     }
   ]
 }
