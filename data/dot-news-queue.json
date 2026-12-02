@@ -1,177 +1,7 @@
 {
   "schema": 1,
-  "jobs": [
-    {
-      "schema": 1,
-      "key": "0f2e1c947d391a9e55c87a5c1986ee6ba7252b04999346ccedb5a46716bdf804",
-      "ids": [
-        "N-36c7fd916f892237"
-      ],
-      "fingerprints": {
-        "N-36c7fd916f892237": "71b98311a5d9c223"
-      },
-      "input": {
-        "asOf": "2026-12-02T00:40:47.038Z",
-        "anchor": "2026-12-01",
-        "inputKey": "2760091853a12f84",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-01T15:30:00+08:00",
-            "knownAt": "2026-12-01T20:10:22.934Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-01T15:30:00+08:00",
-            "knownAt": "2026-12-01T20:10:22.934Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-01T00:00:00Z",
-            "knownAt": "2026-12-01T14:59:25.696Z",
-            "observedChange": "人民币/美元下降；人民币相对美元走强"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-01T00:00:00Z",
-            "knownAt": "2026-12-01T14:59:25.696Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T21:11:32.866Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-12-01T02:28:24.337Z",
-            "observedChange": "权益波动代理上升"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T21:11:32.866Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T21:11:32.866Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-11-24T00:00:00Z",
-            "knownAt": "2026-11-30T20:30:45.862Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-11-30T21:11:32.866Z",
-            "observedChange": "10 年盈亏平衡通胀近似下降"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-11-27T00:00:00Z",
-            "knownAt": "2026-12-01T03:19:13.126Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-11-30T00:00:00Z",
-            "knownAt": "2026-12-01T13:01:06.370Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-36c7fd916f892237",
-            "type": "event",
-            "label": "受美债收益率与油价上涨提振 日本10年期国债收益率大幅攀升",
-            "summary": "周三，受美联储加息预期升温及油价上涨影响，日本基准国债收益率追随美国国债收益率走高而大幅攀升。日本10年期基准国债收益率上涨6个基点，至2.715%。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-02T00:36:52.000Z",
-            "knownAt": "2026-12-02T00:40:44.332Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "eedda4e96bed5f29",
-          "P-RETURN20": "804e4fb0056e8644",
-          "F-cny": "a91955c9c5d34389",
-          "F-usd": "51cae3754768dbe7",
-          "F-realRates": "08f1179aa4ea835a",
-          "F-risk": "2cca616a1ac4ed4a",
-          "F-nominal2y": "ef7dcf2f800ded61",
-          "F-yieldCurve": "2959c4a2204ad43c",
-          "F-positioning": "8b12f0b68a768ef2",
-          "F-inflation": "e73df9b00ca72484",
-          "F-broadUsd": "e1fff5189dcac536",
-          "F-sofr": "04ed9a5b237750b1",
-          "N-36c7fd916f892237": "71b98311a5d9c223"
-        }
-      }
-    }
-  ],
+  "jobs": [],
   "accepted": [
-    {
-      "key": "9f2aef1dff66605432132122140433663f6f916b4bc72c37e6fe1d1953abbdbc",
-      "mode": "production",
-      "accepted": 1,
-      "narration": true,
-      "at": "2026-11-30T21:06:38.290Z",
-      "sourceSha": "7ac33cd001aa4eb4779b47e5e6034cdb2c248dac"
-    },
     {
       "key": "ef6f3fd824b591ba9e0f35316eeeaa87948837b01f5e3c630a1adad8ac56c049",
       "mode": "production",
@@ -547,6 +377,14 @@
       "narration": true,
       "at": "2026-12-02T00:25:11.382Z",
       "sourceSha": "df89d6c6ec1e8428f6855dd7f1d9b8da89656f72"
+    },
+    {
+      "key": "0f2e1c947d391a9e55c87a5c1986ee6ba7252b04999346ccedb5a46716bdf804",
+      "mode": "production",
+      "accepted": 1,
+      "narration": true,
+      "at": "2026-12-02T00:45:48.008Z",
+      "sourceSha": "51ea88955c74c23ae1785cb95c6219dcd6445afb"
     }
   ]
 }
