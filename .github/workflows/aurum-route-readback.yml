@@ -1,0 +1,51 @@
+name: AURUM route availability diagnostic
+on:
+  push:
+    branches: [aurum-route-readback-20261130]
+    paths: [.github/workflows/aurum-route-readback.yml]
+permissions: {}
+jobs:
+  readback:
+    if: github.repository == 'yusheng266186-beep/yusheng266186-beep.github.io' && github.ref == 'refs/heads/aurum-route-readback-20261130'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check authenticated route without displaying credential or response
+        env:
+          ROUTE_ENDPOINT: ${{ vars.AURUM_MODEL_ENDPOINT }}
+          ROUTE_KEY: ${{ secrets.AURUM_MODEL_RUNNER_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.error, urllib.parse, urllib.request
+          root = 'https://1459223409-lnoxklunue.ap-chengdu.tencentscf.com'
+          url = urllib.parse.urlsplit(os.environ.get('ROUTE_ENDPOINT',''))
+          if f'{url.scheme}://{url.netloc}' != root:
+              print('endpoint_missing_or_unexpected')
+              raise SystemExit(0)
+          token = os.environ.get('ROUTE_KEY','')
+          if not re.fullmatch(r'[A-Za-z0-9_-]{25,128}',token):
+              print('runner_format_or_missing')
+              raise SystemExit(0)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          try:
+              req=urllib.request.Request(root+'/runner/route',headers={'Authorization':'Bearer '+token})
+              with urllib.request.build_opener(NoRedirect).open(req,timeout=8) as res:
+                  v=json.loads(res.read(4096))
+              if v.get('schema')==1 and isinstance(v.get('revision'),int) and re.fullmatch(r'[a-z0-9][a-z0-9-]{0,39}',v.get('provider','')):
+                  print('route_response_valid_'+('dot' if v['provider']=='dot' else 'external'))
+              else:
+                  print('route_response_invalid')
+          except urllib.error.HTTPError as exc:
+              code=''
+              try:
+                  value=json.loads(exc.read(4096)).get('error','')
+                  if value in ('MODEL_SERVICE_UNAVAILABLE','COS_UNAVAILABLE','COS_REQUEST_FAILED','COS_CONFIG_REQUIRED','AUTH_REQUIRED','ACCESS_DENIED','STORE_UNAVAILABLE','STORE_READ_FAILED','COS_READ_FAILED','COS_ERROR','CONFIG_NOT_FOUND') or re.fullmatch(r'(COS|STORE)_[A-Z0-9_]{2,40}',value):
+                      code=value
+              except Exception:
+                  pass
+              print('route_http_'+str(exc.code)+(('_'+code) if code else '_unclassified'))
+          except Exception as exc:
+              print('route_error_'+type(exc).__name__)
+          PY
