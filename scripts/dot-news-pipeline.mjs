@@ -1,9 +1,16 @@
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
-import {validateResearch} from './research-agent.mjs';
+import {researchInput,validateResearch} from './research-agent.mjs';
 const require=createRequire(import.meta.url),I=require('../assets/research-intelligence.js');
 export const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 export const model='dot',schema=1,receiptBranch='aurum-dot-receipts';
+// A current Dot review is keyed to published headline and summary, not the fetched article body.
+export const currentDotReviewIds=(desk,intelligence,now)=>Object.values(I.current(desk,intelligence,now).reviews).filter(r=>r.model===model).map(r=>r.id);
+export function dotPendingCount(desk,intelligence,articles,now){
+ const reviewed=new Set(currentDotReviewIds(desk,intelligence,now));
+ // Do not exclude queued work: it is pending until a valid receipt actually imports.
+ return researchInput(desk,intelligence,articles,now).pendingIds.filter(id=>!reviewed.has(id)).length;
+}
 const ident=/^[a-f0-9]{64}$/,shaRE=/^[a-f0-9]{40}$/;
 // use public, already-published source snippets only, never imported article bodies or model credentials
 export function batch(desk,input,workIds=input.workIds){
