@@ -4,7 +4,7 @@ import {decision,RESEARCH_POLICY} from './research-policy.mjs';
 import {drainResearchQueue} from './research-queue.mjs';
 import {VERSION,generateResearch,updateCases,researchInput,readResearchConfig} from './research-agent.mjs';
 import {buildSnapshot} from './news-factor-pipeline.mjs';
-import {addFactFingerprints,batch,isFresh,accept} from './dot-news-pipeline.mjs';
+import {addFactFingerprints,batch,isFresh,accept,currentDotReviewIds,dotPendingCount} from './dot-news-pipeline.mjs';
 import {bindLiveResearch} from './live-model-route.mjs';
 import {enrichArticles} from './article-evidence.mjs';
 const require=createRequire(import.meta.url),Analysis=require('../assets/analysis-engine.js'),Intelligence=require('../assets/research-intelligence.js'),json=async file=>{try{return JSON.parse(await readFile(file,'utf8'));}catch{return null;}},save=async(file,data)=>{await writeFile(file+'.tmp',JSON.stringify(data,null,2)+'\n');await rename(file+'.tmp',file);};
@@ -70,10 +70,7 @@ if(dotEnabled&&desk.ready&&(!backlogFile||dotActive)){
   }
  }
  const queued=keep.flatMap(w=>w.ids);
- // Dot reviews the public headline and summary. A fetched article body alone does not invalidate that review.
- // The existing event fingerprint still changes when the public evidence itself is revised.
- const reviewedByDot=Object.values(Intelligence.current(desk,intelligence,now).reviews).filter(r=>r.model==='dot').map(r=>r.id);
- const source=researchInput(desk,intelligence,articles,now,{excludeIds:[...queued,...reviewedByDot]});
+ const source=researchInput(desk,intelligence,articles,now,{excludeIds:[...queued,...currentDotReviewIds(desk,intelligence,now)]});
  const selected=addFactFingerprints(batch(desk,source),desk);
  if(selected&&keep.length<12&&!keep.some(w=>w.key===selected.key))keep.push(selected);
  if(keep.length||raw.length)await save(qfile,{schema:1,jobs:keep,accepted:accepted.slice(-48)});
@@ -82,7 +79,8 @@ async function checkpoint(queue){
  const time=Date.now();
  if(desk.ready)intelligence.cases=updateCases(intelligence.cases,desk,null,history,time);
  intelligence.stats=Intelligence.current(desk,intelligence,time).stats;intelligence.factorSnapshot=buildSnapshot(desk,intelligence,time);desk.intelligence=intelligence;
- const pending=desk.ready?researchInput(desk,intelligence,articles,time).backlog:0,next=decision({desk,previous:Intelligence.compatible(desk,desk.narration)?{narration:{...desk.narration,inputKey:desk.inputKey}}:null,usage,now:time,configured,backlog:pending});
+ const countPending=dotActive||liveRoute?.provider==='dot'?dotPendingCount:(d,i,a,t)=>researchInput(d,i,a,t).backlog;
+ const pending=desk.ready?countPending(desk,intelligence,articles,time):0,next=decision({desk,previous:Intelligence.compatible(desk,desk.narration)?{narration:{...desk.narration,inputKey:desk.inputKey}}:null,usage,now:time,configured,backlog:pending});
  let progress=previous?.aiPolicy?.lastBulkReview;
  if(bulk&&desk.ready){
   const currentIds=new Set(desk.events.map(event=>event.id)),retired=bulk.targetIds.filter(id=>!currentIds.has(id)).length;

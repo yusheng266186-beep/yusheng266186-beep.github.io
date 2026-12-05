@@ -1,5 +1,7 @@
+import {researchInput} from '../scripts/research-agent.mjs';
+import {createRequire} from 'node:module';
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-import {batch,accept,addFactFingerprints,dispatchSignal,digest} from '../scripts/dot-news-pipeline.mjs';
+import {batch,accept,addFactFingerprints,dispatchSignal,digest,dotPendingCount} from '../scripts/dot-news-pipeline.mjs';
 const desk=JSON.parse(readFileSync(new URL('../data/analysis-desk.json',import.meta.url)));
 const e=desk.events[0],p=desk.facts.find(row=>row.kind==='price');
 const input={asOf:desk.generatedAt,anchor:desk.price.origin,inputKey:desk.inputKey,workIds:[e.id],evidence:[{id:e.id,type:'event',label:e.label,summary:e.summary,articleExcerpt:'private text not forwarded'},{id:p.id,type:'price',label:p.label}]};
@@ -20,4 +22,20 @@ test('validated result accepted, stale work and partial coverage rejected',()=>{
  assert.throws(()=>accept(changed,w,receipt),/DRIFT/);
  const shifted={...desk,facts:desk.facts.map(f=>f.id===p.id?{...f,value:(f.value??0)+1}:f)};
  assert.equal(accept(shifted,w,receipt).narration,null);
+});
+
+test('Dot pending count ignores body-only updates, but counts revisions and unreviewed queued items',()=>{
+ const I=createRequire(import.meta.url)('../assets/research-intelligence.js');
+ const t=Date.parse(desk.generatedAt);
+ const accepted=accept(desk,w,receipt,t);
+ const previous={version:I.version,reviews:accepted.reviews};
+ const single={...desk,events:[e]};
+ const latestArticle={key:I.articleKey(e),status:'ok',capturedAt:desk.generatedAt,excerpt:'The publisher refreshed the full article.'};
+ assert.equal(researchInput(single,previous,[latestArticle],t).backlog,1);
+ assert.equal(dotPendingCount(single,previous,[latestArticle],t),0);
+ const revised={...single,events:[{...e,summary:e.summary+' Updated headline evidence.'}]};
+ assert.equal(dotPendingCount(revised,previous,[],t),1);
+ const inFlight=researchInput(revised,previous,[],t,{excludeIds:[e.id]});
+ assert.equal(inFlight.backlog,1);
+ assert.deepEqual(inFlight.workIds,[]);
 });
