@@ -298,6 +298,304 @@
           "N-8f84a644eb1ee13e": "8166513ee166c01a"
         }
       }
+    },
+    {
+      "schema": 1,
+      "key": "336cd44acc4193f44f8876e3ff6dfe6a794d71452309515a4757391d15bb8f2e",
+      "ids": [
+        "N-1375f5c327304ecf",
+        "N-25e3367a1acb8e42",
+        "N-4d364f98bc08b902",
+        "N-4fdc892eb8d681ce",
+        "N-6bd56cda1921b06c",
+        "N-c2fb7c8eb632fcc2",
+        "N-c56ce48ac64d0d1a",
+        "N-dd1add2bf357f9f7",
+        "N-f4e46d74e0f64576",
+        "N-ff73aa30ff3e2382"
+      ],
+      "fingerprints": {
+        "N-1375f5c327304ecf": "26292bbc573825e4",
+        "N-25e3367a1acb8e42": "2d825a409e7eb8b4",
+        "N-4d364f98bc08b902": "687b598a64ca1cc8",
+        "N-4fdc892eb8d681ce": "06897a5bf4fde2e7",
+        "N-6bd56cda1921b06c": "13930f58e68139d4",
+        "N-c2fb7c8eb632fcc2": "764d1b1ab75187c0",
+        "N-c56ce48ac64d0d1a": "f244c694cf4f3a24",
+        "N-dd1add2bf357f9f7": "dead48a784649905",
+        "N-f4e46d74e0f64576": "b5fcc8050095ffed",
+        "N-ff73aa30ff3e2382": "1d6d42724c887e3c"
+      },
+      "input": {
+        "asOf": "2026-12-05T04:42:04.908Z",
+        "anchor": "2026-12-04",
+        "inputKey": "a83559dcddab3cbe",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-04T15:30:00+08:00",
+            "knownAt": "2026-12-05T02:13:12.592Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-04T15:30:00+08:00",
+            "knownAt": "2026-12-05T02:13:12.592Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-04T14:59:23.038Z",
+            "observedChange": "人民币/美元下降；人民币相对美元走强"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-04T14:59:23.038Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-03T00:00:00Z",
+            "knownAt": "2026-12-04T01:28:19.769Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-05T02:33:52.067Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-03T00:00:00Z",
+            "knownAt": "2026-12-04T01:28:19.769Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-03T00:00:00Z",
+            "knownAt": "2026-12-04T01:28:19.769Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "knownAt": "2026-12-02T18:24:26.179Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "knownAt": "2026-12-04T20:31:51.852Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-03T00:00:00Z",
+            "knownAt": "2026-12-04T01:28:19.769Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-11-27T00:00:00Z",
+            "knownAt": "2026-12-01T03:19:13.126Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-03T00:00:00Z",
+            "knownAt": "2026-12-04T13:01:56.226Z",
+            "observedChange": "纽约联储 SOFR下降"
+          },
+          {
+            "id": "N-c2fb7c8eb632fcc2",
+            "type": "event",
+            "label": "欧洲债市：德国国债上涨 科技股下跌引发避险需求及美国就业数据弱",
+            "summary": "德国国债创两周来最大涨幅，因科技股下跌引发避险买盘，以及美国11月非农就业人数意外减少。 意大利和法国国债表现优于大多数欧元区其他国家的国债...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-04T18:36:40.000Z",
+            "knownAt": "2026-12-04T18:39:39.482Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-ff73aa30ff3e2382",
+            "type": "event",
+            "label": "万斯会见卡塔尔和阿联酋官员，协调对伊朗沟通事宜",
+            "summary": "据两名知情美国官员透露，美国副总统万斯周四在白宫会见了卡塔尔和阿联酋高级官员，以协调与伊朗的沟通渠道。 消息人士称，尽管美国与伊朗目前并未开展任何实质性谈判...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-04T18:35:42.000Z",
+            "knownAt": "2026-12-04T18:39:39.482Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-25e3367a1acb8e42",
+            "type": "event",
+            "label": "美联储降息或有助于抑制通胀 非主流观点令特朗普经济顾问颇感兴趣",
+            "summary": "白宫国家经济委员会主任凯文·哈塞特特别提到了一种非主流观点，即降低短期利率可能有助于抑制通胀，还能为削减预算赤字创造条件。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-04T17:18:59.000Z",
+            "knownAt": "2026-12-04T17:22:19.576Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-6bd56cda1921b06c",
+            "type": "event",
+            "label": "经济学家料美联储4个月内至少加息两次 无人预测下周上调50个基点",
+            "summary": "一项调查发现，经济学家预计美联储将在四个月内至少再加息两次，因为持续的通胀会迫使决策层试图抑制经济中推高价格的部分需求。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-04T16:34:14.000Z",
+            "knownAt": "2026-12-04T16:36:46.165Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-4d364f98bc08b902",
+            "type": "event",
+            "label": "10-year Treasury yield slides after unexpected November decline in jobs",
+            "summary": "Treasury yields were lower on Friday as the economy unexpectedly lost 6,000 jobs in November.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-04T15:50:03.000Z",
+            "knownAt": "2026-12-04T20:01:12.549Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-f4e46d74e0f64576",
+            "type": "event",
+            "label": "【沥燃日报】原油继续推涨沥燃反弹，低硫燃料油领涨上行",
+            "summary": "来源：能源研发中心 【燃料油】 期货：12月2日国内白天收盘，主力FU2701收4093元/吨，涨幅2.50%，持仓11.40万手，日增仓+4908手；主力LU2701日收5025元/吨，涨幅5.28%...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-02T22:36:00.000Z",
+            "knownAt": "2026-12-02T23:39:56.800Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-dd1add2bf357f9f7",
+            "type": "event",
+            "label": "PTA期货陪伴二十载！聚酯产业链经营逻辑有哪些变化？",
+            "summary": "来源：期货日报 2026年，聚酯产业链企业经营压力加大。一方面，中东地缘冲突推高原油、对二甲苯（PX）价格，PTA产业原料供应受到冲击；另一方面，终端需求偏弱...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-02T23:31:48.000Z",
+            "knownAt": "2026-12-02T23:45:34.096Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-1375f5c327304ecf",
+            "type": "event",
+            "label": "突发！德国驻乌使馆遭袭！巴拿马运河通行，生变！美联储12月加息概率上升！铜价反弹能走多远？",
+            "summary": "来源：期货日报 早上好，一起看下最新消息。 乌克兰称俄无人机袭击德国驻乌使馆 据央视新闻报道，当地时间2日，乌克兰总统泽连斯基表示...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-02T23:31:48.000Z",
+            "knownAt": "2026-12-02T23:45:34.096Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-4fdc892eb8d681ce",
+            "type": "event",
+            "label": "韩国修订后的《外汇交易法》生效，收紧对加密资产跨境转移的监管",
+            "summary": "韩国财政部周四表示，韩国已开始实施修订后的外汇规则，旨在加强对虚拟资产跨境转移的监管。 根据修订后的《外汇交易法》，从事虚拟资产跨境转移业务的加密货币平台运营商...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-03T00:09:51.000Z",
+            "knownAt": "2026-12-03T00:10:34.500Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-c56ce48ac64d0d1a",
+            "type": "event",
+            "label": "美联储下周加息几成定局？华尔街大佬接连警告：此举或铸成大错！",
+            "summary": "文章来源：财联社 美联储在下周的政策会议上加息似乎已经板上钉钉。根据CME美联储观察工具，加息25个基点的概率已超90%。但一些华尔街顶级专家们却开始纷纷发出警告称...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-03T00:13:00.000Z",
+            "knownAt": "2026-12-03T01:16:58.600Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "18a5d6119d37a8cd",
+          "P-RETURN20": "107bdc32cdc97260",
+          "F-cny": "e73bce20f2f19bba",
+          "F-usd": "8910249d20ea6e69",
+          "F-realRates": "3727345c0fd40164",
+          "F-risk": "4284f45396606bb3",
+          "F-nominal2y": "d57ec774a6a95a46",
+          "F-yieldCurve": "3cd96f1e2005409e",
+          "F-oil": "fdc5aa55aba071af",
+          "F-positioning": "ab16282bfe03abdb",
+          "F-inflation": "e0a46cda010a319c",
+          "F-broadUsd": "e1fff5189dcac536",
+          "F-sofr": "52690824280447bc",
+          "N-c2fb7c8eb632fcc2": "764d1b1ab75187c0",
+          "N-ff73aa30ff3e2382": "1d6d42724c887e3c",
+          "N-25e3367a1acb8e42": "2d825a409e7eb8b4",
+          "N-6bd56cda1921b06c": "13930f58e68139d4",
+          "N-4d364f98bc08b902": "687b598a64ca1cc8",
+          "N-c56ce48ac64d0d1a": "f244c694cf4f3a24",
+          "N-4fdc892eb8d681ce": "06897a5bf4fde2e7",
+          "N-dd1add2bf357f9f7": "dead48a784649905",
+          "N-1375f5c327304ecf": "26292bbc573825e4",
+          "N-f4e46d74e0f64576": "b5fcc8050095ffed"
+        }
+      }
     }
   ],
   "accepted": [
