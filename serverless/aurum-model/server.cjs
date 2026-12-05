@@ -11,7 +11,11 @@ const {completeKimi} = require('./kimi.cjs');
 
 const env = process.env;
 const origin = 'https://yusheng266186-beep.github.io';
-const store = new COSStore({prefix: 'training-control-v1/'});
+const cosOptions = {prefix: 'training-control-v1/'};
+const roleContextMode = env.AURUM_SCF_REQUEST_ROLE === 'true';
+const requestStore = roleContextMode ? require('./request-store.cjs').createRequestStore(COSStore, cosOptions) : null;
+const platformContext = roleContextMode ? require('./scf-request-context.cjs').readScfRoleContext : null;
+const store = requestStore?.store || new COSStore(cosOptions);
 const adminSessions = createAdminSession({store, env});
 const quotaJobs = {
   get: key => store.get('aurum-model/' + key),
@@ -123,7 +127,7 @@ async function state() {
     accounts: pool.accounts, accountRevision: pool.revision};
 }
 
-async function handle(req, res) {
+async function handle(req, res, runStore) {
   if (req.headers.origin === origin) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
@@ -142,15 +146,15 @@ async function handle(req, res) {
     return send(res, 204, null);
   }
   if (req.method !== (readOnly ? 'GET' : 'POST')) return send(res, 405, {error: 'METHOD_NOT_ALLOWED'});
-  if (path === '/admin/session') return send(res, 200, await adminSessions.login(await json(req, 1024)));
+  if (path === '/admin/session') return runStore(async () => send(res, 200, await adminSessions.login(await json(req, 1024))));
   const runner = path.startsWith('/runner/');
   let adminSession;
   if (runner) {
     const secret = /^Bearer ([A-Za-z0-9_-]{25,128})$/.exec(req.headers.authorization || '')?.[1];
     if (!checkedKey(secret, env.AURUM_RUNNER_DIGEST)) return send(res, 401, {error: 'AUTH_REQUIRED'});
-  } else {
-    adminSession = await adminSessions.authenticate(req.headers.authorization);
   }
+  return runStore(async () => {
+  if (!runner) adminSession = await adminSessions.authenticate(req.headers.authorization);
   if (path === '/admin/state') return send(res, 200, await state());
   if (path === '/admin/logout') {
     await adminSessions.logout(adminSession);
@@ -218,10 +222,17 @@ async function handle(req, res) {
   if (typeof response.output !== 'string' || !response.output.trim() || response.output.length > 160_000) throw problem('MODEL_INCOMPLETE', 502);
   const usage = Object.fromEntries(['input', 'output', 'thinking'].map(key => [key, Number(response.usage?.[key]) || 0]));
   return send(res, 200, {...modelInfo(generation), revision, output: response.output, usage});
+  });
 }
 
 http.createServer((req, res) => {
-  handle(req, res).catch(error => {
+  const runStore = async work => {
+    if (!requestStore) return work();
+    const auth = platformContext(req);
+    if (!auth) throw problem('STORE_ROLE_CONTEXT_REQUIRED', 502);
+    return requestStore.run(auth, work);
+  };
+  handle(req, res, runStore).catch(error => {
     if (res.destroyed || res.headersSent) return;
     const code = /^[A-Z][A-Z0-9_]{2,58}$/.test(error.message) ? error.message : 'MODEL_SERVICE_UNAVAILABLE';
     const status = Number.isInteger(error.status) && error.status >= 400 && error.status < 600 ? error.status : 502;

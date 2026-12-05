@@ -1,4 +1,5 @@
 #!/bin/bash
 set -e
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+export AURUM_SCF_REQUEST_ROLE=true
 exec /var/lang/node20/bin/node server.cjs
