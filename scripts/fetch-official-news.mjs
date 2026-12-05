@@ -3,6 +3,7 @@ import path from "node:path";
 import { mergeFeedResults,failedFeedSnapshot,goldRelevant,feedReceipt } from "./news-utils.mjs";
 import {fetchText} from "./fetch-utils.mjs";
 import {centralBankFeeds, fetchCentralBankFeed} from "./central-bank-feeds.mjs";
+import {isBlsReleaseFeed,readBlsRelease} from "./bls-feed.mjs";
 import Evidence from "../assets/evidence.js";
 
 const sources = [
@@ -22,13 +23,13 @@ const sources = [
 ];
 
 const outputPath = path.resolve("data/news.json");
+let previous = {};
+try { previous = JSON.parse(await readFile(outputPath,"utf8")); } catch {}
 const settled = await Promise.allSettled([
   ...sources.map(fetchSource),
   ...centralBankFeeds.map(source=>fetchCentralBankFeed(source)),
   fetchSgeNotices(),fetchSinaNews()
 ]);
-let previous = {};
-try { previous = JSON.parse(await readFile(outputPath,"utf8")); } catch {}
 const sourceNames=[...sources.map(s => s[1]), ...centralBankFeeds.map(source=>source.name), "上海黄金交易所","新浪财经滚动"];
 let nextPayload;
 try{nextPayload=mergeFeedResults(previous,settled,sourceNames);}
@@ -47,6 +48,11 @@ if (normalize(current) !== normalize(next) || previous.generatedAt !== nextPaylo
 
 async function fetchSource([id, name, url]) {
   const xml = await fetchText(url);
+  if(isBlsReleaseFeed(id)){
+    const item=await readBlsRelease({xml,id,clean,fetchText,previous:previous.items||[]});
+    const record={...item,source:name,impact:"neutral",weight:82,category:"macro"};
+    return feedReceipt([record],[record]);
+  }
   const parsed=parseItems(xml,{id,name,url}).filter(item=>Date.parse(item.publishedAt)<=Date.now()+300000);
   if(!parsed.length)throw Error(`${name} returned no valid dated feed`);
   const items=parsed.filter(item=>!['fed-all','bbc-world','cnbc-economy','cnbc-top','wsj-markets','marketwatch'].includes(id)||isGoldRelevant(item)).slice(0,16);
