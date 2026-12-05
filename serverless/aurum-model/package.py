@@ -39,6 +39,6 @@ with zipfile.ZipFile(worker) as source, zipfile.ZipFile(output, "w", compression
             roots.extend(dep.decode() for dep in re.findall(rb"""require\(['"]\./([\w.-]+)['"]\)""", data))
         target.writestr(name, json.dumps(adjusted[name], ensure_ascii=False) if name in adjusted else data)
         written.add(name)
-    for name in ("server.cjs", "admin-session.cjs", "scf_bootstrap"):
+    for name in ("server.cjs", "admin-session.cjs", "request-store.cjs", "scf-request-context.cjs", "scf_bootstrap"):
         target.write(directory / name, name)
     target.write(site / "scripts/research-prompt.mjs", "research-prompt.mjs")
