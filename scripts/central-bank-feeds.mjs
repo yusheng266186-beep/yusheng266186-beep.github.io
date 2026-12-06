@@ -8,7 +8,11 @@ export const centralBankFeeds = [
   {id:'boc-official',name:'加拿大央行',url:'https://www.bankofcanada.ca/content_type/press-releases/feed/',maxAgeHours:90*24,
     select:title=>/monetary policy|policy (?:interest )?rate|interest rate|inflation/i.test(title)},
   {id:'rba-smp',name:'澳洲联储货币政策',url:'https://www.rba.gov.au/rss/rss-cb-smp.xml',maxAgeHours:150*24,
-    select:title=>/statements? on monetary policy/i.test(title)}
+    select:title=>/statements? on monetary policy/i.test(title)},
+  {id:'rba-decision',name:'澳洲联储利率决议',url:'https://www.rba.gov.au/rss/rss-cb-media-releases.xml',maxAgeHours:90*24,
+    decisionOnly:true,
+    select:(title,url)=>/^(?:statement by the monetary policy board:\s*)?monetary policy decision\s*$/i.test(title)
+      && /^\/media-releases\/\d{4}\/mr-\d{2}-\d{2,3}\.html$/i.test(new URL(url).pathname)}
 ];
 
 function readTag(raw, name) {
@@ -47,7 +51,7 @@ export function centralBankReceipt(xml, source, now=Date.now()) {
   const items=parsed.filter(item=>{
     if (seen.has(item.url)) return false;
     seen.add(item.url);
-    return source.select(item.title) || goldRelevant(item);
+    return source.select(item.title,item.url) || (!source.decisionOnly && goldRelevant(item));
   }).slice(0,8);
   return feedReceipt(parsed,items,{now,maxAgeHours:source.maxAgeHours});
 }

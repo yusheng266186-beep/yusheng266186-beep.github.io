@@ -48,3 +48,23 @@ test('freshness uses actual raw article dates, not RSS build times or filtered m
  const out=mergeFeedResults({items:[old]},[{status:'fulfilled',value:stopped},{status:'fulfilled',value:live}],['A','B'],now);
  assert.equal(out.sourceStatus[0].ok,false);assert.equal(out.sourceStatus[0].freshness,'stale');assert.equal(out.sourceStatus[1].ok,true);assert.deepEqual(out.failedSources,['A']);assert.equal(out.items[0].title,old.title);
 });
+
+test('the publication counts only differences retained under the news cap',()=>{
+ const full=Array.from({length:1500},(_,i)=>({...old,url:'https://a.test/a/'+i,
+   publishedAt:new Date(Date.parse(fresh.publishedAt)-i*60_000).toISOString(),firstSeenAt:now}));
+ const previous={items:full,lastChangeAt:now};
+ const check='2026-10-23T10:05:00Z',source=items=>[{status:'fulfilled',value:items}];
+ const unchanged=mergeFeedResults(previous,source([old]),['A'],check);
+ assert.deepEqual(unchanged.items,full);
+ assert.deepEqual(unchanged.changes,{added:0,revised:0});
+ assert.equal(unchanged.lastChangeAt,now);
+ assert.equal(unchanged.checkedAt,check);
+ const revised={...full[0],title:'correction'}, promoted={...fresh,publishedAt:'2026-10-23T09:00:00Z'};
+ const updated=mergeFeedResults(previous,source([old,promoted,{...promoted,summary:'confirmed'},revised]),['A'],check);
+ assert.deepEqual(updated.changes,{added:1,revised:1});
+ assert.equal(updated.lastChangeAt,check);
+ assert.equal(updated.items.length,1500);
+ assert.equal(updated.items[0].url,promoted.url);
+ assert.equal(updated.items.some(item=>item.url===full.at(-1).url),false);
+ assert.equal(updated.items[1].versions[0].title,full[0].title);
+});
