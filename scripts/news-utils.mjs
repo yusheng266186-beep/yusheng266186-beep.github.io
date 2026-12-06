@@ -9,22 +9,29 @@ export function mergeFeedResults(previous, results, sourceNames, now = new Date(
   const retained = (previous.items || []).filter(valid);
   const incoming = succeeded.flatMap(i => itemsOf(results[i]).filter(valid));
   const byURL = new Map(retained.map(x=>[x.url,{...x,firstSeenAt:x.firstSeenAt||now}]));
-  let added=0,revised=0;
+  const previousByURL = new Map(retained.map(item => [item.url,item]));
   for(const item of incoming){
     const old=byURL.get(item.url);
-    if(!old){byURL.set(item.url,{...item,firstSeenAt:now});added++;}
+    if(!old){byURL.set(item.url,{...item,firstSeenAt:now});}
     else if(old.title!==item.title||old.summary!==item.summary){
       const version=x=>({title:x.title,summary:x.summary,publishedAt:x.publishedAt,firstSeenAt:x.firstSeenAt});
       const versions=old.versions||[version(old)];
       byURL.set(item.url,{...item,firstSeenAt:old.firstSeenAt,versions:versions.concat({...version(item),firstSeenAt:now}).slice(-100)});
-      revised++;
     }
+  }
+  const items = [...byURL.values()].sort((a,b) => Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,1500);
+  // Count only changes the published snapshot actually retained, not candidates below the cap.
+  let added=0,revised=0;
+  for (const item of items) {
+    const old=previousByURL.get(item.url);
+    if (!old) added++;
+    else if (old.title!==item.title || old.summary!==item.summary) revised++;
   }
   return { generatedAt: now, checkedAt:now, lastChangeAt:added||revised?now:previous.lastChangeAt||null,changes:{added,revised},failedSources: failed, sourceStatus:sourceNames.map((source,i)=>{
     const old=(previous.sourceStatus||[]).find(s=>s.source===source)||{},ok=healthy.includes(i),received=results[i].status==='fulfilled'?itemsOf(results[i]).filter(valid):[],meta=results[i].value||{},stale=meta.stale===true;
     return {source,ok,checkedAt:now,lastSuccessAt:ok?now:old.lastSuccessAt||null,failureStreak:ok?0:(old.failureStreak||0)+1,received:received.length,latestPublishedAt:meta.latestPublishedAt||old.latestPublishedAt||null,parsedCount:meta.parsedCount??null,freshness:stale?'stale':ok?'current':'unavailable',
       error:ok?null:stale?'来源可访问，但原文已超过'+meta.maxAgeHours+'小时未更新':String(results[i].reason?.message||'No valid dated feed').slice(0,160)};
-  }), items: [...byURL.values()].sort((a,b) => Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,1500) };
+  }), items };
 }
 export function failedFeedSnapshot(previous,results,sourceNames,now){
  return {...previous,checkedAt:now,failedSources:sourceNames,sourceStatus:sourceNames.map((source,i)=>{const old=(previous.sourceStatus||[]).find(s=>s.source===source)||{};return {source,ok:false,checkedAt:now,lastSuccessAt:old.lastSuccessAt||null,failureStreak:(old.failureStreak||0)+1,error:String(results[i].reason?.message||'No valid dated feed').slice(0,160)};})};
