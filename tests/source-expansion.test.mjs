@@ -52,3 +52,16 @@ test('data parsers keep genuine dated observations, ignore invalid numbers, and 
  const context=Evidence.context({snapshots:research.snapshots},at);
  assert.ok(!context.drivers.some(f=>['broadUsd','sofr'].includes(f.id)));
 });
+
+test('RBA Media Releases admits only authentic published monetary policy decisions',()=>{
+ const decision=centralBankFeeds.find(s=>s.id==='rba-decision');
+ const released='2026-12-08T14:30+11:00', original='https://www.rba.gov.au/media-releases/2026/mr-26-32.html';
+ const xml='<rdf:RDF>'+release('Statement by the Monetary Policy Board: Monetary Policy Decision',original,released,'dc:date')
+   +release('Inflation research forum','https://www.rba.gov.au/media-releases/2026/mr-26-33.html',released,'dc:date')
+   +release('Monetary Policy Decision','https://www.rba.gov.au/other/announcement.html',released,'dc:date')
+   +release('Monetary Policy Decision','https://www.rba.gov.au/media-releases/2026/mr-26-34.html','2026-12-09T14:30+11:00','dc:date')+'</rdf:RDF>';
+ const result=centralBankReceipt(xml,decision,Date.parse('2026-12-08T03:31:00Z'));
+ assert.equal(result.parsedCount,3);
+ assert.deepEqual(result.items.map(({url,publishedAt})=>[url,publishedAt]),[[original,'2026-12-08T03:30:00.000Z']]);
+ assert.equal(result.stale,false);
+});
