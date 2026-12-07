@@ -1,6 +1,182 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "8f59f1cb7f258998f5c0b3ec99752bf6d8fa1be00c552f89615134f3f0cf31f3",
+      "ids": [
+        "N-0b1410801c57aa08",
+        "N-9a34d0c85566ed12"
+      ],
+      "fingerprints": {
+        "N-0b1410801c57aa08": "10fe55ebcb98a833",
+        "N-9a34d0c85566ed12": "5d1f6fa02e051fe6"
+      },
+      "input": {
+        "asOf": "2026-12-07T09:22:42.057Z",
+        "anchor": "2026-12-07",
+        "inputKey": "f08a7b5325e72957",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-07T15:30:00+08:00",
+            "knownAt": "2026-12-07T08:37:00.907Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-07T15:30:00+08:00",
+            "knownAt": "2026-12-07T08:37:00.907Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-04T14:59:23.038Z",
+            "observedChange": "人民币/美元下降；人民币相对美元走强"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-04T14:59:23.038Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-03T00:00:00Z",
+            "knownAt": "2026-12-04T01:28:19.769Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-05T02:33:52.067Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-03T00:00:00Z",
+            "knownAt": "2026-12-04T01:28:19.769Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-03T00:00:00Z",
+            "knownAt": "2026-12-04T01:28:19.769Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "knownAt": "2026-12-02T18:24:26.179Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "knownAt": "2026-12-04T20:31:51.852Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-03T00:00:00Z",
+            "knownAt": "2026-12-04T01:28:19.769Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-03T00:00:00Z",
+            "knownAt": "2026-12-04T13:01:56.226Z",
+            "observedChange": "纽约联储 SOFR下降"
+          },
+          {
+            "id": "N-0b1410801c57aa08",
+            "type": "event",
+            "label": "高盛策略师：对冲美联储转向鸽派带来的上行风险",
+            "summary": "高盛策略师表示，美联储转向鸽派、市场重燃对人工智能的乐观情绪，或是部分板块盈利超预期增长，都可能推动股市进一步上行。 由安德烈亚·费拉里奥牵头的团队...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-07T09:18:03.000Z",
+            "knownAt": "2026-12-07T09:22:40.398Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-9a34d0c85566ed12",
+            "type": "event",
+            "label": "摩根士丹利：对美股看法为4月以来最乐观",
+            "summary": "摩根士丹利迈克·威尔逊表示，近期抛售推紧金融条件，或让美联储本周释放偏温和信号，美股吸引力已经升至4月以来最高水平。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-07T09:17:33.000Z",
+            "knownAt": "2026-12-07T09:22:40.398Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "530ee3920d23127a",
+          "P-RETURN20": "dc8fb60c22fa63e8",
+          "F-cny": "e73bce20f2f19bba",
+          "F-usd": "8910249d20ea6e69",
+          "F-realRates": "3727345c0fd40164",
+          "F-risk": "4284f45396606bb3",
+          "F-nominal2y": "d57ec774a6a95a46",
+          "F-yieldCurve": "3cd96f1e2005409e",
+          "F-oil": "fdc5aa55aba071af",
+          "F-positioning": "ab16282bfe03abdb",
+          "F-inflation": "e0a46cda010a319c",
+          "F-sofr": "52690824280447bc",
+          "N-0b1410801c57aa08": "10fe55ebcb98a833",
+          "N-9a34d0c85566ed12": "5d1f6fa02e051fe6"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "65bd6dd0fb2b97069d78728801a4e531b1f5ab6f4ff2b74078d225b6bbf3efc0",
