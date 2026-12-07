@@ -1,177 +1,7 @@
 {
   "schema": 1,
-  "jobs": [
-    {
-      "schema": 1,
-      "key": "ee3ef595e65b120743fdf35b8fbe0459ee07d29d6283f8b0675c67af0b842101",
-      "ids": [
-        "N-630db165ba6d04b3"
-      ],
-      "fingerprints": {
-        "N-630db165ba6d04b3": "8d2368713f9863cf"
-      },
-      "input": {
-        "asOf": "2026-12-07T03:47:35.188Z",
-        "anchor": "2026-12-04",
-        "inputKey": "a2384354e7292afc",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-04T15:30:00+08:00",
-            "knownAt": "2026-12-07T02:30:22.042Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-04T15:30:00+08:00",
-            "knownAt": "2026-12-07T02:30:22.042Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-04T00:00:00Z",
-            "knownAt": "2026-12-04T14:59:23.038Z",
-            "observedChange": "人民币/美元下降；人民币相对美元走强"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-04T00:00:00Z",
-            "knownAt": "2026-12-04T14:59:23.038Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-03T00:00:00Z",
-            "knownAt": "2026-12-04T01:28:19.769Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-04T00:00:00Z",
-            "knownAt": "2026-12-05T02:33:52.067Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-03T00:00:00Z",
-            "knownAt": "2026-12-04T01:28:19.769Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-03T00:00:00Z",
-            "knownAt": "2026-12-04T01:28:19.769Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-oil",
-            "type": "factor",
-            "factorId": "oil",
-            "label": "WTI 原油",
-            "source": "oil",
-            "publishedAt": "2026-12-01T00:00:00Z",
-            "knownAt": "2026-12-02T18:24:26.179Z",
-            "observedChange": "原油价格下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-01T00:00:00Z",
-            "knownAt": "2026-12-04T20:31:51.852Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-03T00:00:00Z",
-            "knownAt": "2026-12-04T01:28:19.769Z",
-            "observedChange": "10 年盈亏平衡通胀近似下降"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-03T00:00:00Z",
-            "knownAt": "2026-12-04T13:01:56.226Z",
-            "observedChange": "纽约联储 SOFR下降"
-          },
-          {
-            "id": "N-630db165ba6d04b3",
-            "type": "event",
-            "label": "大唐黄金午前涨超7% 公司中期股东应占溢利同比大增379.3%",
-            "summary": "大唐黄金（08299）午前涨超7%，截至发稿，股价上涨7.14%，现报0.18港元，成交额1028.05万港元。 美国11月非农就业人数减少0.6万人，为2026年7月以来首次负增长...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-07T03:47:04.000Z",
-            "knownAt": "2026-12-07T03:47:33.340Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "876f5dab343813d9",
-          "P-RETURN20": "f4526978cb9f12d4",
-          "F-cny": "e73bce20f2f19bba",
-          "F-usd": "8910249d20ea6e69",
-          "F-realRates": "3727345c0fd40164",
-          "F-risk": "4284f45396606bb3",
-          "F-nominal2y": "d57ec774a6a95a46",
-          "F-yieldCurve": "3cd96f1e2005409e",
-          "F-oil": "fdc5aa55aba071af",
-          "F-positioning": "ab16282bfe03abdb",
-          "F-inflation": "e0a46cda010a319c",
-          "F-sofr": "52690824280447bc",
-          "N-630db165ba6d04b3": "8d2368713f9863cf"
-        }
-      }
-    }
-  ],
+  "jobs": [],
   "accepted": [
-    {
-      "key": "29afa86a6ebab8f3bb5ded0766b7add529db938e302ce4c16b22ee8a2964efba",
-      "mode": "production",
-      "accepted": 10,
-      "narration": true,
-      "at": "2026-12-05T04:41:21.920Z",
-      "sourceSha": "7c0366a3a9556a3f76cfe169148763cb871854d5"
-    },
     {
       "key": "9154ee56f3486dc7c9439e9ec8bde372d60b330d892a15b23bcd96048aff1988",
       "mode": "production",
@@ -547,6 +377,14 @@
       "narration": true,
       "at": "2026-12-07T03:31:48.322Z",
       "sourceSha": "84a224d79983201b974b2a99536ebb8a34a2967f"
+    },
+    {
+      "key": "ee3ef595e65b120743fdf35b8fbe0459ee07d29d6283f8b0675c67af0b842101",
+      "mode": "production",
+      "accepted": 1,
+      "narration": true,
+      "at": "2026-12-07T03:52:36.891Z",
+      "sourceSha": "7d40bddb391f41dfd47757b156a7ce44a8373051"
     }
   ]
 }
