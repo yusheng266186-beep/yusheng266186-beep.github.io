@@ -65,3 +65,24 @@ test('RBA Media Releases admits only authentic published monetary policy decisio
  assert.deepEqual(result.items.map(({url,publishedAt})=>[url,publishedAt]),[[original,'2026-12-08T03:30:00.000Z']]);
  assert.equal(result.stale,false);
 });
+
+test('Bank of England official News admits rate decisions, not schedules or placeholders',()=>{
+ const boe=centralBankFeeds.find(s=>s.id==='boe-decision');
+ const main='https://www.bankofengland.co.uk', path='/monetary-policy-summary-and-minutes/2026/';
+ const nov=main+path+'november-2026', dec=main+path+'december-2026';
+ const xml='<rss><channel>'
+  +release('Bank rate increased to 4% - November 2026 Monetary Policy Summary and Minutes',nov,'Thu, 05 Nov 2026 12:00:00 Z')
+  +release('Bank rate maintained at 3.75% - September 2026 Monetary Policy Summary and Minutes',main+path+'september-2026','Thu, 17 Sep 2026 12:00:00 +0100')
+  +release('December Monetary Policy Summary and minutes (to be published at 12pm)',dec,'Thu, 17 Dec 2026 12:00:00 Z')
+  +release('Bank rate held at 4% - December Monetary Policy Summary and Minutes',dec,'Thu, 17 Dec 2026 12:00:00 Z')
+  +release('Bank rate maintained at 4% - Monetary Policy Summary and Minutes',main+'/news/interest-rates','Mon, 07 Dec 2026 12:00:00 Z')
+  +release('Bank rate maintained at 4% - Monetary Policy Summary and Minutes','https://unofficial.invalid'+path+'november-2026','Mon, 07 Dec 2026 12:00:00 Z')
+  +'</channel></rss>';
+ const before=centralBankReceipt(xml,boe,Date.parse('2026-12-17T11:59:59Z'));
+ assert.deepEqual(before.items.map(({url,publishedAt})=>[url,publishedAt]),[
+  [nov,'2026-11-05T12:00:00.000Z'],[main+path+'september-2026','2026-09-17T11:00:00.000Z']
+ ]);
+ const after=centralBankReceipt(xml,boe,Date.parse('2026-12-17T12:00:01Z'));
+ assert.equal(after.items[0].url,dec);
+ assert.match(after.items[0].title,/held at 4%/);
+});
