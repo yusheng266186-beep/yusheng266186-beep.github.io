@@ -12,7 +12,11 @@ export const centralBankFeeds = [
   {id:'rba-decision',name:'澳洲联储利率决议',url:'https://www.rba.gov.au/rss/rss-cb-media-releases.xml',maxAgeHours:90*24,
     decisionOnly:true,
     select:(title,url)=>/^(?:statement by the monetary policy board:\s*)?monetary policy decision\s*$/i.test(title)
-      && /^\/media-releases\/\d{4}\/mr-\d{2}-\d{2,3}\.html$/i.test(new URL(url).pathname)}
+      && /^\/media-releases\/\d{4}\/mr-\d{2}-\d{2,3}\.html$/i.test(new URL(url).pathname)},
+  {id:'boe-decision',name:'英国央行利率决议',url:'https://www.bankofengland.co.uk/rss/news',maxAgeHours:90*24,
+    decisionOnly:true,
+    select:(title,url)=>/^bank rate (?:increased|raised|reduced|cut|lowered|maintained|held) (?:to|at) \d+(?:\.\d+)?%.*\bmonetary policy summary and minutes\b/i.test(title)
+      && /^\/monetary-policy-summary-and-minutes\/\d{4}\/[a-z]+-\d{4}\/?$/i.test(new URL(url).pathname)}
 ];
 
 function readTag(raw, name) {
@@ -50,8 +54,9 @@ export function centralBankReceipt(xml, source, now=Date.now()) {
   const seen=new Set();
   const items=parsed.filter(item=>{
     if (seen.has(item.url)) return false;
+    if (!source.select(item.title,item.url) && (source.decisionOnly || !goldRelevant(item))) return false;
     seen.add(item.url);
-    return source.select(item.title,item.url) || (!source.decisionOnly && goldRelevant(item));
+    return true;
   }).slice(0,8);
   return feedReceipt(parsed,items,{now,maxAgeHours:source.maxAgeHours});
 }
