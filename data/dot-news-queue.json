@@ -1,6 +1,168 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "c4d7d275aa5c9fa494f62f224be109d39bb44acd9f8b8f53162e10a1829a25d3",
+      "ids": [
+        "N-70cb9215c7636919"
+      ],
+      "fingerprints": {
+        "N-70cb9215c7636919": "c77a70d5a5ffb32f"
+      },
+      "input": {
+        "asOf": "2026-12-08T02:20:30.155Z",
+        "anchor": "2026-12-07",
+        "inputKey": "a8c84f4c61ca4cae",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-07T15:30:00+08:00",
+            "knownAt": "2026-12-07T20:39:32.722Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-07T15:30:00+08:00",
+            "knownAt": "2026-12-07T20:39:32.722Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-07T14:58:09.756Z",
+            "observedChange": "人民币/美元下降；人民币相对美元走强"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-07T14:58:09.756Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-07T21:50:45.815Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-05T02:33:52.067Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-07T21:50:45.815Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-07T21:50:45.815Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "knownAt": "2026-12-04T20:31:51.852Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-07T21:50:45.815Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-07T21:20:09.063Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-07T13:01:17.540Z",
+            "observedChange": "纽约联储 SOFR下降"
+          },
+          {
+            "id": "N-70cb9215c7636919",
+            "type": "event",
+            "label": "黄金股早盘涨幅居前 潼关黄金涨逾7%招金矿业涨逾5%",
+            "summary": "黄金股早盘涨幅居前，截至发稿，潼关黄金（00340）上涨6.77%，报2.525港元；招金矿业（01818）上涨5.39%，报17.02港元；山东黄金（01787）上涨5.23%，报17...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-08T02:17:41.000Z",
+            "knownAt": "2026-12-08T02:20:28.070Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "530ee3920d23127a",
+          "P-RETURN20": "dc8fb60c22fa63e8",
+          "F-cny": "c84b81f53118c531",
+          "F-usd": "3d9168fb331434a5",
+          "F-realRates": "e829213914d38023",
+          "F-risk": "4284f45396606bb3",
+          "F-nominal2y": "a98007072956b409",
+          "F-yieldCurve": "fc9981e7ffeb3a05",
+          "F-positioning": "ab16282bfe03abdb",
+          "F-inflation": "f8ec9ddb2a4b1803",
+          "F-broadUsd": "20eb367966bcf9fb",
+          "F-sofr": "f798bfcd958f0673",
+          "N-70cb9215c7636919": "c77a70d5a5ffb32f"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "94cdffcd7f2514eb88843cb46bd4c63971183d404837ef1a3e068beb3b4676d5",
