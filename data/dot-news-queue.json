@@ -1,6 +1,196 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "6b204c2cc9ad6fbc01e1a6e50085373dfbf19db2cbe790497f4f01fdca4bf5da",
+      "ids": [
+        "N-29aaa60b40908e61",
+        "N-8088a4125989f35a",
+        "N-94c44c3c85891c98"
+      ],
+      "fingerprints": {
+        "N-29aaa60b40908e61": "c8d3cd5a39e60b20",
+        "N-8088a4125989f35a": "a772c282d42e3c4a",
+        "N-94c44c3c85891c98": "9739dff89b00b07a"
+      },
+      "input": {
+        "asOf": "2026-12-08T18:58:55.277Z",
+        "anchor": "2026-12-08",
+        "inputKey": "ac011cb8ad88de4e",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-08T15:30:00+08:00",
+            "knownAt": "2026-12-08T14:07:57.494Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-08T15:30:00+08:00",
+            "knownAt": "2026-12-08T14:07:57.494Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T14:59:15.222Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T14:59:15.222Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-07T21:50:45.815Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-08T02:35:25.945Z",
+            "observedChange": "权益波动代理上升"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-07T21:50:45.815Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-07T21:50:45.815Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "knownAt": "2026-12-04T20:31:51.852Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-07T21:50:45.815Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-07T21:20:09.063Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-08T13:02:14.904Z",
+            "observedChange": "纽约联储 SOFR下降"
+          },
+          {
+            "id": "N-94c44c3c85891c98",
+            "type": "event",
+            "label": "欧洲债市：欧洲国债上涨 交易员下调欧洲央行加息押注",
+            "summary": "欧洲债券上涨，因为交易员下调对欧洲央行本月之后进一步加息的预期。法国国债表现落后，因法国总理勒科尔尼表示，他将尝试在未经国民议会投票的情况下强行通过社会保障法案...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-08T18:58:00.000Z",
+            "knownAt": "2026-12-08T18:58:52.635Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-8088a4125989f35a",
+            "type": "event",
+            "label": "美国众议院共和党公布临时拨款方案 未纳入民主党要求的伊朗战争限制",
+            "summary": "美国众议院共和党人周二公布一项临时拨款方案，以避免迫在眉睫的政府停摆，但方案未纳入民主党议员关于限制对伊军事行动的条款。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-08T18:57:23.000Z",
+            "knownAt": "2026-12-08T18:58:52.635Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-29aaa60b40908e61",
+            "type": "event",
+            "label": "美国10年期国债拍卖需求强劲 投标倍数高于近期均值",
+            "summary": "美国财政部发行390亿美元10年期国债，中标收益率为4.977%，低于纽约时间下午1点投标截止时4.986%的发行前交易水平，表明需求强于预期。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-08T18:56:51.000Z",
+            "knownAt": "2026-12-08T18:58:52.635Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "10056a8ae8e7923a",
+          "P-RETURN20": "9c4240522c39ae72",
+          "F-cny": "b5f2132eb00873d8",
+          "F-usd": "ab0e1010f8feb8ac",
+          "F-realRates": "e829213914d38023",
+          "F-risk": "bd4c586d7cacca2b",
+          "F-nominal2y": "a98007072956b409",
+          "F-yieldCurve": "fc9981e7ffeb3a05",
+          "F-positioning": "ab16282bfe03abdb",
+          "F-inflation": "f8ec9ddb2a4b1803",
+          "F-broadUsd": "20eb367966bcf9fb",
+          "F-sofr": "6c939d127cd3cc54",
+          "N-94c44c3c85891c98": "9739dff89b00b07a",
+          "N-8088a4125989f35a": "a772c282d42e3c4a",
+          "N-29aaa60b40908e61": "c8d3cd5a39e60b20"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "abab8a7a0d0fb31d3ce569bde7740c83d851674fef4a4b346d1b6dcd74bebd59",
