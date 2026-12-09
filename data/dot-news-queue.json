@@ -1,6 +1,210 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "30767daa17cc39cb142d111337bb8aecd7cb6f8e567ecaf69a8fdf832b868aa0",
+      "ids": [
+        "N-2743af2e92fb30b6",
+        "N-60399b962382419e",
+        "N-801b7bc9d7114061",
+        "N-9310861f85a9f265"
+      ],
+      "fingerprints": {
+        "N-2743af2e92fb30b6": "7b1ea3e3150566ad",
+        "N-60399b962382419e": "9d10faa4dda5fdf2",
+        "N-801b7bc9d7114061": "775f2930d8b74d20",
+        "N-9310861f85a9f265": "49de66bbd1e5227d"
+      },
+      "input": {
+        "asOf": "2026-12-09T09:44:41.146Z",
+        "anchor": "2026-12-09",
+        "inputKey": "5bc8f324999aba6c",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-09T15:30:00+08:00",
+            "knownAt": "2026-12-09T08:38:24.988Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-09T15:30:00+08:00",
+            "knownAt": "2026-12-09T08:38:24.988Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T14:59:15.222Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T14:59:15.222Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T20:50:29.965Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-09T02:21:36.399Z",
+            "observedChange": "权益波动代理上升"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T20:50:29.965Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T20:50:29.965Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "knownAt": "2026-12-04T20:31:51.852Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T20:50:29.965Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-07T21:20:09.063Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-08T13:02:14.904Z",
+            "observedChange": "纽约联储 SOFR下降"
+          },
+          {
+            "id": "N-9310861f85a9f265",
+            "type": "event",
+            "label": "日元在美联储决议前走弱 日本干预汇市风险升温",
+            "summary": "日元兑美元在美联储利率决议公布前走弱，逼近令交易员警惕日本当局可能干预汇市的水平。 日元周三下跌0.3%，至1美元兑161.26日元，逼近上周触及的低点161.48。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T09:28:33.000Z",
+            "knownAt": "2026-12-09T09:44:39.823Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-2743af2e92fb30b6",
+            "type": "event",
+            "label": "胡塞武装袭击利雅得高楼致13人受伤，美国加码对伊朗石油制裁",
+            "summary": "核心要点一枚胡塞武装发射的弹体击中利雅得地标王国中心大厦，造成 13 人受伤。卡塔尔指控伊朗袭击本国一艘液化天然气运输船，称此次事件属于严重局势升级。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T09:15:11.000Z",
+            "knownAt": "2026-12-09T09:44:39.823Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-60399b962382419e",
+            "type": "event",
+            "label": "日美财政大臣紧急沟通后，日元仍逼近干预敏感区",
+            "summary": "文章来源：汇通财经12月9日周三，日元汇率在美联储政策会议前进一步走弱，美元兑日元当前交投161上方，市场对日本当局可能采取应对措施保持高度关注。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T09:14:00.000Z",
+            "knownAt": "2026-12-09T09:44:39.823Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-801b7bc9d7114061",
+            "type": "event",
+            "label": "高盛研判黄金走势：美联储今晚成关键变量，三大结构性力量长期托底",
+            "summary": "文章来源：财联社 北京时间周四凌晨，美联储即将公布年内最后一份利率决议。尽管市场已经普遍押注其将加息25基点，不过美联储的点阵图以及主席沃什的新闻发布会...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T09:05:23.000Z",
+            "knownAt": "2026-12-09T09:44:39.823Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "b62a44050252e82f",
+          "P-RETURN20": "f1391fe8dc5f6270",
+          "F-cny": "b5f2132eb00873d8",
+          "F-usd": "ab0e1010f8feb8ac",
+          "F-realRates": "3ee96d0156b87a17",
+          "F-risk": "bb83d52a5ddd4e28",
+          "F-nominal2y": "48117b002eacd440",
+          "F-yieldCurve": "6b36119c57e6c920",
+          "F-positioning": "ab16282bfe03abdb",
+          "F-inflation": "cd689443eb8e12cf",
+          "F-broadUsd": "20eb367966bcf9fb",
+          "F-sofr": "6c939d127cd3cc54",
+          "N-9310861f85a9f265": "49de66bbd1e5227d",
+          "N-2743af2e92fb30b6": "7b1ea3e3150566ad",
+          "N-60399b962382419e": "9d10faa4dda5fdf2",
+          "N-801b7bc9d7114061": "775f2930d8b74d20"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "5cff8655116f3586a6484a03cf51cad405a64ca970d41a1a7243a92148dcd120",
