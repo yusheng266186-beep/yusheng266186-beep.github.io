@@ -1,6 +1,210 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "a6ebe9697f0d78a5dcd9fb59b1e04fb5d9ba0a31bbdd6b592485c2399bb640ae",
+      "ids": [
+        "N-1958f8213e897e73",
+        "N-9adec551bf171139",
+        "N-9fea144a20ea5092",
+        "N-b7bf91e14e2496a5"
+      ],
+      "fingerprints": {
+        "N-1958f8213e897e73": "e9a2740f4992fafb",
+        "N-9adec551bf171139": "904ff62017dd7e9e",
+        "N-9fea144a20ea5092": "437212f6be67ac52",
+        "N-b7bf91e14e2496a5": "dc63eb7a55412c5e"
+      },
+      "input": {
+        "asOf": "2026-12-09T02:37:17.279Z",
+        "anchor": "2026-12-08",
+        "inputKey": "6259ffc1048c753f",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-08T15:30:00+08:00",
+            "knownAt": "2026-12-09T02:11:34.968Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-08T15:30:00+08:00",
+            "knownAt": "2026-12-09T02:11:34.968Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T14:59:15.222Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T14:59:15.222Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T20:50:29.965Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-09T02:21:36.399Z",
+            "observedChange": "权益波动代理上升"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T20:50:29.965Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T20:50:29.965Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "knownAt": "2026-12-04T20:31:51.852Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T20:50:29.965Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-07T21:20:09.063Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-07T00:00:00Z",
+            "knownAt": "2026-12-08T13:02:14.904Z",
+            "observedChange": "纽约联储 SOFR下降"
+          },
+          {
+            "id": "N-b7bf91e14e2496a5",
+            "type": "event",
+            "label": "华泰期货：伊朗袭击过境油轮，海峡流量不稳定",
+            "summary": "来源：华泰期货 作者： 康远宁 市场要闻与重要数据 1、 截至12月9日收盘，纽约商品交易所1月交货的轻质原油期货价格上涨70美分，收于每桶82.29美元，涨幅为0...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T02:36:06.000Z",
+            "knownAt": "2026-12-09T02:37:15.448Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-1958f8213e897e73",
+            "type": "event",
+            "label": "华泰期货宏观洞察：关注美联储利率决议",
+            "summary": "来源：华泰期货 作者： 汪雅航 市场分析 政治局会议研究明年经济工作。政治局12月7日召开会议，分析研究2027年经济工作。1、对于总体工作安排，会议强调“坚持稳中求进...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T02:20:27.000Z",
+            "knownAt": "2026-12-09T02:37:15.448Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-9fea144a20ea5092",
+            "type": "event",
+            "label": "华泰期货：贵金属市场等待美联储议息会议指引",
+            "summary": "来源：华泰期货 作者： 师橙 市场分析 市场动态方面，英伟达冲刺10-Q季报“交卷”。消息称英伟达财务团队仍在赶工延迟的季报，预计在美东时间周三完成提交。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T02:10:34.000Z",
+            "knownAt": "2026-12-09T02:37:15.448Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-9adec551bf171139",
+            "type": "event",
+            "label": "比特币守 4.7 万美元关口，FOMC 决议成反弹关键",
+            "summary": "据 Woofun AI 消息，尽管人工智能技术对加密货币体系安全性的潜在威胁引发市场担忧，比特币（BTC）价格仍顽强维持在 4.7 万美元附近。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T01:03:49.000Z",
+            "knownAt": "2026-12-09T02:37:15.448Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "10056a8ae8e7923a",
+          "P-RETURN20": "9c4240522c39ae72",
+          "F-cny": "b5f2132eb00873d8",
+          "F-usd": "ab0e1010f8feb8ac",
+          "F-realRates": "3ee96d0156b87a17",
+          "F-risk": "bb83d52a5ddd4e28",
+          "F-nominal2y": "48117b002eacd440",
+          "F-yieldCurve": "6b36119c57e6c920",
+          "F-positioning": "ab16282bfe03abdb",
+          "F-inflation": "cd689443eb8e12cf",
+          "F-broadUsd": "20eb367966bcf9fb",
+          "F-sofr": "6c939d127cd3cc54",
+          "N-b7bf91e14e2496a5": "dc63eb7a55412c5e",
+          "N-1958f8213e897e73": "e9a2740f4992fafb",
+          "N-9fea144a20ea5092": "437212f6be67ac52",
+          "N-9adec551bf171139": "904ff62017dd7e9e"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "fba71af9d9a67cecd479946ac1a5ccdd0d036ff1b093d597cda82a92d58d47bf",
