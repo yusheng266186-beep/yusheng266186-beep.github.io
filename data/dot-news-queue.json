@@ -1,6 +1,238 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "022fef6f6ba8f819abe9e8ba2fe78c0cf0ad687b471304ca0007e4daab13a12e",
+      "ids": [
+        "N-0a9ec39af435a48c",
+        "N-1da465b8b5edf402",
+        "N-30d5ebcf21137e9d",
+        "N-5362b012fbdf0b8e",
+        "N-75bd7cf3d84ccf05",
+        "N-acd87be1251e785f"
+      ],
+      "fingerprints": {
+        "N-0a9ec39af435a48c": "32092046a12e8756",
+        "N-1da465b8b5edf402": "1fd416e4f4179d6c",
+        "N-30d5ebcf21137e9d": "cce58ff4f98c40a8",
+        "N-5362b012fbdf0b8e": "ad66925368bad825",
+        "N-75bd7cf3d84ccf05": "4aafc535f3bfe147",
+        "N-acd87be1251e785f": "397f46a7a19d5f3b"
+      },
+      "input": {
+        "asOf": "2026-12-09T18:03:45.595Z",
+        "anchor": "2026-12-09",
+        "inputKey": "e758b6a6e7a5e6ec",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-09T15:30:00+08:00",
+            "knownAt": "2026-12-09T14:39:33.794Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-09T15:30:00+08:00",
+            "knownAt": "2026-12-09T14:39:33.794Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-09T00:00:00Z",
+            "knownAt": "2026-12-09T14:59:33.099Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-09T00:00:00Z",
+            "knownAt": "2026-12-09T14:59:33.099Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T20:50:29.965Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-09T02:21:36.399Z",
+            "observedChange": "权益波动代理上升"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T20:50:29.965Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T20:50:29.965Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "knownAt": "2026-12-04T20:31:51.852Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-08T20:50:29.965Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-07T21:20:09.063Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-09T13:02:42.580Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-1da465b8b5edf402",
+            "type": "event",
+            "label": "德国央行行长称欧元区通胀可能在明年第一季度见顶",
+            "summary": "欧洲央行管理委员会委员Joachim Nagel表示，欧元区消费者价格涨幅可能在明年初见顶。 这位德国央行行长对Wirtschaftswoche表示：“欧元区通胀率可能在2027年第一季度达到峰...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T17:01:28.000Z",
+            "knownAt": "2026-12-09T18:03:33.321Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-acd87be1251e785f",
+            "type": "event",
+            "label": "特朗普在利率决策前夕抨击美联储 据悉致信理事要求降息",
+            "summary": "据知情人士透露，美国总统特朗普直接致信美联储理事，敦促他们降低利率。 据悉理事们收到了一封由特朗普亲信Natalie Harp发送的电子邮件，其中包含总统的信息。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T16:36:34.000Z",
+            "knownAt": "2026-12-09T18:03:33.321Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-0a9ec39af435a48c",
+            "type": "event",
+            "label": "高盛：美联储若释放这一信号，标普500有望大涨1%",
+            "summary": "高盛表示，美股对周三美联储议息会议的反应，关键要看市场所说的点阵图。 等待本周利率决议落地的投资者普遍认为，加息 25 个基点、将利率区间上调至 4%–4...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T16:32:43.000Z",
+            "knownAt": "2026-12-09T18:03:33.321Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-75bd7cf3d84ccf05",
+            "type": "event",
+            "label": "沃伦要求美联储主席沃什披露与特朗普通话的详情",
+            "summary": "美国民主党参议员伊丽莎白·沃伦在声明中表示，鉴于美联储主席凯文·沃什上周与美国总统特朗普进行了一次未公开的电话通话，沃什必须“立即”公布他与特朗普之间的通信记录。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T16:08:52.000Z",
+            "knownAt": "2026-12-09T18:03:33.321Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-5362b012fbdf0b8e",
+            "type": "event",
+            "label": "加拿大央行加息 认为中性货币政策立场适宜",
+            "summary": "加拿大央行上调利率，表示通过将货币政策调整至更加中性的水平，官员们将能更好地应对未来风险。 以加拿大央行行长Tiff Macklem为首的决策者周三将基准隔夜利率上调至2...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T15:53:03.000Z",
+            "knownAt": "2026-12-09T18:03:33.321Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-30d5ebcf21137e9d",
+            "type": "event",
+            "label": "伊朗因流感激增以及燃料短缺下令全国停工停学",
+            "summary": "核心要点伊朗周三关闭全国政府机关与部分公共设施，以遏制流感传播、节约燃料。伊朗表示，战时打击造成部分天然气生产设施停产；美国财政部长斯科特・贝森特称该国正面临严...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-09T15:52:36.000Z",
+            "knownAt": "2026-12-09T18:03:33.321Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "b62a44050252e82f",
+          "P-RETURN20": "f1391fe8dc5f6270",
+          "F-cny": "59605774beb981ee",
+          "F-usd": "8a4c7db76d000aa5",
+          "F-realRates": "3ee96d0156b87a17",
+          "F-risk": "bb83d52a5ddd4e28",
+          "F-nominal2y": "48117b002eacd440",
+          "F-yieldCurve": "6b36119c57e6c920",
+          "F-positioning": "ab16282bfe03abdb",
+          "F-inflation": "cd689443eb8e12cf",
+          "F-broadUsd": "20eb367966bcf9fb",
+          "F-sofr": "8ae577a6cab935b2",
+          "N-1da465b8b5edf402": "1fd416e4f4179d6c",
+          "N-acd87be1251e785f": "397f46a7a19d5f3b",
+          "N-0a9ec39af435a48c": "32092046a12e8756",
+          "N-75bd7cf3d84ccf05": "4aafc535f3bfe147",
+          "N-5362b012fbdf0b8e": "ad66925368bad825",
+          "N-30d5ebcf21137e9d": "cce58ff4f98c40a8"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "c1a9c7e73dd92dde0ddf0815cb2e50cac2e9aacb7296ab3429c416cc4852508f",
