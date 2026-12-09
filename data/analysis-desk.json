@@ -2,13 +2,13 @@
   "schema": 1,
   "engine": "analysis-desk-1",
   "ready": true,
-  "generatedAt": "2026-12-09T07:27:18.985Z",
-  "inputKey": "8d67a91ba4517025",
+  "generatedAt": "2026-12-09T07:32:12.281Z",
+  "inputKey": "7960354c5fa368b6",
   "sourceTimes": {
     "history": "2026-12-09T02:11:37.022Z",
-    "news": "2026-12-09T07:27:15.879Z",
-    "research": "2026-12-09T07:27:08.982Z",
-    "publication": "2026-12-09T07:22:14.816Z"
+    "news": "2026-12-09T07:32:11.015Z",
+    "research": "2026-12-09T07:32:08.767Z",
+    "publication": "2026-12-09T07:27:20.692Z"
   },
   "price": {
     "origin": "2026-12-08",
@@ -72,7 +72,7 @@
       "group": "汇率",
       "direction": 0,
       "note": "20 个参考日变化；人民币走弱对国内克价偏正向",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": false
     },
     {
@@ -92,7 +92,7 @@
       "group": "汇率",
       "direction": -1,
       "note": "双边汇率代理，不是美元指数；美元走强偏负向",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": false
     },
     {
@@ -112,7 +112,7 @@
       "group": "利率",
       "direction": -1,
       "note": "20 个参考日变动；实际收益率上升偏负向",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": false
     },
     {
@@ -132,7 +132,7 @@
       "group": "风险",
       "direction": 1,
       "note": "权益波动代理；流动性冲击下相关关系可能改变",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": false
     },
     {
@@ -152,7 +152,7 @@
       "group": "利率",
       "direction": 0,
       "note": "短端利率监测代理；避免与实际收益率重复施加方向先验",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": true
     },
     {
@@ -172,7 +172,7 @@
       "group": "利率",
       "direction": 0,
       "note": "监测经济周期，不预设固定黄金涨跌方向；档案充足后才可估计系数",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": true
     },
     {
@@ -192,7 +192,7 @@
       "group": "资金持仓",
       "direction": 0,
       "note": "COMEX 黄金期货、仅期货；周度头寸可能滞后，不把拥挤方向等同于未来涨跌",
-      "ageDays": 8.310636400462963,
+      "ageDays": 8.314031030092593,
       "monitorOnly": true
     },
     {
@@ -212,7 +212,7 @@
       "group": "通胀",
       "direction": 0,
       "note": "同日名义减实际收益率，含风险与流动性溢价；监测输入，不作纯通胀预期",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": true
     },
     {
@@ -232,7 +232,7 @@
       "group": "汇率",
       "direction": 0,
       "note": "贸易加权指数，不是 DXY，不替换现有美元代理。最近 20 个有效观测间隔的变化。仅作核对，不计入预测权重。",
-      "ageDays": 5.310636400462963,
+      "ageDays": 5.314031030092592,
       "monitorOnly": true
     },
     {
@@ -252,8 +252,30 @@
       "group": "利率",
       "direction": 0,
       "note": "美国国债抵押的隔夜融资利率，不是央行政策利率。最近 20 个有效观测间隔的变化。仅作核对，不计入预测权重。",
-      "ageDays": 2.310636400462963,
+      "ageDays": 2.314031030092593,
       "monitorOnly": true
+    },
+    {
+      "id": "N-80965afad962ff26",
+      "kind": "event",
+      "label": "Dollar Rises Ahead of Fed Decision",
+      "summary": "The dollar rises ahead of the Federal Reserve&#x2019;s policy decision.",
+      "publishedAt": "2026-12-09T07:26:00.000Z",
+      "knownAt": "2026-12-09T07:32:11.015Z",
+      "source": "WSJ Markets",
+      "url": "https://www.wsj.com/finance/currencies/dollar-gains-appear-limited-ahead-of-fed-21c2e5c4?mod=rss_markets_main",
+      "sources": [
+        {
+          "source": "WSJ Markets",
+          "url": "https://www.wsj.com/finance/currencies/dollar-gains-appear-limited-ahead-of-fed-21c2e5c4?mod=rss_markets_main"
+        }
+      ],
+      "group": "待核实",
+      "direction": 0,
+      "conditional": false,
+      "rule": "未识别明确事件方向",
+      "ageDays": 0.00430880787037037,
+      "weight": 54
     },
     {
       "id": "N-3b8cc164834188ae",
@@ -274,7 +296,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "政策利率下调 / 政策利率上调",
-      "ageDays": 0.005624826388888889,
+      "ageDays": 0.009019456018518519,
       "weight": 70
     },
     {
@@ -296,7 +318,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.00917806712962963,
+      "ageDays": 0.01257269675925926,
       "weight": 70
     },
     {
@@ -318,7 +340,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.011573900462962963,
+      "ageDays": 0.014968530092592592,
       "weight": 70
     },
     {
@@ -340,7 +362,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.01255769675925926,
+      "ageDays": 0.01595232638888889,
       "weight": 70
     },
     {
@@ -362,7 +384,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.012812326388888889,
+      "ageDays": 0.016206956018518518,
       "weight": 70
     },
     {
@@ -384,7 +406,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.0192359375,
+      "ageDays": 0.02263056712962963,
       "weight": 70
     },
     {
@@ -406,7 +428,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.021747511574074074,
+      "ageDays": 0.025142141203703703,
       "weight": 42
     },
     {
@@ -428,7 +450,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 0.021978993055555555,
+      "ageDays": 0.025373622685185185,
       "weight": 70
     },
     {
@@ -450,7 +472,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.0226734375,
+      "ageDays": 0.02606806712962963,
       "weight": 70
     },
     {
@@ -472,7 +494,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.02765028935185185,
+      "ageDays": 0.03104491898148148,
       "weight": 70
     },
     {
@@ -494,7 +516,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.03233778935185185,
+      "ageDays": 0.03573241898148148,
       "weight": 70
     },
     {
@@ -516,7 +538,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.04124982638888889,
+      "ageDays": 0.04464445601851852,
       "weight": 70
     },
     {
@@ -538,7 +560,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.043796122685185186,
+      "ageDays": 0.047190752314814816,
       "weight": 42
     },
     {
@@ -560,7 +582,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.04594890046296296,
+      "ageDays": 0.04934353009259259,
       "weight": 70
     },
     {
@@ -582,7 +604,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.07631927083333333,
+      "ageDays": 0.07971390046296296,
       "weight": 70
     },
     {
@@ -604,7 +626,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.08849519675925926,
+      "ageDays": 0.09188982638888889,
       "weight": 70
     },
     {
@@ -626,7 +648,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.17523130787037036,
+      "ageDays": 0.1786259375,
       "weight": 54
     },
     {
@@ -648,7 +670,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 0.17913177083333334,
+      "ageDays": 0.18252640046296295,
       "weight": 70
     },
     {
@@ -670,7 +692,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.1799419560185185,
+      "ageDays": 0.18333658564814814,
       "weight": 70
     },
     {
@@ -692,7 +714,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.18484936342592592,
+      "ageDays": 0.18824399305555556,
       "weight": 54
     },
     {
@@ -714,7 +736,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.19663177083333333,
+      "ageDays": 0.20002640046296297,
       "weight": 70
     },
     {
@@ -736,7 +758,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.2022336226851852,
+      "ageDays": 0.20562825231481482,
       "weight": 70
     },
     {
@@ -758,7 +780,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.21310167824074075,
+      "ageDays": 0.21649630787037036,
       "weight": 70
     },
     {
@@ -780,7 +802,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.21827528935185186,
+      "ageDays": 0.22166991898148147,
       "weight": 70
     },
     {
@@ -802,7 +824,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.21996510416666668,
+      "ageDays": 0.22335973379629628,
       "weight": 70
     },
     {
@@ -824,7 +846,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.22174751157407407,
+      "ageDays": 0.2251421412037037,
       "weight": 54
     },
     {
@@ -846,7 +868,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.23363408564814814,
+      "ageDays": 0.23702871527777777,
       "weight": 70
     },
     {
@@ -868,7 +890,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.24337945601851851,
+      "ageDays": 0.24677408564814815,
       "weight": 70
     },
     {
@@ -890,7 +912,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.25221047453703704,
+      "ageDays": 0.25560510416666665,
       "weight": 66
     },
     {
@@ -912,30 +934,8 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.2599882523148148,
+      "ageDays": 0.2633828819444444,
       "weight": 70
-    },
-    {
-      "id": "N-03875a4786d8f11d",
-      "kind": "event",
-      "label": "Dollar Gains Appear Limited Ahead of Fed",
-      "summary": "The dollar&#x2019;s upside looks limited with substantial Fed tightening already priced in, while softer inflation could trigger a sharper pullback, OCBC said.",
-      "publishedAt": "2026-12-09T01:08:00.000Z",
-      "knownAt": "2026-12-09T01:10:18.219Z",
-      "source": "WSJ Markets",
-      "url": "https://www.wsj.com/finance/currencies/dollar-gains-appear-limited-ahead-of-fed-21c2e5c4?mod=rss_markets_main",
-      "sources": [
-        {
-          "source": "WSJ Markets",
-          "url": "https://www.wsj.com/finance/currencies/dollar-gains-appear-limited-ahead-of-fed-21c2e5c4?mod=rss_markets_main"
-        }
-      ],
-      "group": "待核实",
-      "direction": 0,
-      "conditional": true,
-      "rule": "未识别明确事件方向",
-      "ageDays": 0.26341417824074076,
-      "weight": 66
     },
     {
       "id": "N-9adec551bf171139",
@@ -956,7 +956,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.26631927083333334,
+      "ageDays": 0.26971390046296295,
       "weight": 70
     },
     {
@@ -978,7 +978,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.2769095486111111,
+      "ageDays": 0.2803041782407407,
       "weight": 70
     },
     {
@@ -1000,7 +1000,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.2860067708333333,
+      "ageDays": 0.289401400462963,
       "weight": 70
     },
     {
@@ -1022,7 +1022,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.2948262152777778,
+      "ageDays": 0.2982208449074074,
       "weight": 70
     },
     {
@@ -1044,7 +1044,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.3196641782407407,
+      "ageDays": 0.3230588078703704,
       "weight": 70
     },
     {
@@ -1066,7 +1066,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.3251734375,
+      "ageDays": 0.3285680671296296,
       "weight": 70
     },
     {
@@ -1088,7 +1088,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.33577528935185186,
+      "ageDays": 0.33916991898148147,
       "weight": 70
     },
     {
@@ -1110,7 +1110,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.3524072337962963,
+      "ageDays": 0.3558018634259259,
       "weight": 70
     },
     {
@@ -1132,7 +1132,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.35438640046296294,
+      "ageDays": 0.3577810300925926,
       "weight": 54
     },
     {
@@ -1154,7 +1154,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.3689697337962963,
+      "ageDays": 0.37236436342592594,
       "weight": 70
     },
     {
@@ -1176,7 +1176,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.37994195601851855,
+      "ageDays": 0.38333658564814815,
       "weight": 70
     },
     {
@@ -1198,7 +1198,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.38082158564814816,
+      "ageDays": 0.3842162152777778,
       "weight": 70
     },
     {
@@ -1220,7 +1220,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.39047436342592595,
+      "ageDays": 0.39386899305555556,
       "weight": 70
     },
     {
@@ -1242,7 +1242,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.3988308449074074,
+      "ageDays": 0.40222547453703705,
       "weight": 66
     },
     {
@@ -1264,7 +1264,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.4021178819444444,
+      "ageDays": 0.4055125115740741,
       "weight": 70
     },
     {
@@ -1286,7 +1286,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.40497667824074074,
+      "ageDays": 0.40837130787037035,
       "weight": 70
     },
     {
@@ -1308,7 +1308,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.4099419560185185,
+      "ageDays": 0.4133365856481481,
       "weight": 42
     },
     {
@@ -1330,7 +1330,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.4189697337962963,
+      "ageDays": 0.4223643634259259,
       "weight": 42
     },
     {
@@ -1352,7 +1352,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.4217475115740741,
+      "ageDays": 0.4251421412037037,
       "weight": 42
     },
     {
@@ -1374,7 +1374,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.4314697337962963,
+      "ageDays": 0.43486436342592594,
       "weight": 70
     },
     {
@@ -1396,7 +1396,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.4404975115740741,
+      "ageDays": 0.4438921412037037,
       "weight": 42
     },
     {
@@ -1418,7 +1418,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.4710646412037037,
+      "ageDays": 0.47445927083333334,
       "weight": 70
     },
     {
@@ -1440,7 +1440,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.5203586226851852,
+      "ageDays": 0.5237532523148148,
       "weight": 70
     },
     {
@@ -1462,7 +1462,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.520786863425926,
+      "ageDays": 0.5241814930555555,
       "weight": 70
     },
     {
@@ -1484,7 +1484,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.5211572337962963,
+      "ageDays": 0.524551863425926,
       "weight": 70
     },
     {
@@ -1506,7 +1506,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.6249072337962963,
+      "ageDays": 0.628301863425926,
       "weight": 54
     },
     {
@@ -1528,7 +1528,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.637198900462963,
+      "ageDays": 0.6405935300925926,
       "weight": 42
     },
     {
@@ -1550,7 +1550,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.6378586226851852,
+      "ageDays": 0.6412532523148148,
       "weight": 70
     },
     {
@@ -1572,7 +1572,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.6733447337962963,
+      "ageDays": 0.6767393634259259,
       "weight": 70
     },
     {
@@ -1594,7 +1594,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.6755090856481482,
+      "ageDays": 0.6789037152777778,
       "weight": 70
     },
     {
@@ -1616,7 +1616,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.6828933449074074,
+      "ageDays": 0.686287974537037,
       "weight": 42
     },
     {
@@ -1638,7 +1638,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 0.6854743634259259,
+      "ageDays": 0.6888689930555556,
       "weight": 70
     },
     {
@@ -1660,7 +1660,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.6855669560185185,
+      "ageDays": 0.6889615856481481,
       "weight": 42
     },
     {
@@ -1682,7 +1682,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.6910993634259259,
+      "ageDays": 0.6944939930555556,
       "weight": 70
     },
     {
@@ -1704,7 +1704,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 0.7095715856481482,
+      "ageDays": 0.7129662152777778,
       "weight": 70
     },
     {
@@ -1726,7 +1726,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.7200808449074074,
+      "ageDays": 0.7234754745370371,
       "weight": 70
     },
     {
@@ -1748,7 +1748,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.7238308449074075,
+      "ageDays": 0.727225474537037,
       "weight": 54
     },
     {
@@ -1770,7 +1770,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 0.7293748263888888,
+      "ageDays": 0.7327694560185185,
       "weight": 70
     },
     {
@@ -1792,7 +1792,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.7377660300925926,
+      "ageDays": 0.7411606597222222,
       "weight": 70
     },
     {
@@ -1814,7 +1814,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.7383563078703703,
+      "ageDays": 0.7417509375,
       "weight": 42
     },
     {
@@ -1836,7 +1836,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.7481364004629629,
+      "ageDays": 0.7515310300925926,
       "weight": 42
     },
     {
@@ -1858,7 +1858,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.7998377893518519,
+      "ageDays": 0.8032324189814815,
       "weight": 70
     },
     {
@@ -1880,7 +1880,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.8106248263888889,
+      "ageDays": 0.8140194560185186,
       "weight": 54
     },
     {
@@ -1902,7 +1902,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.8335530671296296,
+      "ageDays": 0.8369476967592593,
       "weight": 42
     },
     {
@@ -1924,7 +1924,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.8342475115740741,
+      "ageDays": 0.8376421412037037,
       "weight": 54
     },
     {
@@ -1946,7 +1946,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.8733910300925926,
+      "ageDays": 0.8767856597222222,
       "weight": 70
     },
     {
@@ -1968,7 +1968,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9002776041666667,
+      "ageDays": 0.9036722337962962,
       "weight": 42
     },
     {
@@ -1990,7 +1990,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9166780671296296,
+      "ageDays": 0.9200726967592593,
       "weight": 70
     },
     {
@@ -2012,7 +2012,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9224072337962963,
+      "ageDays": 0.925801863425926,
       "weight": 70
     },
     {
@@ -2034,7 +2034,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 0.9300345486111111,
+      "ageDays": 0.9334291782407408,
       "weight": 70
     },
     {
@@ -2056,7 +2056,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.935335474537037,
+      "ageDays": 0.9387301041666667,
       "weight": 70
     },
     {
@@ -2078,7 +2078,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 0.9404512152777778,
+      "ageDays": 0.9438458449074074,
       "weight": 70
     },
     {
@@ -2100,7 +2100,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9420137152777778,
+      "ageDays": 0.9454083449074074,
       "weight": 70
     },
     {
@@ -2122,7 +2122,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "避险事件缓和",
-      "ageDays": 0.9452660300925926,
+      "ageDays": 0.9486606597222222,
       "weight": 70
     },
     {
@@ -2144,7 +2144,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9456711226851852,
+      "ageDays": 0.9490657523148148,
       "weight": 70
     },
     {
@@ -2166,7 +2166,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.9666780671296297,
+      "ageDays": 0.9700726967592592,
       "weight": 70
     },
     {
@@ -2188,7 +2188,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9682752893518518,
+      "ageDays": 0.9716699189814815,
       "weight": 70
     },
     {
@@ -2210,7 +2210,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9736688078703704,
+      "ageDays": 0.9770634375,
       "weight": 70
     },
     {
@@ -2232,7 +2232,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9815970486111111,
+      "ageDays": 0.9849916782407407,
       "weight": 54
     },
     {
@@ -2254,7 +2254,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9933447337962963,
+      "ageDays": 0.996739363425926,
       "weight": 70
     },
     {
@@ -2276,7 +2276,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9981364004629629,
+      "ageDays": 1.0015310300925926,
       "weight": 42
     },
     {
@@ -2298,7 +2298,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.0050808449074073,
+      "ageDays": 1.008475474537037,
       "weight": 70
     },
     {
@@ -2320,7 +2320,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.0066201967592592,
+      "ageDays": 1.0100148263888888,
       "weight": 54
     },
     {
@@ -2342,7 +2342,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.0130322337962963,
+      "ageDays": 1.016426863425926,
       "weight": 70
     },
     {
@@ -2364,7 +2364,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.0174535300925927,
+      "ageDays": 1.0208481597222223,
       "weight": 70
     },
     {
@@ -2386,7 +2386,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.0199419560185186,
+      "ageDays": 1.0233365856481482,
       "weight": 70
     },
     {
@@ -2408,7 +2408,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "政策利率上调",
-      "ageDays": 1.0378817708333334,
+      "ageDays": 1.0412764004629629,
       "weight": 70
     },
     {
@@ -2430,7 +2430,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.0384951967592593,
+      "ageDays": 1.041889826388889,
       "weight": 42
     },
     {
@@ -2452,7 +2452,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.040347048611111,
+      "ageDays": 1.0437416782407407,
       "weight": 70
     },
     {
@@ -2474,7 +2474,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.1106016782407406,
+      "ageDays": 1.1139963078703703,
       "weight": 42
     },
     {
@@ -2496,7 +2496,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.123136400462963,
+      "ageDays": 1.1265310300925926,
       "weight": 70
     },
     {
@@ -2518,7 +2518,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.140022974537037,
+      "ageDays": 1.1434176041666666,
       "weight": 70
     },
     {
@@ -2540,7 +2540,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.143310011574074,
+      "ageDays": 1.1467046412037036,
       "weight": 70
     },
     {
@@ -2562,7 +2562,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 1.1471294560185186,
+      "ageDays": 1.1505240856481482,
       "weight": 70
     },
     {
@@ -2584,7 +2584,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 1.1492590856481482,
+      "ageDays": 1.1526537152777778,
       "weight": 70
     },
     {
@@ -2606,7 +2606,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.149710474537037,
+      "ageDays": 1.1531051041666667,
       "weight": 70
     },
     {
@@ -2628,7 +2628,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.1692706597222222,
+      "ageDays": 1.1726652893518519,
       "weight": 42
     },
     {
@@ -2650,7 +2650,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 1.1741549189814815,
+      "ageDays": 1.1775495486111112,
       "weight": 70
     },
     {
@@ -2672,7 +2672,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.1745484375,
+      "ageDays": 1.1779430671296296,
       "weight": 70
     },
     {
@@ -2694,7 +2694,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.2111572337962964,
+      "ageDays": 1.214551863425926,
       "weight": 70
     },
     {
@@ -2716,7 +2716,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.2150229745370371,
+      "ageDays": 1.2184176041666666,
       "weight": 70
     },
     {
@@ -2738,7 +2738,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.2418632523148148,
+      "ageDays": 1.2452578819444444,
       "weight": 70
     },
     {
@@ -2760,7 +2760,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.290034548611111,
+      "ageDays": 1.2934291782407408,
       "weight": 70
     },
     {
@@ -2782,7 +2782,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.3233794560185186,
+      "ageDays": 1.3267740856481482,
       "weight": 70
     },
     {
@@ -2804,7 +2804,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.337025289351852,
+      "ageDays": 1.3404199189814814,
       "weight": 66
     },
     {
@@ -2826,7 +2826,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.3384141782407408,
+      "ageDays": 1.3418088078703703,
       "weight": 42
     },
     {
@@ -2848,7 +2848,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.3636803819444445,
+      "ageDays": 1.3670750115740742,
       "weight": 70
     },
     {
@@ -2870,7 +2870,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.3724766782407407,
+      "ageDays": 1.3758713078703704,
       "weight": 70
     },
     {
@@ -2892,7 +2892,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.3867822337962963,
+      "ageDays": 1.390176863425926,
       "weight": 70
     },
     {
@@ -2914,7 +2914,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.3916549189814815,
+      "ageDays": 1.3950495486111112,
       "weight": 70
     },
     {
@@ -2936,7 +2936,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.3938076967592592,
+      "ageDays": 1.3972023263888889,
       "weight": 70
     },
     {
@@ -2958,7 +2958,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.3939697337962964,
+      "ageDays": 1.3973643634259258,
       "weight": 70
     },
     {
@@ -2980,7 +2980,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.4204164930555556,
+      "ageDays": 1.4238111226851853,
       "weight": 70
     },
     {
@@ -3002,7 +3002,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.4241086226851851,
+      "ageDays": 1.4275032523148148,
       "weight": 70
     },
     {
@@ -3024,7 +3024,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.4271641782407407,
+      "ageDays": 1.4305588078703704,
       "weight": 70
     },
     {
@@ -3046,7 +3046,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.428634085648148,
+      "ageDays": 1.4320287152777778,
       "weight": 70
     },
     {
@@ -3068,7 +3068,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.430972048611111,
+      "ageDays": 1.4343666782407407,
       "weight": 70
     },
     {
@@ -3090,7 +3090,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.4479164930555555,
+      "ageDays": 1.4513111226851851,
       "weight": 54
     },
     {
@@ -3112,7 +3112,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.5002197337962964,
+      "ageDays": 1.503614363425926,
       "weight": 66
     },
     {
@@ -3134,7 +3134,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.536909548611111,
+      "ageDays": 1.5403041782407407,
       "weight": 70
     },
     {
@@ -3156,7 +3156,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.5381942708333334,
+      "ageDays": 1.541588900462963,
       "weight": 70
     },
     {
@@ -3178,7 +3178,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.5440391782407408,
+      "ageDays": 1.5474338078703704,
       "weight": 70
     },
     {
@@ -3200,7 +3200,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.5710530671296297,
+      "ageDays": 1.5744476967592593,
       "weight": 70
     },
     {
@@ -3222,7 +3222,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.5716780671296295,
+      "ageDays": 1.5750726967592592,
       "weight": 70
     },
     {
@@ -3244,7 +3244,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.6039234375,
+      "ageDays": 1.6073180671296297,
       "weight": 70
     },
     {
@@ -3266,7 +3266,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.6087961226851852,
+      "ageDays": 1.612190752314815,
       "weight": 70
     },
     {
@@ -3288,7 +3288,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.6141549189814814,
+      "ageDays": 1.617549548611111,
       "weight": 70
     },
     {
@@ -3310,7 +3310,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.6279975115740741,
+      "ageDays": 1.6313921412037038,
       "weight": 54
     },
     {
@@ -3332,7 +3332,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.6430322337962964,
+      "ageDays": 1.646426863425926,
       "weight": 70
     },
     {
@@ -3354,7 +3354,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.6434951967592593,
+      "ageDays": 1.646889826388889,
       "weight": 70
     },
     {
@@ -3376,7 +3376,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.7437035300925925,
+      "ageDays": 1.7470981597222222,
       "weight": 70
     },
     {
@@ -3398,7 +3398,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.745821585648148,
+      "ageDays": 1.7492162152777777,
       "weight": 70
     },
     {
@@ -3420,7 +3420,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.7463424189814816,
+      "ageDays": 1.749737048611111,
       "weight": 70
     },
     {
@@ -3442,7 +3442,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.7480785300925925,
+      "ageDays": 1.7514731597222222,
       "weight": 70
     },
     {
@@ -3464,7 +3464,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.7666086226851851,
+      "ageDays": 1.7700032523148148,
       "weight": 70
     },
     {
@@ -3486,7 +3486,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.7684257523148148,
+      "ageDays": 1.7718203819444445,
       "weight": 70
     },
     {
@@ -3508,7 +3508,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.7717475115740742,
+      "ageDays": 1.7751421412037036,
       "weight": 42
     },
     {
@@ -3530,7 +3530,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.7829627893518518,
+      "ageDays": 1.7863574189814815,
       "weight": 70
     },
     {
@@ -3552,7 +3552,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.7953701967592592,
+      "ageDays": 1.798764826388889,
       "weight": 70
     },
     {
@@ -3574,7 +3574,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.8266896412037037,
+      "ageDays": 1.8300842708333334,
       "weight": 70
     },
     {
@@ -3596,7 +3596,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.8516086226851851,
+      "ageDays": 1.8550032523148148,
       "weight": 66
     },
     {
@@ -3618,7 +3618,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.8961919560185185,
+      "ageDays": 1.8995865856481482,
       "weight": 70
     },
     {
@@ -3640,7 +3640,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.8978007523148148,
+      "ageDays": 1.9011953819444445,
       "weight": 66
     },
     {
@@ -3662,7 +3662,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.9053817708333334,
+      "ageDays": 1.908776400462963,
       "weight": 42
     },
     {
@@ -3684,7 +3684,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.9068748263888888,
+      "ageDays": 1.9102694560185185,
       "weight": 70
     },
     {
@@ -3706,7 +3706,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.9231016782407406,
+      "ageDays": 1.9264963078703703,
       "weight": 70
     },
     {
@@ -3728,7 +3728,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.923448900462963,
+      "ageDays": 1.9268435300925926,
       "weight": 70
     },
     {
@@ -3750,7 +3750,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.9425808449074073,
+      "ageDays": 1.945975474537037,
       "weight": 70
     },
     {
@@ -3772,7 +3772,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 1.9687266782407407,
+      "ageDays": 1.9721213078703703,
       "weight": 70
     },
     {
@@ -3794,7 +3794,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.9711803819444444,
+      "ageDays": 1.9745750115740741,
       "weight": 70
     },
     {
@@ -3816,7 +3816,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.9716086226851852,
+      "ageDays": 1.9750032523148149,
       "weight": 70
     },
     {
@@ -3838,7 +3838,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "央行购金需求",
-      "ageDays": 1.9768632523148149,
+      "ageDays": 1.9802578819444445,
       "weight": 70
     },
     {
@@ -3860,7 +3860,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.9808331597222222,
+      "ageDays": 1.9842277893518518,
       "weight": 70
     },
     {
@@ -3882,7 +3882,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 1.9949882523148148,
+      "ageDays": 1.9983828819444445,
       "weight": 70
     },
     {
@@ -3904,7 +3904,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.002858622685185,
+      "ageDays": 2.006253252314815,
       "weight": 70
     },
     {
@@ -3926,7 +3926,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.0102660300925925,
+      "ageDays": 2.0136606597222224,
       "weight": 70
     },
     {
@@ -3948,7 +3948,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.0127197337962963,
+      "ageDays": 2.0161143634259258,
       "weight": 70
     },
     {
@@ -3970,7 +3970,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 2.0183331597222223,
+      "ageDays": 2.0217277893518517,
       "weight": 70
     },
     {
@@ -3992,7 +3992,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.029224363425926,
+      "ageDays": 2.0326189930555554,
       "weight": 70
     },
     {
@@ -4014,7 +4014,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.0359951967592593,
+      "ageDays": 2.0393898263888888,
       "weight": 70
     },
     {
@@ -4036,7 +4036,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.036388715277778,
+      "ageDays": 2.0397833449074074,
       "weight": 70
     },
     {
@@ -4058,7 +4058,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.037245196759259,
+      "ageDays": 2.040639826388889,
       "weight": 70
     },
     {
@@ -4080,7 +4080,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.0432752893518518,
+      "ageDays": 2.0466699189814817,
       "weight": 70
     },
     {
@@ -4102,7 +4102,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 2.052407233796296,
+      "ageDays": 2.055801863425926,
       "weight": 70
     },
     {
@@ -4124,7 +4124,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 2.0582405671296296,
+      "ageDays": 2.0616351967592594,
       "weight": 70
     },
     {
@@ -4146,7 +4146,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.0629280671296297,
+      "ageDays": 2.066322696759259,
       "weight": 70
     },
     {
@@ -4168,7 +4168,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 2.1079859375,
+      "ageDays": 2.1113805671296295,
       "weight": 70
     },
     {
@@ -4190,7 +4190,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.1097451967592593,
+      "ageDays": 2.1131398263888888,
       "weight": 70
     },
     {
@@ -4212,7 +4212,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.143321585648148,
+      "ageDays": 2.146716215277778,
       "weight": 70
     },
     {
@@ -4234,7 +4234,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.1488308449074074,
+      "ageDays": 2.152225474537037,
       "weight": 42
     },
     {
@@ -4256,7 +4256,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.1529512152777777,
+      "ageDays": 2.1563458449074075,
       "weight": 70
     },
     {
@@ -4278,7 +4278,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.1698840856481483,
+      "ageDays": 2.1732787152777777,
       "weight": 70
     },
     {
@@ -4300,7 +4300,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.1943285300925925,
+      "ageDays": 2.1977231597222224,
       "weight": 42
     },
     {
@@ -4322,7 +4322,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.195034548611111,
+      "ageDays": 2.198429178240741,
       "weight": 70
     },
     {
@@ -4344,7 +4344,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.1976965856481483,
+      "ageDays": 2.2010912152777777,
       "weight": 70
     },
     {
@@ -4366,7 +4366,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.206134085648148,
+      "ageDays": 2.2095287152777776,
       "weight": 70
     },
     {
@@ -4388,7 +4388,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.214698900462963,
+      "ageDays": 2.2180935300925926,
       "weight": 70
     },
     {
@@ -4410,7 +4410,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.2342590856481483,
+      "ageDays": 2.237653715277778,
       "weight": 70
     },
     {
@@ -4432,7 +4432,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.2547914930555555,
+      "ageDays": 2.2581861226851854,
       "weight": 70
     },
     {
@@ -4454,7 +4454,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.255057696759259,
+      "ageDays": 2.258452326388889,
       "weight": 70
     },
     {
@@ -4476,7 +4476,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.2619789930555556,
+      "ageDays": 2.265373622685185,
       "weight": 70
     },
     {
@@ -4498,7 +4498,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.2852544560185186,
+      "ageDays": 2.288649085648148,
       "weight": 70
     },
     {
@@ -4520,7 +4520,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.3175808449074076,
+      "ageDays": 2.320975474537037,
       "weight": 70
     },
     {
@@ -4542,7 +4542,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.3394211226851853,
+      "ageDays": 2.3428157523148148,
       "weight": 70
     },
     {
@@ -4564,7 +4564,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.348576215277778,
+      "ageDays": 2.3519708449074073,
       "weight": 70
     },
     {
@@ -4586,7 +4586,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 2.384201215277778,
+      "ageDays": 2.3875958449074073,
       "weight": 70
     },
     {
@@ -4608,7 +4608,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.440925752314815,
+      "ageDays": 2.4443203819444443,
       "weight": 70
     },
     {
@@ -4630,7 +4630,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.4857174189814817,
+      "ageDays": 2.489112048611111,
       "weight": 70
     },
     {
@@ -4652,7 +4652,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.549560011574074,
+      "ageDays": 2.5529546412037036,
       "weight": 70
     },
     {
@@ -4674,7 +4674,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.573738252314815,
+      "ageDays": 2.5771328819444443,
       "weight": 70
     },
     {
@@ -4696,7 +4696,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.612233622685185,
+      "ageDays": 2.615628252314815,
       "weight": 42
     },
     {
@@ -4718,7 +4718,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.6349419560185185,
+      "ageDays": 2.638336585648148,
       "weight": 42
     },
     {
@@ -4740,7 +4740,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 2.673772974537037,
+      "ageDays": 2.6771676041666668,
       "weight": 70
     },
     {
@@ -4762,7 +4762,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.0302428819444445,
+      "ageDays": 3.033637511574074,
       "weight": 70
     },
     {
@@ -4784,7 +4784,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 3.050972048611111,
+      "ageDays": 3.054366678240741,
       "weight": 70
     },
     {
@@ -4806,7 +4806,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.0622567708333333,
+      "ageDays": 3.065651400462963,
       "weight": 70
     },
     {
@@ -4828,7 +4828,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.2967938078703702,
+      "ageDays": 3.3001884375,
       "weight": 70
     },
     {
@@ -4850,7 +4850,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.4072799189814815,
+      "ageDays": 3.410674548611111,
       "weight": 70
     },
     {
@@ -4872,7 +4872,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.4238887152777777,
+      "ageDays": 3.4272833449074076,
       "weight": 70
     },
     {
@@ -4894,7 +4894,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.622013715277778,
+      "ageDays": 3.6254083449074073,
       "weight": 70
     },
     {
@@ -4916,7 +4916,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.7214928819444446,
+      "ageDays": 3.724887511574074,
       "weight": 70
     },
     {
@@ -4938,7 +4938,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.7760299189814814,
+      "ageDays": 3.7794245486111113,
       "weight": 70
     },
     {
@@ -4960,7 +4960,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 3.9002081597222222,
+      "ageDays": 3.9036027893518517,
       "weight": 70
     },
     {
@@ -4982,7 +4982,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.032372511574074,
+      "ageDays": 4.035767141203704,
       "weight": 70
     },
     {
@@ -5004,7 +5004,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.316782233796296,
+      "ageDays": 4.320176863425926,
       "weight": 70
     },
     {
@@ -5026,7 +5026,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.349583159722222,
+      "ageDays": 4.3529777893518515,
       "weight": 70
     },
     {
@@ -5048,7 +5048,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.3589581597222224,
+      "ageDays": 4.362352789351852,
       "weight": 70
     },
     {
@@ -5070,7 +5070,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.367580844907407,
+      "ageDays": 4.370975474537037,
       "weight": 42
     },
     {
@@ -5092,7 +5092,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.385312326388889,
+      "ageDays": 4.388706956018519,
       "weight": 70
     },
     {
@@ -5114,7 +5114,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.385937326388889,
+      "ageDays": 4.389331956018519,
       "weight": 70
     },
     {
@@ -5136,7 +5136,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.41480306712963,
+      "ageDays": 4.418197696759259,
       "weight": 42
     },
     {
@@ -5158,7 +5158,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.432268344907407,
+      "ageDays": 4.435662974537037,
       "weight": 70
     },
     {
@@ -5180,7 +5180,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.432592418981481,
+      "ageDays": 4.4359870486111115,
       "weight": 70
     },
     {
@@ -5202,7 +5202,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.4416433449074075,
+      "ageDays": 4.445037974537037,
       "weight": 70
     },
     {
@@ -5224,7 +5224,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.442245196759259,
+      "ageDays": 4.445639826388889,
       "weight": 70
     },
     {
@@ -5246,7 +5246,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.442997511574074,
+      "ageDays": 4.446392141203703,
       "weight": 70
     },
     {
@@ -5268,7 +5268,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.447835474537037,
+      "ageDays": 4.451230104166667,
       "weight": 42
     },
     {
@@ -5290,7 +5290,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.487719733796296,
+      "ageDays": 4.491114363425926,
       "weight": 54
     },
     {
@@ -5312,7 +5312,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.510636400462963,
+      "ageDays": 4.5140310300925925,
       "weight": 42
     },
     {
@@ -5334,7 +5334,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.5351734375,
+      "ageDays": 4.53856806712963,
       "weight": 70
     },
     {
@@ -5356,7 +5356,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.535844733796297,
+      "ageDays": 4.539239363425926,
       "weight": 70
     },
     {
@@ -5378,7 +5378,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.589120196759259,
+      "ageDays": 4.592514826388889,
       "weight": 70
     },
     {
@@ -5400,7 +5400,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.620196585648148,
+      "ageDays": 4.623591215277778,
       "weight": 70
     },
     {
@@ -5422,7 +5422,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.650879456018519,
+      "ageDays": 4.654274085648148,
       "weight": 54
     },
     {
@@ -5444,7 +5444,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.6553470486111115,
+      "ageDays": 4.658741678240741,
       "weight": 54
     },
     {
@@ -5466,7 +5466,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.685266030092593,
+      "ageDays": 4.688660659722222,
       "weight": 70
     },
     {
@@ -5488,7 +5488,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.685844733796296,
+      "ageDays": 4.6892393634259255,
       "weight": 54
     },
     {
@@ -5510,7 +5510,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.717291493055556,
+      "ageDays": 4.720686122685185,
       "weight": 70
     },
     {
@@ -5532,7 +5532,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.717580844907407,
+      "ageDays": 4.720975474537037,
       "weight": 66
     },
     {
@@ -5554,7 +5554,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.732847048611111,
+      "ageDays": 4.736241678240741,
       "weight": 70
     },
     {
@@ -5576,7 +5576,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.739826215277778,
+      "ageDays": 4.743220844907407,
       "weight": 70
     },
     {
@@ -5598,7 +5598,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.740948900462963,
+      "ageDays": 4.744343530092593,
       "weight": 70
     },
     {
@@ -5621,7 +5621,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.748136400462963,
+      "ageDays": 4.751531030092592,
       "weight": 82
     },
     {
@@ -5643,7 +5643,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.768969733796296,
+      "ageDays": 4.772364363425926,
       "weight": 42
     },
     {
@@ -5665,7 +5665,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.822974363425926,
+      "ageDays": 4.826368993055556,
       "weight": 70
     },
     {
@@ -5687,7 +5687,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.893217418981481,
+      "ageDays": 4.896612048611111,
       "weight": 70
     },
     {
@@ -5709,7 +5709,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.914629456018519,
+      "ageDays": 4.918024085648148,
       "weight": 70
     },
     {
@@ -5731,7 +5731,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.921932696759259,
+      "ageDays": 4.925327326388889,
       "weight": 70
     },
     {
@@ -5753,7 +5753,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.932904918981482,
+      "ageDays": 4.936299548611111,
       "weight": 70
     },
     {
@@ -5775,7 +5775,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.93710630787037,
+      "ageDays": 4.9405009375,
       "weight": 70
     },
     {
@@ -5797,7 +5797,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.941446585648148,
+      "ageDays": 4.944841215277778,
       "weight": 70
     },
     {
@@ -5819,7 +5819,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.945208159722222,
+      "ageDays": 4.948602789351852,
       "weight": 70
     },
     {
@@ -5841,7 +5841,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.945474363425926,
+      "ageDays": 4.948868993055555,
       "weight": 70
     },
     {
@@ -5863,7 +5863,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.964247511574074,
+      "ageDays": 4.9676421412037035,
       "weight": 70
     },
     {
@@ -5885,7 +5885,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.966886400462963,
+      "ageDays": 4.970281030092592,
       "weight": 42
     },
     {
@@ -5907,7 +5907,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.984560011574074,
+      "ageDays": 4.987954641203704,
       "weight": 70
     },
     {
@@ -5929,7 +5929,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.012719733796296,
+      "ageDays": 5.016114363425926,
       "weight": 70
     },
     {
@@ -5951,7 +5951,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.016319270833334,
+      "ageDays": 5.019713900462963,
       "weight": 70
     },
     {
@@ -5973,7 +5973,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.018310011574074,
+      "ageDays": 5.021704641203704,
       "weight": 70
     },
     {
@@ -5995,7 +5995,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.018969733796296,
+      "ageDays": 5.022364363425926,
       "weight": 70
     },
     {
@@ -6017,7 +6017,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.023738252314815,
+      "ageDays": 5.0271328819444445,
       "weight": 70
     },
     {
@@ -6039,7 +6039,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.0289234375,
+      "ageDays": 5.03231806712963,
       "weight": 70
     },
     {
@@ -6061,7 +6061,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.0372220486111114,
+      "ageDays": 5.040616678240741,
       "weight": 70
     },
     {
@@ -6083,7 +6083,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 5.0733563078703705,
+      "ageDays": 5.0767509375,
       "weight": 70
     },
     {
@@ -6105,7 +6105,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.083796122685185,
+      "ageDays": 5.0871907523148145,
       "weight": 66
     },
     {
@@ -6127,7 +6127,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.088066956018518,
+      "ageDays": 5.091461585648148,
       "weight": 70
     },
     {
@@ -6149,7 +6149,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.089166493055555,
+      "ageDays": 5.0925611226851855,
       "weight": 70
     },
     {
@@ -6171,7 +6171,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.098830844907408,
+      "ageDays": 5.102225474537037,
       "weight": 66
     },
     {
@@ -6193,7 +6193,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.103969733796296,
+      "ageDays": 5.107364363425926,
       "weight": 54
     },
     {
@@ -6215,7 +6215,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.112754456018519,
+      "ageDays": 5.116149085648148,
       "weight": 70
     },
     {
@@ -6237,7 +6237,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.11366880787037,
+      "ageDays": 5.1170634375,
       "weight": 70
     },
     {
@@ -6259,7 +6259,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.130775289351852,
+      "ageDays": 5.134169918981481,
       "weight": 70
     },
     {
@@ -6281,7 +6281,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.155219733796296,
+      "ageDays": 5.158614363425926,
       "weight": 70
     },
     {
@@ -6303,7 +6303,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.168969733796296,
+      "ageDays": 5.172364363425926,
       "weight": 70
     },
     {
@@ -6325,7 +6325,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.170196585648148,
+      "ageDays": 5.173591215277778,
       "weight": 70
     },
     {
@@ -6347,7 +6347,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.195902604166666,
+      "ageDays": 5.199297233796297,
       "weight": 70
     },
     {
@@ -6369,7 +6369,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.225914178240741,
+      "ageDays": 5.22930880787037,
       "weight": 42
     },
     {
@@ -6391,7 +6391,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.259502141203703,
+      "ageDays": 5.262896770833334,
       "weight": 70
     },
     {
@@ -6413,7 +6413,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 5.336353993055556,
+      "ageDays": 5.339748622685185,
       "weight": 70
     },
     {
@@ -6435,7 +6435,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.337974363425926,
+      "ageDays": 5.341368993055555,
       "weight": 70
     },
     {
@@ -6457,7 +6457,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "避险事件缓和",
-      "ageDays": 5.340092418981482,
+      "ageDays": 5.343487048611111,
       "weight": 70
     },
     {
@@ -6479,7 +6479,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.3474419560185185,
+      "ageDays": 5.350836585648148,
       "weight": 54
     },
     {
@@ -6501,7 +6501,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.362002141203703,
+      "ageDays": 5.365396770833334,
       "weight": 70
     },
     {
@@ -6523,7 +6523,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.3689697337962965,
+      "ageDays": 5.372364363425926,
       "weight": 70
     },
     {
@@ -6545,7 +6545,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.399988252314815,
+      "ageDays": 5.403382881944444,
       "weight": 70
     },
     {
@@ -6567,7 +6567,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.424675752314815,
+      "ageDays": 5.428070381944444,
       "weight": 70
     },
     {
@@ -6589,7 +6589,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.429432696759259,
+      "ageDays": 5.432827326388889,
       "weight": 42
     },
     {
@@ -6611,7 +6611,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.469664178240741,
+      "ageDays": 5.473058807870371,
       "weight": 42
     },
     {
@@ -6633,7 +6633,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.482858622685185,
+      "ageDays": 5.486253252314815,
       "weight": 66
     },
     {
@@ -6655,7 +6655,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.5191549189814815,
+      "ageDays": 5.522549548611111,
       "weight": 70
     },
     {
@@ -6677,7 +6677,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.530080844907407,
+      "ageDays": 5.533475474537037,
       "weight": 42
     },
     {
@@ -6699,7 +6699,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.546203530092592,
+      "ageDays": 5.549598159722223,
       "weight": 70
     },
     {
@@ -6721,7 +6721,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.576215104166667,
+      "ageDays": 5.579609733796296,
       "weight": 42
     },
     {
@@ -6743,7 +6743,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.581191956018518,
+      "ageDays": 5.5845865856481485,
       "weight": 70
     },
     {
@@ -6765,7 +6765,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 5.601701215277778,
+      "ageDays": 5.6050958449074075,
       "weight": 70
     },
     {
@@ -6787,7 +6787,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.604675752314815,
+      "ageDays": 5.608070381944445,
       "weight": 70
     },
     {
@@ -6809,7 +6809,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.612603993055555,
+      "ageDays": 5.6159986226851855,
       "weight": 70
     },
     {
@@ -6831,7 +6831,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.619004456018518,
+      "ageDays": 5.622399085648148,
       "weight": 70
     },
     {
@@ -6853,7 +6853,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.643969733796296,
+      "ageDays": 5.647364363425926,
       "weight": 70
     },
     {
@@ -6876,7 +6876,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.64398130787037,
+      "ageDays": 5.6473759375,
       "weight": 58
     },
     {
@@ -6898,7 +6898,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.662858622685185,
+      "ageDays": 5.666253252314815,
       "weight": 70
     },
     {
@@ -6920,7 +6920,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.7482984375,
+      "ageDays": 5.751693067129629,
       "weight": 70
     },
     {
@@ -6942,7 +6942,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.763969733796296,
+      "ageDays": 5.7673643634259255,
       "weight": 70
     },
     {
@@ -6964,7 +6964,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.777615567129629,
+      "ageDays": 5.781010196759259,
       "weight": 70
     },
     {
@@ -6986,7 +6986,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 5.787198900462963,
+      "ageDays": 5.790593530092592,
       "weight": 70
     },
     {
@@ -7008,7 +7008,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.792870196759259,
+      "ageDays": 5.796264826388889,
       "weight": 70
     },
     {
@@ -7030,7 +7030,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.825972048611111,
+      "ageDays": 5.829366678240741,
       "weight": 70
     },
     {
@@ -7052,7 +7052,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.827580844907407,
+      "ageDays": 5.830975474537037,
       "weight": 70
     },
     {
@@ -7074,7 +7074,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.828796122685185,
+      "ageDays": 5.832190752314815,
       "weight": 70
     },
     {
@@ -7096,7 +7096,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.852291493055556,
+      "ageDays": 5.855686122685185,
       "weight": 42
     },
     {
@@ -7118,7 +7118,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.867650289351852,
+      "ageDays": 5.8710449189814815,
       "weight": 70
     },
     {
@@ -7140,7 +7140,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.872071585648148,
+      "ageDays": 5.875466215277778,
       "weight": 70
     },
     {
@@ -7162,7 +7162,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.920786863425926,
+      "ageDays": 5.924181493055555,
       "weight": 70
     },
     {
@@ -7184,7 +7184,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.92730306712963,
+      "ageDays": 5.9306976967592595,
       "weight": 70
     },
     {
@@ -7206,7 +7206,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.928472048611111,
+      "ageDays": 5.93186667824074,
       "weight": 70
     },
     {
@@ -7228,7 +7228,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.930080844907407,
+      "ageDays": 5.933475474537037,
       "weight": 70
     },
     {
@@ -7250,7 +7250,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.937430381944444,
+      "ageDays": 5.940825011574074,
       "weight": 70
     },
     {
@@ -7272,7 +7272,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.949212789351852,
+      "ageDays": 5.952607418981481,
       "weight": 70
     },
     {
@@ -7294,7 +7294,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.988888715277778,
+      "ageDays": 5.992283344907407,
       "weight": 70
     },
     {
@@ -7316,7 +7316,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.994478993055556,
+      "ageDays": 5.997873622685185,
       "weight": 70
     },
     {
@@ -7338,7 +7338,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.023217418981481,
+      "ageDays": 6.026612048611111,
       "weight": 70
     },
     {
@@ -7360,7 +7360,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 6.028483622685185,
+      "ageDays": 6.031878252314815,
       "weight": 70
     },
     {
@@ -7382,7 +7382,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.030231307870371,
+      "ageDays": 6.0336259375,
       "weight": 70
     },
     {
@@ -7404,7 +7404,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.046411863425926,
+      "ageDays": 6.049806493055556,
       "weight": 70
     },
     {
@@ -7426,7 +7426,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.072117881944444,
+      "ageDays": 6.0755125115740745,
       "weight": 42
     },
     {
@@ -7448,7 +7448,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.082233622685185,
+      "ageDays": 6.085628252314815,
       "weight": 70
     },
     {
@@ -7470,7 +7470,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.1586109375,
+      "ageDays": 6.162005567129629,
       "weight": 70
     },
     {
@@ -7492,7 +7492,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.160960474537037,
+      "ageDays": 6.164355104166667,
       "weight": 70
     },
     {
@@ -7514,7 +7514,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.1841549189814815,
+      "ageDays": 6.187549548611111,
       "weight": 70
     },
     {
@@ -7536,7 +7536,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.202395659722222,
+      "ageDays": 6.205790289351852,
       "weight": 70
     },
     {
@@ -7558,7 +7558,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.210636400462963,
+      "ageDays": 6.214031030092593,
       "weight": 70
     },
     {
@@ -7580,7 +7580,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.218703530092593,
+      "ageDays": 6.222098159722222,
       "weight": 70
     },
     {
@@ -7602,7 +7602,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.228796122685186,
+      "ageDays": 6.232190752314815,
       "weight": 70
     },
     {
@@ -7624,7 +7624,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.231701215277778,
+      "ageDays": 6.235095844907407,
       "weight": 70
     },
     {
@@ -7646,7 +7646,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.239201215277777,
+      "ageDays": 6.242595844907408,
       "weight": 70
     },
     {
@@ -7668,7 +7668,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.255022974537037,
+      "ageDays": 6.258417604166667,
       "weight": 70
     },
     {
@@ -7690,7 +7690,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.301608622685185,
+      "ageDays": 6.3050032523148145,
       "weight": 70
     },
     {
@@ -7712,7 +7712,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.303796122685185,
+      "ageDays": 6.307190752314815,
       "weight": 70
     },
     {
@@ -7734,7 +7734,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.330219733796296,
+      "ageDays": 6.333614363425926,
       "weight": 70
     },
     {
@@ -7756,7 +7756,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.330219733796296,
+      "ageDays": 6.333614363425926,
       "weight": 70
     },
     {
@@ -7778,7 +7778,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.331458159722223,
+      "ageDays": 6.334852789351852,
       "weight": 70
     },
     {
@@ -7800,7 +7800,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.34042806712963,
+      "ageDays": 6.3438226967592595,
       "weight": 70
     },
     {
@@ -7822,7 +7822,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.3526734375,
+      "ageDays": 6.3560680671296295,
       "weight": 70
     },
     {
@@ -7844,7 +7844,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.361978993055556,
+      "ageDays": 6.365373622685185,
       "weight": 70
     },
     {
@@ -7866,7 +7866,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.3689697337962965,
+      "ageDays": 6.372364363425926,
       "weight": 70
     },
     {
@@ -7888,7 +7888,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.379050752314815,
+      "ageDays": 6.382445381944445,
       "weight": 70
     },
     {
@@ -7910,7 +7910,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.384039178240741,
+      "ageDays": 6.38743380787037,
       "weight": 70
     },
     {
@@ -7932,7 +7932,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.404120196759259,
+      "ageDays": 6.407514826388889,
       "weight": 70
     },
     {
@@ -7954,7 +7954,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.406654918981482,
+      "ageDays": 6.410049548611111,
       "weight": 54
     },
     {
@@ -7976,7 +7976,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.4164581597222226,
+      "ageDays": 6.419852789351852,
       "weight": 70
     },
     {
@@ -7998,7 +7998,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.430636400462963,
+      "ageDays": 6.4340310300925925,
       "weight": 70
     },
     {
@@ -8020,7 +8020,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.51341417824074,
+      "ageDays": 6.516808807870371,
       "weight": 54
     },
     {
@@ -8042,7 +8042,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.572210474537037,
+      "ageDays": 6.575605104166667,
       "weight": 42
     },
     {
@@ -8064,7 +8064,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.581469733796296,
+      "ageDays": 6.584864363425926,
       "weight": 42
     },
     {
@@ -8086,7 +8086,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.6398030671296295,
+      "ageDays": 6.643197696759259,
       "weight": 54
     },
     {
@@ -8108,7 +8108,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.643969733796296,
+      "ageDays": 6.647364363425926,
       "weight": 42
     },
     {
@@ -8130,7 +8130,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.649004456018519,
+      "ageDays": 6.652399085648148,
       "weight": 70
     },
     {
@@ -8152,7 +8152,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.650671122685186,
+      "ageDays": 6.654065752314815,
       "weight": 70
     },
     {
@@ -8174,7 +8174,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.6850924189814815,
+      "ageDays": 6.688487048611111,
       "weight": 70
     },
     {
@@ -8196,7 +8196,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.685636400462963,
+      "ageDays": 6.689031030092592,
       "weight": 42
     },
     {
@@ -8218,7 +8218,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.692580844907408,
+      "ageDays": 6.695975474537037,
       "weight": 66
     },
     {
@@ -8240,7 +8240,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.715335474537037,
+      "ageDays": 6.718730104166666,
       "weight": 70
     },
     {
@@ -8262,7 +8262,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.748136400462963,
+      "ageDays": 6.751531030092592,
       "weight": 54
     },
     {
@@ -8284,7 +8284,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.7570484375,
+      "ageDays": 6.760443067129629,
       "weight": 70
     },
     {
@@ -8306,7 +8306,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.798703530092593,
+      "ageDays": 6.802098159722222,
       "weight": 70
     },
     {
@@ -8328,7 +8328,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.799166493055556,
+      "ageDays": 6.802561122685185,
       "weight": 70
     },
     {
@@ -8350,7 +8350,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.801562326388889,
+      "ageDays": 6.804956956018518,
       "weight": 70
     },
     {
@@ -8372,7 +8372,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.859710474537037,
+      "ageDays": 6.863105104166666,
       "weight": 42
     },
     {
@@ -8394,7 +8394,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.898136400462963,
+      "ageDays": 6.901531030092593,
       "weight": 66
     },
     {
@@ -8416,7 +8416,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.913460474537037,
+      "ageDays": 6.916855104166666,
       "weight": 54
     },
     {
@@ -8438,7 +8438,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.929756770833333,
+      "ageDays": 6.933151400462963,
       "weight": 70
     },
     {
@@ -8460,7 +8460,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.932777604166667,
+      "ageDays": 6.936172233796296,
       "weight": 70
     },
     {
@@ -8482,7 +8482,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.9339234375,
+      "ageDays": 6.937318067129629,
       "weight": 70
     },
     {
@@ -8504,7 +8504,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.935636400462963,
+      "ageDays": 6.939031030092592,
       "weight": 42
     },
     {
@@ -8526,7 +8526,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.938599363425926,
+      "ageDays": 6.941993993055555,
       "weight": 70
     },
     {
@@ -8548,7 +8548,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.9395252893518515,
+      "ageDays": 6.942919918981482,
       "weight": 70
     },
     {
@@ -8570,7 +8570,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.949525289351852,
+      "ageDays": 6.952919918981482,
       "weight": 42
     },
     {
@@ -8592,7 +8592,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.968819270833333,
+      "ageDays": 6.972213900462963,
       "weight": 70
     },
     {
@@ -8614,7 +8614,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.98491880787037,
+      "ageDays": 6.9883134375,
       "weight": 70
     }
   ],
@@ -8636,7 +8636,7 @@
       "group": "汇率",
       "direction": 0,
       "note": "20 个参考日变化；人民币走弱对国内克价偏正向",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": false
     },
     {
@@ -8656,7 +8656,7 @@
       "group": "汇率",
       "direction": -1,
       "note": "双边汇率代理，不是美元指数；美元走强偏负向",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": false
     },
     {
@@ -8676,7 +8676,7 @@
       "group": "利率",
       "direction": -1,
       "note": "20 个参考日变动；实际收益率上升偏负向",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": false
     },
     {
@@ -8696,7 +8696,7 @@
       "group": "风险",
       "direction": 1,
       "note": "权益波动代理；流动性冲击下相关关系可能改变",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": false
     },
     {
@@ -8716,7 +8716,7 @@
       "group": "利率",
       "direction": 0,
       "note": "短端利率监测代理；避免与实际收益率重复施加方向先验",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": true
     },
     {
@@ -8736,7 +8736,7 @@
       "group": "利率",
       "direction": 0,
       "note": "监测经济周期，不预设固定黄金涨跌方向；档案充足后才可估计系数",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": true
     },
     {
@@ -8756,7 +8756,7 @@
       "group": "资金持仓",
       "direction": 0,
       "note": "COMEX 黄金期货、仅期货；周度头寸可能滞后，不把拥挤方向等同于未来涨跌",
-      "ageDays": 8.310636400462963,
+      "ageDays": 8.314031030092593,
       "monitorOnly": true
     },
     {
@@ -8776,7 +8776,7 @@
       "group": "通胀",
       "direction": 0,
       "note": "同日名义减实际收益率，含风险与流动性溢价；监测输入，不作纯通胀预期",
-      "ageDays": 1.310636400462963,
+      "ageDays": 1.3140310300925926,
       "monitorOnly": true
     },
     {
@@ -8796,7 +8796,7 @@
       "group": "汇率",
       "direction": 0,
       "note": "贸易加权指数，不是 DXY，不替换现有美元代理。最近 20 个有效观测间隔的变化。仅作核对，不计入预测权重。",
-      "ageDays": 5.310636400462963,
+      "ageDays": 5.314031030092592,
       "monitorOnly": true
     },
     {
@@ -8816,11 +8816,33 @@
       "group": "利率",
       "direction": 0,
       "note": "美国国债抵押的隔夜融资利率，不是央行政策利率。最近 20 个有效观测间隔的变化。仅作核对，不计入预测权重。",
-      "ageDays": 2.310636400462963,
+      "ageDays": 2.314031030092593,
       "monitorOnly": true
     }
   ],
   "events": [
+    {
+      "id": "N-80965afad962ff26",
+      "kind": "event",
+      "label": "Dollar Rises Ahead of Fed Decision",
+      "summary": "The dollar rises ahead of the Federal Reserve&#x2019;s policy decision.",
+      "publishedAt": "2026-12-09T07:26:00.000Z",
+      "knownAt": "2026-12-09T07:32:11.015Z",
+      "source": "WSJ Markets",
+      "url": "https://www.wsj.com/finance/currencies/dollar-gains-appear-limited-ahead-of-fed-21c2e5c4?mod=rss_markets_main",
+      "sources": [
+        {
+          "source": "WSJ Markets",
+          "url": "https://www.wsj.com/finance/currencies/dollar-gains-appear-limited-ahead-of-fed-21c2e5c4?mod=rss_markets_main"
+        }
+      ],
+      "group": "待核实",
+      "direction": 0,
+      "conditional": false,
+      "rule": "未识别明确事件方向",
+      "ageDays": 0.00430880787037037,
+      "weight": 54
+    },
     {
       "id": "N-3b8cc164834188ae",
       "kind": "event",
@@ -8840,7 +8862,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "政策利率下调 / 政策利率上调",
-      "ageDays": 0.005624826388888889,
+      "ageDays": 0.009019456018518519,
       "weight": 70
     },
     {
@@ -8862,7 +8884,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.00917806712962963,
+      "ageDays": 0.01257269675925926,
       "weight": 70
     },
     {
@@ -8884,7 +8906,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.011573900462962963,
+      "ageDays": 0.014968530092592592,
       "weight": 70
     },
     {
@@ -8906,7 +8928,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.01255769675925926,
+      "ageDays": 0.01595232638888889,
       "weight": 70
     },
     {
@@ -8928,7 +8950,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.012812326388888889,
+      "ageDays": 0.016206956018518518,
       "weight": 70
     },
     {
@@ -8950,7 +8972,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.0192359375,
+      "ageDays": 0.02263056712962963,
       "weight": 70
     },
     {
@@ -8972,7 +8994,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.021747511574074074,
+      "ageDays": 0.025142141203703703,
       "weight": 42
     },
     {
@@ -8994,7 +9016,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 0.021978993055555555,
+      "ageDays": 0.025373622685185185,
       "weight": 70
     },
     {
@@ -9016,7 +9038,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.0226734375,
+      "ageDays": 0.02606806712962963,
       "weight": 70
     },
     {
@@ -9038,7 +9060,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.02765028935185185,
+      "ageDays": 0.03104491898148148,
       "weight": 70
     },
     {
@@ -9060,7 +9082,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.03233778935185185,
+      "ageDays": 0.03573241898148148,
       "weight": 70
     },
     {
@@ -9082,7 +9104,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.04124982638888889,
+      "ageDays": 0.04464445601851852,
       "weight": 70
     },
     {
@@ -9104,7 +9126,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.043796122685185186,
+      "ageDays": 0.047190752314814816,
       "weight": 42
     },
     {
@@ -9126,7 +9148,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.04594890046296296,
+      "ageDays": 0.04934353009259259,
       "weight": 70
     },
     {
@@ -9148,7 +9170,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.07631927083333333,
+      "ageDays": 0.07971390046296296,
       "weight": 70
     },
     {
@@ -9170,7 +9192,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.08849519675925926,
+      "ageDays": 0.09188982638888889,
       "weight": 70
     },
     {
@@ -9192,7 +9214,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.17523130787037036,
+      "ageDays": 0.1786259375,
       "weight": 54
     },
     {
@@ -9214,7 +9236,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 0.17913177083333334,
+      "ageDays": 0.18252640046296295,
       "weight": 70
     },
     {
@@ -9236,7 +9258,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.1799419560185185,
+      "ageDays": 0.18333658564814814,
       "weight": 70
     },
     {
@@ -9258,7 +9280,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.18484936342592592,
+      "ageDays": 0.18824399305555556,
       "weight": 54
     },
     {
@@ -9280,7 +9302,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.19663177083333333,
+      "ageDays": 0.20002640046296297,
       "weight": 70
     },
     {
@@ -9302,7 +9324,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.2022336226851852,
+      "ageDays": 0.20562825231481482,
       "weight": 70
     },
     {
@@ -9324,7 +9346,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.21310167824074075,
+      "ageDays": 0.21649630787037036,
       "weight": 70
     },
     {
@@ -9346,7 +9368,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.21827528935185186,
+      "ageDays": 0.22166991898148147,
       "weight": 70
     },
     {
@@ -9368,7 +9390,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.21996510416666668,
+      "ageDays": 0.22335973379629628,
       "weight": 70
     },
     {
@@ -9390,7 +9412,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.22174751157407407,
+      "ageDays": 0.2251421412037037,
       "weight": 54
     },
     {
@@ -9412,7 +9434,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.23363408564814814,
+      "ageDays": 0.23702871527777777,
       "weight": 70
     },
     {
@@ -9434,7 +9456,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.24337945601851851,
+      "ageDays": 0.24677408564814815,
       "weight": 70
     },
     {
@@ -9456,7 +9478,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.25221047453703704,
+      "ageDays": 0.25560510416666665,
       "weight": 66
     },
     {
@@ -9478,30 +9500,8 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.2599882523148148,
+      "ageDays": 0.2633828819444444,
       "weight": 70
-    },
-    {
-      "id": "N-03875a4786d8f11d",
-      "kind": "event",
-      "label": "Dollar Gains Appear Limited Ahead of Fed",
-      "summary": "The dollar&#x2019;s upside looks limited with substantial Fed tightening already priced in, while softer inflation could trigger a sharper pullback, OCBC said.",
-      "publishedAt": "2026-12-09T01:08:00.000Z",
-      "knownAt": "2026-12-09T01:10:18.219Z",
-      "source": "WSJ Markets",
-      "url": "https://www.wsj.com/finance/currencies/dollar-gains-appear-limited-ahead-of-fed-21c2e5c4?mod=rss_markets_main",
-      "sources": [
-        {
-          "source": "WSJ Markets",
-          "url": "https://www.wsj.com/finance/currencies/dollar-gains-appear-limited-ahead-of-fed-21c2e5c4?mod=rss_markets_main"
-        }
-      ],
-      "group": "待核实",
-      "direction": 0,
-      "conditional": true,
-      "rule": "未识别明确事件方向",
-      "ageDays": 0.26341417824074076,
-      "weight": 66
     },
     {
       "id": "N-9adec551bf171139",
@@ -9522,7 +9522,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.26631927083333334,
+      "ageDays": 0.26971390046296295,
       "weight": 70
     },
     {
@@ -9544,7 +9544,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.2769095486111111,
+      "ageDays": 0.2803041782407407,
       "weight": 70
     },
     {
@@ -9566,7 +9566,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.2860067708333333,
+      "ageDays": 0.289401400462963,
       "weight": 70
     },
     {
@@ -9588,7 +9588,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.2948262152777778,
+      "ageDays": 0.2982208449074074,
       "weight": 70
     },
     {
@@ -9610,7 +9610,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.3196641782407407,
+      "ageDays": 0.3230588078703704,
       "weight": 70
     },
     {
@@ -9632,7 +9632,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.3251734375,
+      "ageDays": 0.3285680671296296,
       "weight": 70
     },
     {
@@ -9654,7 +9654,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.33577528935185186,
+      "ageDays": 0.33916991898148147,
       "weight": 70
     },
     {
@@ -9676,7 +9676,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.3524072337962963,
+      "ageDays": 0.3558018634259259,
       "weight": 70
     },
     {
@@ -9698,7 +9698,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.35438640046296294,
+      "ageDays": 0.3577810300925926,
       "weight": 54
     },
     {
@@ -9720,7 +9720,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.3689697337962963,
+      "ageDays": 0.37236436342592594,
       "weight": 70
     },
     {
@@ -9742,7 +9742,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.37994195601851855,
+      "ageDays": 0.38333658564814815,
       "weight": 70
     },
     {
@@ -9764,7 +9764,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.38082158564814816,
+      "ageDays": 0.3842162152777778,
       "weight": 70
     },
     {
@@ -9786,7 +9786,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.39047436342592595,
+      "ageDays": 0.39386899305555556,
       "weight": 70
     },
     {
@@ -9808,7 +9808,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.3988308449074074,
+      "ageDays": 0.40222547453703705,
       "weight": 66
     },
     {
@@ -9830,7 +9830,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.4021178819444444,
+      "ageDays": 0.4055125115740741,
       "weight": 70
     },
     {
@@ -9852,7 +9852,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.40497667824074074,
+      "ageDays": 0.40837130787037035,
       "weight": 70
     },
     {
@@ -9874,7 +9874,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.4099419560185185,
+      "ageDays": 0.4133365856481481,
       "weight": 42
     },
     {
@@ -9896,7 +9896,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.4189697337962963,
+      "ageDays": 0.4223643634259259,
       "weight": 42
     },
     {
@@ -9918,7 +9918,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.4217475115740741,
+      "ageDays": 0.4251421412037037,
       "weight": 42
     },
     {
@@ -9940,7 +9940,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.4314697337962963,
+      "ageDays": 0.43486436342592594,
       "weight": 70
     },
     {
@@ -9962,7 +9962,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.4404975115740741,
+      "ageDays": 0.4438921412037037,
       "weight": 42
     },
     {
@@ -9984,7 +9984,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.4710646412037037,
+      "ageDays": 0.47445927083333334,
       "weight": 70
     },
     {
@@ -10006,7 +10006,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.5203586226851852,
+      "ageDays": 0.5237532523148148,
       "weight": 70
     },
     {
@@ -10028,7 +10028,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.520786863425926,
+      "ageDays": 0.5241814930555555,
       "weight": 70
     },
     {
@@ -10050,7 +10050,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.5211572337962963,
+      "ageDays": 0.524551863425926,
       "weight": 70
     },
     {
@@ -10072,7 +10072,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.6249072337962963,
+      "ageDays": 0.628301863425926,
       "weight": 54
     },
     {
@@ -10094,7 +10094,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.637198900462963,
+      "ageDays": 0.6405935300925926,
       "weight": 42
     },
     {
@@ -10116,7 +10116,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.6378586226851852,
+      "ageDays": 0.6412532523148148,
       "weight": 70
     },
     {
@@ -10138,7 +10138,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.6733447337962963,
+      "ageDays": 0.6767393634259259,
       "weight": 70
     },
     {
@@ -10160,7 +10160,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.6755090856481482,
+      "ageDays": 0.6789037152777778,
       "weight": 70
     },
     {
@@ -10182,7 +10182,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.6828933449074074,
+      "ageDays": 0.686287974537037,
       "weight": 42
     },
     {
@@ -10204,7 +10204,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 0.6854743634259259,
+      "ageDays": 0.6888689930555556,
       "weight": 70
     },
     {
@@ -10226,7 +10226,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.6855669560185185,
+      "ageDays": 0.6889615856481481,
       "weight": 42
     },
     {
@@ -10248,7 +10248,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.6910993634259259,
+      "ageDays": 0.6944939930555556,
       "weight": 70
     },
     {
@@ -10270,7 +10270,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 0.7095715856481482,
+      "ageDays": 0.7129662152777778,
       "weight": 70
     },
     {
@@ -10292,7 +10292,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.7200808449074074,
+      "ageDays": 0.7234754745370371,
       "weight": 70
     },
     {
@@ -10314,7 +10314,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.7238308449074075,
+      "ageDays": 0.727225474537037,
       "weight": 54
     },
     {
@@ -10336,7 +10336,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 0.7293748263888888,
+      "ageDays": 0.7327694560185185,
       "weight": 70
     },
     {
@@ -10358,7 +10358,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.7377660300925926,
+      "ageDays": 0.7411606597222222,
       "weight": 70
     },
     {
@@ -10380,7 +10380,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.7383563078703703,
+      "ageDays": 0.7417509375,
       "weight": 42
     },
     {
@@ -10402,7 +10402,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.7481364004629629,
+      "ageDays": 0.7515310300925926,
       "weight": 42
     },
     {
@@ -10424,7 +10424,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.7998377893518519,
+      "ageDays": 0.8032324189814815,
       "weight": 70
     },
     {
@@ -10446,7 +10446,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.8106248263888889,
+      "ageDays": 0.8140194560185186,
       "weight": 54
     },
     {
@@ -10468,7 +10468,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.8335530671296296,
+      "ageDays": 0.8369476967592593,
       "weight": 42
     },
     {
@@ -10490,7 +10490,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.8342475115740741,
+      "ageDays": 0.8376421412037037,
       "weight": 54
     },
     {
@@ -10512,7 +10512,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.8733910300925926,
+      "ageDays": 0.8767856597222222,
       "weight": 70
     },
     {
@@ -10534,7 +10534,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9002776041666667,
+      "ageDays": 0.9036722337962962,
       "weight": 42
     },
     {
@@ -10556,7 +10556,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9166780671296296,
+      "ageDays": 0.9200726967592593,
       "weight": 70
     },
     {
@@ -10578,7 +10578,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9224072337962963,
+      "ageDays": 0.925801863425926,
       "weight": 70
     },
     {
@@ -10600,7 +10600,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 0.9300345486111111,
+      "ageDays": 0.9334291782407408,
       "weight": 70
     },
     {
@@ -10622,7 +10622,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.935335474537037,
+      "ageDays": 0.9387301041666667,
       "weight": 70
     },
     {
@@ -10644,7 +10644,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 0.9404512152777778,
+      "ageDays": 0.9438458449074074,
       "weight": 70
     },
     {
@@ -10666,7 +10666,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9420137152777778,
+      "ageDays": 0.9454083449074074,
       "weight": 70
     },
     {
@@ -10688,7 +10688,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "避险事件缓和",
-      "ageDays": 0.9452660300925926,
+      "ageDays": 0.9486606597222222,
       "weight": 70
     },
     {
@@ -10710,7 +10710,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9456711226851852,
+      "ageDays": 0.9490657523148148,
       "weight": 70
     },
     {
@@ -10732,7 +10732,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 0.9666780671296297,
+      "ageDays": 0.9700726967592592,
       "weight": 70
     },
     {
@@ -10754,7 +10754,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9682752893518518,
+      "ageDays": 0.9716699189814815,
       "weight": 70
     },
     {
@@ -10776,7 +10776,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9736688078703704,
+      "ageDays": 0.9770634375,
       "weight": 70
     },
     {
@@ -10798,7 +10798,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9815970486111111,
+      "ageDays": 0.9849916782407407,
       "weight": 54
     },
     {
@@ -10820,7 +10820,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9933447337962963,
+      "ageDays": 0.996739363425926,
       "weight": 70
     },
     {
@@ -10842,7 +10842,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 0.9981364004629629,
+      "ageDays": 1.0015310300925926,
       "weight": 42
     },
     {
@@ -10864,7 +10864,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.0050808449074073,
+      "ageDays": 1.008475474537037,
       "weight": 70
     },
     {
@@ -10886,7 +10886,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.0066201967592592,
+      "ageDays": 1.0100148263888888,
       "weight": 54
     },
     {
@@ -10908,7 +10908,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.0130322337962963,
+      "ageDays": 1.016426863425926,
       "weight": 70
     },
     {
@@ -10930,7 +10930,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.0174535300925927,
+      "ageDays": 1.0208481597222223,
       "weight": 70
     },
     {
@@ -10952,7 +10952,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.0199419560185186,
+      "ageDays": 1.0233365856481482,
       "weight": 70
     },
     {
@@ -10974,7 +10974,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "政策利率上调",
-      "ageDays": 1.0378817708333334,
+      "ageDays": 1.0412764004629629,
       "weight": 70
     },
     {
@@ -10996,7 +10996,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.0384951967592593,
+      "ageDays": 1.041889826388889,
       "weight": 42
     },
     {
@@ -11018,7 +11018,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.040347048611111,
+      "ageDays": 1.0437416782407407,
       "weight": 70
     },
     {
@@ -11040,7 +11040,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.1106016782407406,
+      "ageDays": 1.1139963078703703,
       "weight": 42
     },
     {
@@ -11062,7 +11062,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.123136400462963,
+      "ageDays": 1.1265310300925926,
       "weight": 70
     },
     {
@@ -11084,7 +11084,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.140022974537037,
+      "ageDays": 1.1434176041666666,
       "weight": 70
     },
     {
@@ -11106,7 +11106,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.143310011574074,
+      "ageDays": 1.1467046412037036,
       "weight": 70
     },
     {
@@ -11128,7 +11128,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 1.1471294560185186,
+      "ageDays": 1.1505240856481482,
       "weight": 70
     },
     {
@@ -11150,7 +11150,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 1.1492590856481482,
+      "ageDays": 1.1526537152777778,
       "weight": 70
     },
     {
@@ -11172,7 +11172,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.149710474537037,
+      "ageDays": 1.1531051041666667,
       "weight": 70
     },
     {
@@ -11194,7 +11194,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.1692706597222222,
+      "ageDays": 1.1726652893518519,
       "weight": 42
     },
     {
@@ -11216,7 +11216,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 1.1741549189814815,
+      "ageDays": 1.1775495486111112,
       "weight": 70
     },
     {
@@ -11238,7 +11238,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.1745484375,
+      "ageDays": 1.1779430671296296,
       "weight": 70
     },
     {
@@ -11260,7 +11260,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.2111572337962964,
+      "ageDays": 1.214551863425926,
       "weight": 70
     },
     {
@@ -11282,7 +11282,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.2150229745370371,
+      "ageDays": 1.2184176041666666,
       "weight": 70
     },
     {
@@ -11304,7 +11304,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.2418632523148148,
+      "ageDays": 1.2452578819444444,
       "weight": 70
     },
     {
@@ -11326,7 +11326,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.290034548611111,
+      "ageDays": 1.2934291782407408,
       "weight": 70
     },
     {
@@ -11348,7 +11348,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.3233794560185186,
+      "ageDays": 1.3267740856481482,
       "weight": 70
     },
     {
@@ -11370,7 +11370,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.337025289351852,
+      "ageDays": 1.3404199189814814,
       "weight": 66
     },
     {
@@ -11392,7 +11392,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.3384141782407408,
+      "ageDays": 1.3418088078703703,
       "weight": 42
     },
     {
@@ -11414,7 +11414,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.3636803819444445,
+      "ageDays": 1.3670750115740742,
       "weight": 70
     },
     {
@@ -11436,7 +11436,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.3724766782407407,
+      "ageDays": 1.3758713078703704,
       "weight": 70
     },
     {
@@ -11458,7 +11458,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.3867822337962963,
+      "ageDays": 1.390176863425926,
       "weight": 70
     },
     {
@@ -11480,7 +11480,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.3916549189814815,
+      "ageDays": 1.3950495486111112,
       "weight": 70
     },
     {
@@ -11502,7 +11502,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.3938076967592592,
+      "ageDays": 1.3972023263888889,
       "weight": 70
     },
     {
@@ -11524,7 +11524,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.3939697337962964,
+      "ageDays": 1.3973643634259258,
       "weight": 70
     },
     {
@@ -11546,7 +11546,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.4204164930555556,
+      "ageDays": 1.4238111226851853,
       "weight": 70
     },
     {
@@ -11568,7 +11568,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.4241086226851851,
+      "ageDays": 1.4275032523148148,
       "weight": 70
     },
     {
@@ -11590,7 +11590,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.4271641782407407,
+      "ageDays": 1.4305588078703704,
       "weight": 70
     },
     {
@@ -11612,7 +11612,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.428634085648148,
+      "ageDays": 1.4320287152777778,
       "weight": 70
     },
     {
@@ -11634,7 +11634,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.430972048611111,
+      "ageDays": 1.4343666782407407,
       "weight": 70
     },
     {
@@ -11656,7 +11656,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.4479164930555555,
+      "ageDays": 1.4513111226851851,
       "weight": 54
     },
     {
@@ -11678,7 +11678,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.5002197337962964,
+      "ageDays": 1.503614363425926,
       "weight": 66
     },
     {
@@ -11700,7 +11700,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.536909548611111,
+      "ageDays": 1.5403041782407407,
       "weight": 70
     },
     {
@@ -11722,7 +11722,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.5381942708333334,
+      "ageDays": 1.541588900462963,
       "weight": 70
     },
     {
@@ -11744,7 +11744,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.5440391782407408,
+      "ageDays": 1.5474338078703704,
       "weight": 70
     },
     {
@@ -11766,7 +11766,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.5710530671296297,
+      "ageDays": 1.5744476967592593,
       "weight": 70
     },
     {
@@ -11788,7 +11788,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.5716780671296295,
+      "ageDays": 1.5750726967592592,
       "weight": 70
     },
     {
@@ -11810,7 +11810,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.6039234375,
+      "ageDays": 1.6073180671296297,
       "weight": 70
     },
     {
@@ -11832,7 +11832,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.6087961226851852,
+      "ageDays": 1.612190752314815,
       "weight": 70
     },
     {
@@ -11854,7 +11854,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.6141549189814814,
+      "ageDays": 1.617549548611111,
       "weight": 70
     },
     {
@@ -11876,7 +11876,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.6279975115740741,
+      "ageDays": 1.6313921412037038,
       "weight": 54
     },
     {
@@ -11898,7 +11898,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.6430322337962964,
+      "ageDays": 1.646426863425926,
       "weight": 70
     },
     {
@@ -11920,7 +11920,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.6434951967592593,
+      "ageDays": 1.646889826388889,
       "weight": 70
     },
     {
@@ -11942,7 +11942,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.7437035300925925,
+      "ageDays": 1.7470981597222222,
       "weight": 70
     },
     {
@@ -11964,7 +11964,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.745821585648148,
+      "ageDays": 1.7492162152777777,
       "weight": 70
     },
     {
@@ -11986,7 +11986,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.7463424189814816,
+      "ageDays": 1.749737048611111,
       "weight": 70
     },
     {
@@ -12008,7 +12008,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.7480785300925925,
+      "ageDays": 1.7514731597222222,
       "weight": 70
     },
     {
@@ -12030,7 +12030,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.7666086226851851,
+      "ageDays": 1.7700032523148148,
       "weight": 70
     },
     {
@@ -12052,7 +12052,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.7684257523148148,
+      "ageDays": 1.7718203819444445,
       "weight": 70
     },
     {
@@ -12074,7 +12074,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.7717475115740742,
+      "ageDays": 1.7751421412037036,
       "weight": 42
     },
     {
@@ -12096,7 +12096,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.7829627893518518,
+      "ageDays": 1.7863574189814815,
       "weight": 70
     },
     {
@@ -12118,7 +12118,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.7953701967592592,
+      "ageDays": 1.798764826388889,
       "weight": 70
     },
     {
@@ -12140,7 +12140,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.8266896412037037,
+      "ageDays": 1.8300842708333334,
       "weight": 70
     },
     {
@@ -12162,7 +12162,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.8516086226851851,
+      "ageDays": 1.8550032523148148,
       "weight": 66
     },
     {
@@ -12184,7 +12184,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.8961919560185185,
+      "ageDays": 1.8995865856481482,
       "weight": 70
     },
     {
@@ -12206,7 +12206,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.8978007523148148,
+      "ageDays": 1.9011953819444445,
       "weight": 66
     },
     {
@@ -12228,7 +12228,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.9053817708333334,
+      "ageDays": 1.908776400462963,
       "weight": 42
     },
     {
@@ -12250,7 +12250,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.9068748263888888,
+      "ageDays": 1.9102694560185185,
       "weight": 70
     },
     {
@@ -12272,7 +12272,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.9231016782407406,
+      "ageDays": 1.9264963078703703,
       "weight": 70
     },
     {
@@ -12294,7 +12294,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.923448900462963,
+      "ageDays": 1.9268435300925926,
       "weight": 70
     },
     {
@@ -12316,7 +12316,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.9425808449074073,
+      "ageDays": 1.945975474537037,
       "weight": 70
     },
     {
@@ -12338,7 +12338,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 1.9687266782407407,
+      "ageDays": 1.9721213078703703,
       "weight": 70
     },
     {
@@ -12360,7 +12360,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.9711803819444444,
+      "ageDays": 1.9745750115740741,
       "weight": 70
     },
     {
@@ -12382,7 +12382,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 1.9716086226851852,
+      "ageDays": 1.9750032523148149,
       "weight": 70
     },
     {
@@ -12404,7 +12404,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "央行购金需求",
-      "ageDays": 1.9768632523148149,
+      "ageDays": 1.9802578819444445,
       "weight": 70
     },
     {
@@ -12426,7 +12426,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 1.9808331597222222,
+      "ageDays": 1.9842277893518518,
       "weight": 70
     },
     {
@@ -12448,7 +12448,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 1.9949882523148148,
+      "ageDays": 1.9983828819444445,
       "weight": 70
     },
     {
@@ -12470,7 +12470,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.002858622685185,
+      "ageDays": 2.006253252314815,
       "weight": 70
     },
     {
@@ -12492,7 +12492,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.0102660300925925,
+      "ageDays": 2.0136606597222224,
       "weight": 70
     },
     {
@@ -12514,7 +12514,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.0127197337962963,
+      "ageDays": 2.0161143634259258,
       "weight": 70
     },
     {
@@ -12536,7 +12536,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 2.0183331597222223,
+      "ageDays": 2.0217277893518517,
       "weight": 70
     },
     {
@@ -12558,7 +12558,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.029224363425926,
+      "ageDays": 2.0326189930555554,
       "weight": 70
     },
     {
@@ -12580,7 +12580,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.0359951967592593,
+      "ageDays": 2.0393898263888888,
       "weight": 70
     },
     {
@@ -12602,7 +12602,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.036388715277778,
+      "ageDays": 2.0397833449074074,
       "weight": 70
     },
     {
@@ -12624,7 +12624,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.037245196759259,
+      "ageDays": 2.040639826388889,
       "weight": 70
     },
     {
@@ -12646,7 +12646,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.0432752893518518,
+      "ageDays": 2.0466699189814817,
       "weight": 70
     },
     {
@@ -12668,7 +12668,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 2.052407233796296,
+      "ageDays": 2.055801863425926,
       "weight": 70
     },
     {
@@ -12690,7 +12690,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 2.0582405671296296,
+      "ageDays": 2.0616351967592594,
       "weight": 70
     },
     {
@@ -12712,7 +12712,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.0629280671296297,
+      "ageDays": 2.066322696759259,
       "weight": 70
     },
     {
@@ -12734,7 +12734,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 2.1079859375,
+      "ageDays": 2.1113805671296295,
       "weight": 70
     },
     {
@@ -12756,7 +12756,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.1097451967592593,
+      "ageDays": 2.1131398263888888,
       "weight": 70
     },
     {
@@ -12778,7 +12778,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.143321585648148,
+      "ageDays": 2.146716215277778,
       "weight": 70
     },
     {
@@ -12800,7 +12800,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.1488308449074074,
+      "ageDays": 2.152225474537037,
       "weight": 42
     },
     {
@@ -12822,7 +12822,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.1529512152777777,
+      "ageDays": 2.1563458449074075,
       "weight": 70
     },
     {
@@ -12844,7 +12844,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.1698840856481483,
+      "ageDays": 2.1732787152777777,
       "weight": 70
     },
     {
@@ -12866,7 +12866,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.1943285300925925,
+      "ageDays": 2.1977231597222224,
       "weight": 42
     },
     {
@@ -12888,7 +12888,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.195034548611111,
+      "ageDays": 2.198429178240741,
       "weight": 70
     },
     {
@@ -12910,7 +12910,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.1976965856481483,
+      "ageDays": 2.2010912152777777,
       "weight": 70
     },
     {
@@ -12932,7 +12932,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.206134085648148,
+      "ageDays": 2.2095287152777776,
       "weight": 70
     },
     {
@@ -12954,7 +12954,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.214698900462963,
+      "ageDays": 2.2180935300925926,
       "weight": 70
     },
     {
@@ -12976,7 +12976,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.2342590856481483,
+      "ageDays": 2.237653715277778,
       "weight": 70
     },
     {
@@ -12998,7 +12998,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.2547914930555555,
+      "ageDays": 2.2581861226851854,
       "weight": 70
     },
     {
@@ -13020,7 +13020,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.255057696759259,
+      "ageDays": 2.258452326388889,
       "weight": 70
     },
     {
@@ -13042,7 +13042,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.2619789930555556,
+      "ageDays": 2.265373622685185,
       "weight": 70
     },
     {
@@ -13064,7 +13064,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.2852544560185186,
+      "ageDays": 2.288649085648148,
       "weight": 70
     },
     {
@@ -13086,7 +13086,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.3175808449074076,
+      "ageDays": 2.320975474537037,
       "weight": 70
     },
     {
@@ -13108,7 +13108,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.3394211226851853,
+      "ageDays": 2.3428157523148148,
       "weight": 70
     },
     {
@@ -13130,7 +13130,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.348576215277778,
+      "ageDays": 2.3519708449074073,
       "weight": 70
     },
     {
@@ -13152,7 +13152,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 2.384201215277778,
+      "ageDays": 2.3875958449074073,
       "weight": 70
     },
     {
@@ -13174,7 +13174,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.440925752314815,
+      "ageDays": 2.4443203819444443,
       "weight": 70
     },
     {
@@ -13196,7 +13196,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.4857174189814817,
+      "ageDays": 2.489112048611111,
       "weight": 70
     },
     {
@@ -13218,7 +13218,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.549560011574074,
+      "ageDays": 2.5529546412037036,
       "weight": 70
     },
     {
@@ -13240,7 +13240,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 2.573738252314815,
+      "ageDays": 2.5771328819444443,
       "weight": 70
     },
     {
@@ -13262,7 +13262,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.612233622685185,
+      "ageDays": 2.615628252314815,
       "weight": 42
     },
     {
@@ -13284,7 +13284,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 2.6349419560185185,
+      "ageDays": 2.638336585648148,
       "weight": 42
     },
     {
@@ -13306,7 +13306,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 2.673772974537037,
+      "ageDays": 2.6771676041666668,
       "weight": 70
     },
     {
@@ -13328,7 +13328,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.0302428819444445,
+      "ageDays": 3.033637511574074,
       "weight": 70
     },
     {
@@ -13350,7 +13350,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 3.050972048611111,
+      "ageDays": 3.054366678240741,
       "weight": 70
     },
     {
@@ -13372,7 +13372,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.0622567708333333,
+      "ageDays": 3.065651400462963,
       "weight": 70
     },
     {
@@ -13394,7 +13394,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.2967938078703702,
+      "ageDays": 3.3001884375,
       "weight": 70
     },
     {
@@ -13416,7 +13416,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.4072799189814815,
+      "ageDays": 3.410674548611111,
       "weight": 70
     },
     {
@@ -13438,7 +13438,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.4238887152777777,
+      "ageDays": 3.4272833449074076,
       "weight": 70
     },
     {
@@ -13460,7 +13460,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.622013715277778,
+      "ageDays": 3.6254083449074073,
       "weight": 70
     },
     {
@@ -13482,7 +13482,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.7214928819444446,
+      "ageDays": 3.724887511574074,
       "weight": 70
     },
     {
@@ -13504,7 +13504,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 3.7760299189814814,
+      "ageDays": 3.7794245486111113,
       "weight": 70
     },
     {
@@ -13526,7 +13526,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 3.9002081597222222,
+      "ageDays": 3.9036027893518517,
       "weight": 70
     },
     {
@@ -13548,7 +13548,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.032372511574074,
+      "ageDays": 4.035767141203704,
       "weight": 70
     },
     {
@@ -13570,7 +13570,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.316782233796296,
+      "ageDays": 4.320176863425926,
       "weight": 70
     },
     {
@@ -13592,7 +13592,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.349583159722222,
+      "ageDays": 4.3529777893518515,
       "weight": 70
     },
     {
@@ -13614,7 +13614,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.3589581597222224,
+      "ageDays": 4.362352789351852,
       "weight": 70
     },
     {
@@ -13636,7 +13636,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.367580844907407,
+      "ageDays": 4.370975474537037,
       "weight": 42
     },
     {
@@ -13658,7 +13658,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.385312326388889,
+      "ageDays": 4.388706956018519,
       "weight": 70
     },
     {
@@ -13680,7 +13680,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.385937326388889,
+      "ageDays": 4.389331956018519,
       "weight": 70
     },
     {
@@ -13702,7 +13702,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.41480306712963,
+      "ageDays": 4.418197696759259,
       "weight": 42
     },
     {
@@ -13724,7 +13724,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.432268344907407,
+      "ageDays": 4.435662974537037,
       "weight": 70
     },
     {
@@ -13746,7 +13746,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.432592418981481,
+      "ageDays": 4.4359870486111115,
       "weight": 70
     },
     {
@@ -13768,7 +13768,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.4416433449074075,
+      "ageDays": 4.445037974537037,
       "weight": 70
     },
     {
@@ -13790,7 +13790,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.442245196759259,
+      "ageDays": 4.445639826388889,
       "weight": 70
     },
     {
@@ -13812,7 +13812,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.442997511574074,
+      "ageDays": 4.446392141203703,
       "weight": 70
     },
     {
@@ -13834,7 +13834,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.447835474537037,
+      "ageDays": 4.451230104166667,
       "weight": 42
     },
     {
@@ -13856,7 +13856,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.487719733796296,
+      "ageDays": 4.491114363425926,
       "weight": 54
     },
     {
@@ -13878,7 +13878,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.510636400462963,
+      "ageDays": 4.5140310300925925,
       "weight": 42
     },
     {
@@ -13900,7 +13900,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.5351734375,
+      "ageDays": 4.53856806712963,
       "weight": 70
     },
     {
@@ -13922,7 +13922,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.535844733796297,
+      "ageDays": 4.539239363425926,
       "weight": 70
     },
     {
@@ -13944,7 +13944,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.589120196759259,
+      "ageDays": 4.592514826388889,
       "weight": 70
     },
     {
@@ -13966,7 +13966,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.620196585648148,
+      "ageDays": 4.623591215277778,
       "weight": 70
     },
     {
@@ -13988,7 +13988,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.650879456018519,
+      "ageDays": 4.654274085648148,
       "weight": 54
     },
     {
@@ -14010,7 +14010,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.6553470486111115,
+      "ageDays": 4.658741678240741,
       "weight": 54
     },
     {
@@ -14032,7 +14032,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.685266030092593,
+      "ageDays": 4.688660659722222,
       "weight": 70
     },
     {
@@ -14054,7 +14054,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.685844733796296,
+      "ageDays": 4.6892393634259255,
       "weight": 54
     },
     {
@@ -14076,7 +14076,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.717291493055556,
+      "ageDays": 4.720686122685185,
       "weight": 70
     },
     {
@@ -14098,7 +14098,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.717580844907407,
+      "ageDays": 4.720975474537037,
       "weight": 66
     },
     {
@@ -14120,7 +14120,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.732847048611111,
+      "ageDays": 4.736241678240741,
       "weight": 70
     },
     {
@@ -14142,7 +14142,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.739826215277778,
+      "ageDays": 4.743220844907407,
       "weight": 70
     },
     {
@@ -14164,7 +14164,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.740948900462963,
+      "ageDays": 4.744343530092593,
       "weight": 70
     },
     {
@@ -14187,7 +14187,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.748136400462963,
+      "ageDays": 4.751531030092592,
       "weight": 82
     },
     {
@@ -14209,7 +14209,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.768969733796296,
+      "ageDays": 4.772364363425926,
       "weight": 42
     },
     {
@@ -14231,7 +14231,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.822974363425926,
+      "ageDays": 4.826368993055556,
       "weight": 70
     },
     {
@@ -14253,7 +14253,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.893217418981481,
+      "ageDays": 4.896612048611111,
       "weight": 70
     },
     {
@@ -14275,7 +14275,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.914629456018519,
+      "ageDays": 4.918024085648148,
       "weight": 70
     },
     {
@@ -14297,7 +14297,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.921932696759259,
+      "ageDays": 4.925327326388889,
       "weight": 70
     },
     {
@@ -14319,7 +14319,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.932904918981482,
+      "ageDays": 4.936299548611111,
       "weight": 70
     },
     {
@@ -14341,7 +14341,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.93710630787037,
+      "ageDays": 4.9405009375,
       "weight": 70
     },
     {
@@ -14363,7 +14363,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.941446585648148,
+      "ageDays": 4.944841215277778,
       "weight": 70
     },
     {
@@ -14385,7 +14385,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.945208159722222,
+      "ageDays": 4.948602789351852,
       "weight": 70
     },
     {
@@ -14407,7 +14407,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.945474363425926,
+      "ageDays": 4.948868993055555,
       "weight": 70
     },
     {
@@ -14429,7 +14429,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.964247511574074,
+      "ageDays": 4.9676421412037035,
       "weight": 70
     },
     {
@@ -14451,7 +14451,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 4.966886400462963,
+      "ageDays": 4.970281030092592,
       "weight": 42
     },
     {
@@ -14473,7 +14473,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 4.984560011574074,
+      "ageDays": 4.987954641203704,
       "weight": 70
     },
     {
@@ -14495,7 +14495,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.012719733796296,
+      "ageDays": 5.016114363425926,
       "weight": 70
     },
     {
@@ -14517,7 +14517,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.016319270833334,
+      "ageDays": 5.019713900462963,
       "weight": 70
     },
     {
@@ -14539,7 +14539,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.018310011574074,
+      "ageDays": 5.021704641203704,
       "weight": 70
     },
     {
@@ -14561,7 +14561,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.018969733796296,
+      "ageDays": 5.022364363425926,
       "weight": 70
     },
     {
@@ -14583,7 +14583,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.023738252314815,
+      "ageDays": 5.0271328819444445,
       "weight": 70
     },
     {
@@ -14605,7 +14605,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.0289234375,
+      "ageDays": 5.03231806712963,
       "weight": 70
     },
     {
@@ -14627,7 +14627,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.0372220486111114,
+      "ageDays": 5.040616678240741,
       "weight": 70
     },
     {
@@ -14649,7 +14649,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 5.0733563078703705,
+      "ageDays": 5.0767509375,
       "weight": 70
     },
     {
@@ -14671,7 +14671,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.083796122685185,
+      "ageDays": 5.0871907523148145,
       "weight": 66
     },
     {
@@ -14693,7 +14693,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.088066956018518,
+      "ageDays": 5.091461585648148,
       "weight": 70
     },
     {
@@ -14715,7 +14715,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.089166493055555,
+      "ageDays": 5.0925611226851855,
       "weight": 70
     },
     {
@@ -14737,7 +14737,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.098830844907408,
+      "ageDays": 5.102225474537037,
       "weight": 66
     },
     {
@@ -14759,7 +14759,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.103969733796296,
+      "ageDays": 5.107364363425926,
       "weight": 54
     },
     {
@@ -14781,7 +14781,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.112754456018519,
+      "ageDays": 5.116149085648148,
       "weight": 70
     },
     {
@@ -14803,7 +14803,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.11366880787037,
+      "ageDays": 5.1170634375,
       "weight": 70
     },
     {
@@ -14825,7 +14825,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.130775289351852,
+      "ageDays": 5.134169918981481,
       "weight": 70
     },
     {
@@ -14847,7 +14847,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.155219733796296,
+      "ageDays": 5.158614363425926,
       "weight": 70
     },
     {
@@ -14869,7 +14869,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.168969733796296,
+      "ageDays": 5.172364363425926,
       "weight": 70
     },
     {
@@ -14891,7 +14891,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.170196585648148,
+      "ageDays": 5.173591215277778,
       "weight": 70
     },
     {
@@ -14913,7 +14913,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.195902604166666,
+      "ageDays": 5.199297233796297,
       "weight": 70
     },
     {
@@ -14935,7 +14935,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.225914178240741,
+      "ageDays": 5.22930880787037,
       "weight": 42
     },
     {
@@ -14957,7 +14957,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.259502141203703,
+      "ageDays": 5.262896770833334,
       "weight": 70
     },
     {
@@ -14979,7 +14979,7 @@
       "direction": 1,
       "conditional": false,
       "rule": "政策利率下调",
-      "ageDays": 5.336353993055556,
+      "ageDays": 5.339748622685185,
       "weight": 70
     },
     {
@@ -15001,7 +15001,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.337974363425926,
+      "ageDays": 5.341368993055555,
       "weight": 70
     },
     {
@@ -15023,7 +15023,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "避险事件缓和",
-      "ageDays": 5.340092418981482,
+      "ageDays": 5.343487048611111,
       "weight": 70
     },
     {
@@ -15045,7 +15045,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.3474419560185185,
+      "ageDays": 5.350836585648148,
       "weight": 54
     },
     {
@@ -15067,7 +15067,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.362002141203703,
+      "ageDays": 5.365396770833334,
       "weight": 70
     },
     {
@@ -15089,7 +15089,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.3689697337962965,
+      "ageDays": 5.372364363425926,
       "weight": 70
     },
     {
@@ -15111,7 +15111,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.399988252314815,
+      "ageDays": 5.403382881944444,
       "weight": 70
     },
     {
@@ -15133,7 +15133,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.424675752314815,
+      "ageDays": 5.428070381944444,
       "weight": 70
     },
     {
@@ -15155,7 +15155,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.429432696759259,
+      "ageDays": 5.432827326388889,
       "weight": 42
     },
     {
@@ -15177,7 +15177,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.469664178240741,
+      "ageDays": 5.473058807870371,
       "weight": 42
     },
     {
@@ -15199,7 +15199,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.482858622685185,
+      "ageDays": 5.486253252314815,
       "weight": 66
     },
     {
@@ -15221,7 +15221,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.5191549189814815,
+      "ageDays": 5.522549548611111,
       "weight": 70
     },
     {
@@ -15243,7 +15243,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.530080844907407,
+      "ageDays": 5.533475474537037,
       "weight": 42
     },
     {
@@ -15265,7 +15265,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.546203530092592,
+      "ageDays": 5.549598159722223,
       "weight": 70
     },
     {
@@ -15287,7 +15287,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.576215104166667,
+      "ageDays": 5.579609733796296,
       "weight": 42
     },
     {
@@ -15309,7 +15309,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.581191956018518,
+      "ageDays": 5.5845865856481485,
       "weight": 70
     },
     {
@@ -15331,7 +15331,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 5.601701215277778,
+      "ageDays": 5.6050958449074075,
       "weight": 70
     },
     {
@@ -15353,7 +15353,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.604675752314815,
+      "ageDays": 5.608070381944445,
       "weight": 70
     },
     {
@@ -15375,7 +15375,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.612603993055555,
+      "ageDays": 5.6159986226851855,
       "weight": 70
     },
     {
@@ -15397,7 +15397,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.619004456018518,
+      "ageDays": 5.622399085648148,
       "weight": 70
     },
     {
@@ -15419,7 +15419,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.643969733796296,
+      "ageDays": 5.647364363425926,
       "weight": 70
     },
     {
@@ -15442,7 +15442,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.64398130787037,
+      "ageDays": 5.6473759375,
       "weight": 58
     },
     {
@@ -15464,7 +15464,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.662858622685185,
+      "ageDays": 5.666253252314815,
       "weight": 70
     },
     {
@@ -15486,7 +15486,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.7482984375,
+      "ageDays": 5.751693067129629,
       "weight": 70
     },
     {
@@ -15508,7 +15508,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.763969733796296,
+      "ageDays": 5.7673643634259255,
       "weight": 70
     },
     {
@@ -15530,7 +15530,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.777615567129629,
+      "ageDays": 5.781010196759259,
       "weight": 70
     },
     {
@@ -15552,7 +15552,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 5.787198900462963,
+      "ageDays": 5.790593530092592,
       "weight": 70
     },
     {
@@ -15574,7 +15574,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.792870196759259,
+      "ageDays": 5.796264826388889,
       "weight": 70
     },
     {
@@ -15596,7 +15596,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.825972048611111,
+      "ageDays": 5.829366678240741,
       "weight": 70
     },
     {
@@ -15618,7 +15618,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.827580844907407,
+      "ageDays": 5.830975474537037,
       "weight": 70
     },
     {
@@ -15640,7 +15640,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.828796122685185,
+      "ageDays": 5.832190752314815,
       "weight": 70
     },
     {
@@ -15662,7 +15662,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.852291493055556,
+      "ageDays": 5.855686122685185,
       "weight": 42
     },
     {
@@ -15684,7 +15684,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.867650289351852,
+      "ageDays": 5.8710449189814815,
       "weight": 70
     },
     {
@@ -15706,7 +15706,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.872071585648148,
+      "ageDays": 5.875466215277778,
       "weight": 70
     },
     {
@@ -15728,7 +15728,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.920786863425926,
+      "ageDays": 5.924181493055555,
       "weight": 70
     },
     {
@@ -15750,7 +15750,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.92730306712963,
+      "ageDays": 5.9306976967592595,
       "weight": 70
     },
     {
@@ -15772,7 +15772,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.928472048611111,
+      "ageDays": 5.93186667824074,
       "weight": 70
     },
     {
@@ -15794,7 +15794,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.930080844907407,
+      "ageDays": 5.933475474537037,
       "weight": 70
     },
     {
@@ -15816,7 +15816,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.937430381944444,
+      "ageDays": 5.940825011574074,
       "weight": 70
     },
     {
@@ -15838,7 +15838,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 5.949212789351852,
+      "ageDays": 5.952607418981481,
       "weight": 70
     },
     {
@@ -15860,7 +15860,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.988888715277778,
+      "ageDays": 5.992283344907407,
       "weight": 70
     },
     {
@@ -15882,7 +15882,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 5.994478993055556,
+      "ageDays": 5.997873622685185,
       "weight": 70
     },
     {
@@ -15904,7 +15904,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.023217418981481,
+      "ageDays": 6.026612048611111,
       "weight": 70
     },
     {
@@ -15926,7 +15926,7 @@
       "direction": -1,
       "conditional": false,
       "rule": "政策利率上调",
-      "ageDays": 6.028483622685185,
+      "ageDays": 6.031878252314815,
       "weight": 70
     },
     {
@@ -15948,7 +15948,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.030231307870371,
+      "ageDays": 6.0336259375,
       "weight": 70
     },
     {
@@ -15970,7 +15970,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.046411863425926,
+      "ageDays": 6.049806493055556,
       "weight": 70
     },
     {
@@ -15992,7 +15992,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.072117881944444,
+      "ageDays": 6.0755125115740745,
       "weight": 42
     },
     {
@@ -16014,7 +16014,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.082233622685185,
+      "ageDays": 6.085628252314815,
       "weight": 70
     },
     {
@@ -16036,7 +16036,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.1586109375,
+      "ageDays": 6.162005567129629,
       "weight": 70
     },
     {
@@ -16058,7 +16058,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.160960474537037,
+      "ageDays": 6.164355104166667,
       "weight": 70
     },
     {
@@ -16080,7 +16080,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.1841549189814815,
+      "ageDays": 6.187549548611111,
       "weight": 70
     },
     {
@@ -16102,7 +16102,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.202395659722222,
+      "ageDays": 6.205790289351852,
       "weight": 70
     },
     {
@@ -16124,7 +16124,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.210636400462963,
+      "ageDays": 6.214031030092593,
       "weight": 70
     },
     {
@@ -16146,7 +16146,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.218703530092593,
+      "ageDays": 6.222098159722222,
       "weight": 70
     },
     {
@@ -16168,7 +16168,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.228796122685186,
+      "ageDays": 6.232190752314815,
       "weight": 70
     },
     {
@@ -16190,7 +16190,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.231701215277778,
+      "ageDays": 6.235095844907407,
       "weight": 70
     },
     {
@@ -16212,7 +16212,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.239201215277777,
+      "ageDays": 6.242595844907408,
       "weight": 70
     },
     {
@@ -16234,7 +16234,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.255022974537037,
+      "ageDays": 6.258417604166667,
       "weight": 70
     },
     {
@@ -16256,7 +16256,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.301608622685185,
+      "ageDays": 6.3050032523148145,
       "weight": 70
     },
     {
@@ -16278,7 +16278,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.303796122685185,
+      "ageDays": 6.307190752314815,
       "weight": 70
     },
     {
@@ -16300,7 +16300,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.330219733796296,
+      "ageDays": 6.333614363425926,
       "weight": 70
     },
     {
@@ -16322,7 +16322,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.330219733796296,
+      "ageDays": 6.333614363425926,
       "weight": 70
     },
     {
@@ -16344,7 +16344,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.331458159722223,
+      "ageDays": 6.334852789351852,
       "weight": 70
     },
     {
@@ -16366,7 +16366,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.34042806712963,
+      "ageDays": 6.3438226967592595,
       "weight": 70
     },
     {
@@ -16388,7 +16388,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.3526734375,
+      "ageDays": 6.3560680671296295,
       "weight": 70
     },
     {
@@ -16410,7 +16410,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.361978993055556,
+      "ageDays": 6.365373622685185,
       "weight": 70
     },
     {
@@ -16432,7 +16432,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.3689697337962965,
+      "ageDays": 6.372364363425926,
       "weight": 70
     },
     {
@@ -16454,7 +16454,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.379050752314815,
+      "ageDays": 6.382445381944445,
       "weight": 70
     },
     {
@@ -16476,7 +16476,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.384039178240741,
+      "ageDays": 6.38743380787037,
       "weight": 70
     },
     {
@@ -16498,7 +16498,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.404120196759259,
+      "ageDays": 6.407514826388889,
       "weight": 70
     },
     {
@@ -16520,7 +16520,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.406654918981482,
+      "ageDays": 6.410049548611111,
       "weight": 54
     },
     {
@@ -16542,7 +16542,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.4164581597222226,
+      "ageDays": 6.419852789351852,
       "weight": 70
     },
     {
@@ -16564,7 +16564,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.430636400462963,
+      "ageDays": 6.4340310300925925,
       "weight": 70
     },
     {
@@ -16586,7 +16586,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.51341417824074,
+      "ageDays": 6.516808807870371,
       "weight": 54
     },
     {
@@ -16608,7 +16608,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.572210474537037,
+      "ageDays": 6.575605104166667,
       "weight": 42
     },
     {
@@ -16630,7 +16630,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.581469733796296,
+      "ageDays": 6.584864363425926,
       "weight": 42
     },
     {
@@ -16652,7 +16652,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.6398030671296295,
+      "ageDays": 6.643197696759259,
       "weight": 54
     },
     {
@@ -16674,7 +16674,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.643969733796296,
+      "ageDays": 6.647364363425926,
       "weight": 42
     },
     {
@@ -16696,7 +16696,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.649004456018519,
+      "ageDays": 6.652399085648148,
       "weight": 70
     },
     {
@@ -16718,7 +16718,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.650671122685186,
+      "ageDays": 6.654065752314815,
       "weight": 70
     },
     {
@@ -16740,7 +16740,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.6850924189814815,
+      "ageDays": 6.688487048611111,
       "weight": 70
     },
     {
@@ -16762,7 +16762,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.685636400462963,
+      "ageDays": 6.689031030092592,
       "weight": 42
     },
     {
@@ -16784,7 +16784,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.692580844907408,
+      "ageDays": 6.695975474537037,
       "weight": 66
     },
     {
@@ -16806,7 +16806,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.715335474537037,
+      "ageDays": 6.718730104166666,
       "weight": 70
     },
     {
@@ -16828,7 +16828,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.748136400462963,
+      "ageDays": 6.751531030092592,
       "weight": 54
     },
     {
@@ -16850,7 +16850,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.7570484375,
+      "ageDays": 6.760443067129629,
       "weight": 70
     },
     {
@@ -16872,7 +16872,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.798703530092593,
+      "ageDays": 6.802098159722222,
       "weight": 70
     },
     {
@@ -16894,7 +16894,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.799166493055556,
+      "ageDays": 6.802561122685185,
       "weight": 70
     },
     {
@@ -16916,7 +16916,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.801562326388889,
+      "ageDays": 6.804956956018518,
       "weight": 70
     },
     {
@@ -16938,7 +16938,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.859710474537037,
+      "ageDays": 6.863105104166666,
       "weight": 42
     },
     {
@@ -16960,7 +16960,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.898136400462963,
+      "ageDays": 6.901531030092593,
       "weight": 66
     },
     {
@@ -16982,7 +16982,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.913460474537037,
+      "ageDays": 6.916855104166666,
       "weight": 54
     },
     {
@@ -17004,7 +17004,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.929756770833333,
+      "ageDays": 6.933151400462963,
       "weight": 70
     },
     {
@@ -17026,7 +17026,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.932777604166667,
+      "ageDays": 6.936172233796296,
       "weight": 70
     },
     {
@@ -17048,7 +17048,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.9339234375,
+      "ageDays": 6.937318067129629,
       "weight": 70
     },
     {
@@ -17070,7 +17070,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.935636400462963,
+      "ageDays": 6.939031030092592,
       "weight": 42
     },
     {
@@ -17092,7 +17092,7 @@
       "direction": 0,
       "conditional": true,
       "rule": "条件、预期或否定语句，未作方向判定",
-      "ageDays": 6.938599363425926,
+      "ageDays": 6.941993993055555,
       "weight": 70
     },
     {
@@ -17114,7 +17114,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.9395252893518515,
+      "ageDays": 6.942919918981482,
       "weight": 70
     },
     {
@@ -17136,7 +17136,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.949525289351852,
+      "ageDays": 6.952919918981482,
       "weight": 42
     },
     {
@@ -17158,7 +17158,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.968819270833333,
+      "ageDays": 6.972213900462963,
       "weight": 70
     },
     {
@@ -17180,7 +17180,7 @@
       "direction": 0,
       "conditional": false,
       "rule": "未识别明确事件方向",
-      "ageDays": 6.98491880787037,
+      "ageDays": 6.9883134375,
       "weight": 70
     }
   ],
@@ -17253,6 +17253,7 @@
       "N-caf41707db179975"
     ],
     "unclear": [
+      "N-80965afad962ff26",
       "N-3b8cc164834188ae",
       "N-2cc1169605316dde",
       "N-19caaa35c028fda9",
@@ -17281,7 +17282,6 @@
       "N-d2fe6aa69993c864",
       "N-e70ef4edb761cd19",
       "N-984e320e45cc1c56",
-      "N-03875a4786d8f11d",
       "N-9adec551bf171139",
       "N-c9b4c037abf8c1b5",
       "N-eadde7b261b2873e",
@@ -17639,34 +17639,34 @@
     }
   ],
   "narration": {
-    "headline": "会前综述重提政策分歧，尚无新决议信息",
+    "headline": "降息诉求再被报道，未提供联储决议",
     "interpretations": [
       {
-        "text": "报道把政治上的降息诉求与加息预期放在一起。两者都不是正式决议；摘要也未给出足以核实投票分歧的材料。",
+        "text": "报道转述的是总统的降息诉求，没有新增委员会表态或投票证据。不能把这项诉求视作利率政策已经变化。",
         "evidenceIds": [
-          "N-3b8cc164834188ae"
+          "N-fcd72c7d2e937075"
         ]
       }
     ],
     "questions": [
       {
-        "text": "正式声明与投票记录公布后，委员会对通胀和就业的权衡是否与会前报道一致？",
+        "text": "正式决议和投票公布后，委员会给出的理由与会前报道有何不同？",
         "evidenceIds": [
-          "N-3b8cc164834188ae"
+          "N-fcd72c7d2e937075"
         ]
       }
     ],
     "status": "ready",
-    "inputKey": "8d67a91ba4517025",
+    "inputKey": "7960354c5fa368b6",
     "anchor": "2026-12-08",
     "protocol": "research-agent-3",
     "provider": "dot",
     "model": "dot",
     "returnedModel": "dot",
-    "generatedAt": "2026-12-09T07:27:18.985Z",
-    "inputAsOf": "2026-12-09T07:21:38.075Z",
+    "generatedAt": "2026-12-09T07:32:12.281Z",
+    "inputAsOf": "2026-12-09T07:27:18.985Z",
     "basis": {
-      "N-3b8cc164834188ae": "e0d2060c710ae382"
+      "N-fcd72c7d2e937075": "0ae5fa869ec3013e"
     },
     "warnings": [],
     "reviewedCount": 1,
@@ -17682,6 +17682,30 @@
   "intelligence": {
     "version": "research-agent-3",
     "reviews": {
+      "N-3b8cc164834188ae": {
+        "id": "N-3b8cc164834188ae",
+        "version": "research-agent-3",
+        "model": "dot",
+        "fingerprint": "e0d2060c710ae382",
+        "reviewedAt": "2026-12-09T07:27:18.985Z",
+        "factor": {
+          "dimension": "none",
+          "effect": "unclear",
+          "intensity": "weak",
+          "novelty": "unknown",
+          "duration": "impulse",
+          "quote": "美联储却或迎来次加息",
+          "mechanism": "这是会前综述，报道的降息诉求和对加息的猜测不是委员会已作出的决定。"
+        },
+        "relevance": "context",
+        "status": "conditional",
+        "dimension": "rates",
+        "dimensionLabel": "利率",
+        "effect": "unclear",
+        "quote": "美联储却或迎来次加息",
+        "reason": "这是会前综述，报道的降息诉求和对加息的猜测不是委员会已作出的决定。",
+        "articleHash": null
+      },
       "N-2cc1169605316dde": {
         "id": "N-2cc1169605316dde",
         "version": "research-agent-3",
@@ -18352,30 +18376,6 @@
         "effect": "unclear",
         "quote": "可能需要进一步提高利率",
         "reason": "滚动稿报道新西兰央行已上调官方现金利率；进一步收紧是可能性，不是又一次加息决定。",
-        "articleHash": null
-      },
-      "N-03875a4786d8f11d": {
-        "id": "N-03875a4786d8f11d",
-        "version": "research-agent-3",
-        "model": "dot",
-        "fingerprint": "5b585957bb7813f9",
-        "reviewedAt": "2026-12-09T01:15:21.027Z",
-        "factor": {
-          "dimension": "none",
-          "effect": "unclear",
-          "intensity": "weak",
-          "novelty": "unknown",
-          "duration": "impulse",
-          "quote": "upside looks limited",
-          "mechanism": "华尔街日报转述华侨银行对美元的会前判断；通胀偏软是该机构设定的条件，不是已公布数据。"
-        },
-        "relevance": "context",
-        "status": "conditional",
-        "dimension": "fx",
-        "dimensionLabel": "汇率",
-        "effect": "unclear",
-        "quote": "upside looks limited",
-        "reason": "华尔街日报转述华侨银行对美元的会前判断；通胀偏软是该机构设定的条件，不是已公布数据。",
         "articleHash": null
       },
       "N-9adec551bf171139": {
@@ -26754,28 +26754,28 @@
         "reason": "报道转述瑞士联邦统计局的物价数据。环比与同比方向不同并不矛盾，也不能将瑞士数据直接解释为美国利率或黄金需求变化。",
         "articleHash": null
       },
-      "N-3b8cc164834188ae": {
-        "id": "N-3b8cc164834188ae",
+      "N-fcd72c7d2e937075": {
+        "id": "N-fcd72c7d2e937075",
         "version": "research-agent-3",
         "model": "dot",
-        "fingerprint": "e0d2060c710ae382",
-        "reviewedAt": "2026-12-09T07:27:18.985Z",
+        "fingerprint": "0ae5fa869ec3013e",
+        "reviewedAt": "2026-12-09T07:32:12.281Z",
         "factor": {
           "dimension": "none",
           "effect": "unclear",
           "intensity": "weak",
           "novelty": "unknown",
           "duration": "impulse",
-          "quote": "美联储却或迎来次加息",
-          "mechanism": "这是会前综述，报道的降息诉求和对加息的猜测不是委员会已作出的决定。"
+          "quote": "直接致函美联储理事会成员，敦促他们降息",
+          "mechanism": "这条报道重述了会前要求降息的消息；所给材料没有信函原文或委员会回应，不能确认决议。"
         },
         "relevance": "context",
-        "status": "conditional",
+        "status": "reported",
         "dimension": "rates",
         "dimensionLabel": "利率",
         "effect": "unclear",
-        "quote": "美联储却或迎来次加息",
-        "reason": "这是会前综述，报道的降息诉求和对加息的猜测不是委员会已作出的决定。",
+        "quote": "直接致函美联储理事会成员，敦促他们降息",
+        "reason": "这条报道重述了会前要求降息的消息；所给材料没有信函原文或委员会回应，不能确认决议。",
         "articleHash": null
       }
     },
@@ -54303,6 +54303,46 @@
     ],
     "articles": [
       {
+        "key": "5589acc09cfbf61e",
+        "id": "N-29aaa60b40908e61",
+        "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-09/doc-inkcnfre2641591.shtml",
+        "capturedAt": "2026-12-09T07:32:12.280Z",
+        "requestedByAI": false,
+        "status": "ok",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-09/doc-inkcnfre2641591.shtml",
+        "excerpt": "美国财政部发行390亿美元10年期国债，中标收益率为4.977%，低于纽约时间下午1点投标截止时4.986%的发行前交易水平，表明需求强于预期。投标截止时，10年期国债收益率日内下降约1.5个基点。发行结果公布后，收益率进一步小幅走低，但仍处于当日波动区间内，2s10s利差收窄至日内低点17个基点。\n一级交易商获配比例仅为4%，处于历史最低水平之列；间接投标人获配比例跃升至73.4%，直接投标人获配比例降至22.6%。\n投标倍数为2.64倍，高于此前六次10年期国债续发拍卖的平均水平2.59倍。\n24小时滚动播报最新的财经资讯和视频，更多粉丝福利扫描二维码关注（sinafinance）"
+      },
+      {
+        "key": "184cc1d22cbc48ee",
+        "id": "N-984e320e45cc1c56",
+        "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-09/doc-inkcnwnr2739815.shtml",
+        "capturedAt": "2026-12-09T07:32:12.249Z",
+        "requestedByAI": false,
+        "status": "ok",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-09/doc-inkcnwnr2739815.shtml",
+        "excerpt": "新西兰央行今年第三次上调关键利率，决策者转向减弱刺激力度的政策环境，以遏制不断加速的通货膨胀。\n新西兰央行周三将官方现金利率上调0.25个百分点至3%，这与彭博调查的23位经济学家中22位的预期相符。新西兰央行的最新预测显示，2027年初可能还会进一步加息。\n新西兰央行在会后声明中表示：“可能需要进一步提高官方现金利率。未来加息的时机和幅度将取决于中期通胀前景。”\n六人组成的政策委员会在其会议记录中表示，一致同意政策决定。助理行长Karen Silk将于当地时间下午3点召开新闻发布会，因行长Anna Breman生病。\n24小时滚动播报最新的财经资讯和视频，更多粉丝福利扫描二维码关注（sinafinance）"
+      },
+      {
+        "key": "ab2b09fc89c8507c",
+        "id": "N-f04081fc8af07282",
+        "sourceUrl": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-09/doc-inkcnset2794150.shtml",
+        "capturedAt": "2026-12-09T07:32:12.248Z",
+        "requestedByAI": false,
+        "status": "ok",
+        "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-09/doc-inkcnset2794150.shtml",
+        "excerpt": "香港黄金产业集团 （02623）公布，有关（其中包括）收购Maritana Minerals Limited（前称 Horizon Minerals Limited，一间于澳洲注册成立的有限公司，其股份于澳洲证券交易所上市（ASX：MRT））的 3770万股股份，由于买卖协议的其中一项先决条件于2026年9月30日下午五时或之前未获达成或豁免，且尽管自该日以来进行磋商，订约各方仍未能就延长最后截止日期或经修订的商业条款达成协议，订约各方互相同意自2026年12月8日起终止买卖协议。\n公司将继续与卖方讨论进行待售股份买卖的可行性，以及该买卖的条款及条件，但无法保证任何新交易将会进行。\n24小时滚动播报最新的财经资讯和视频，更多粉丝福利扫描二维码关注（sinafinance）"
+      },
+      {
+        "key": "1c414955a497b029",
+        "id": "N-dfeffc19518b4303",
+        "sourceUrl": "https://finance.sina.com.cn/money/future/fmnews/2026-12-09/doc-inkcnsey2500020.shtml",
+        "capturedAt": "2026-12-09T07:32:12.247Z",
+        "requestedByAI": false,
+        "status": "ok",
+        "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-09/doc-inkcnsey2500020.shtml",
+        "excerpt": "期货： 12 月 8 日国内白天收盘，主力 FU2701 收 3873 元 / 吨，跌幅 0.51% ，持仓 9.62 万手，日增仓 -2890 手；主力 LU2702 日收 4694 元 / 吨，涨幅 0.84% ，持仓 5.57 万手，日增仓 +2308 手。\n现货：国内舟山高硫保税油市场价 608 美元 / 吨，环比 +8 ；舟山低硫保税油市场价 760 美元 / 吨，环比 +10 。\n裂解差： FU-SC 主力裂解差录得 -412 元 / 吨，环比 +65 ； LU-SC 主力裂解差录得 +409 元 / 吨，环比 +108 。\n跨品种价差：国内 LU2702 − FU2701 价差录得 821 元 / 吨，环比 +43 。\n逻辑交易：伊朗方面表示与美国通过外交途径磋商仍是优先方案，缓和市场担忧情绪。 SC 续跌至 584.6 元 / 桶，成本端延续偏弱；燃料油内部分化明显，高硫 FU 微跌 0.5% 、低硫 LU 逆势涨 0.8% 且增仓 2308 手。燃料油基本面难言改善，整体维持弱格局。国内现货市场成交来看，高价出货面临受阻，市场交投情绪比较淡。海外累库压力依旧，新加坡燃料油浮舱增加，尤为是高硫端，压低了新加坡高硫裂解差和升贴水。现阶段供需没有看到实质性收缩信号，中期趋势重心仍易下难上。地缘刺激催生的脉冲式反弹，观点上偏逢高沽空看待。\n期货： 12 月 8 日国内白天收盘，主力 BU2701 日内收 4204 元 / 吨，跌幅 2.98% ，持仓 11.23 万手，日增仓 -11289 。\n现货：华北、东北、华东、华南、西北、西南五大区域重交沥青市场均价为 4938 元 / 吨，环比 -64 。主力 - 山东基差录得 361 元 / 吨，环比 +63 ；区域价差华东 − 山东录得 +835 元 / 吨、环比 +5 。"
+      },
+      {
         "key": "79f4bdd6c7fbf18a",
         "id": "N-fcd72c7d2e937075",
         "sourceUrl": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-09/doc-inkcpiam2785365.shtml",
@@ -55061,51 +55101,11 @@
         "status": "ok",
         "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-09/doc-inkcnset2740317.shtml",
         "excerpt": "原油 期货小幅上涨，尽管波斯湾周边船舶遇袭事件增多，但年末市场交投清淡，限制了投资者的买入意愿。铜价在连续两日下跌后反弹，市场等待美联储决策。美元走强及美国国债收益率上升令 金价 承压。\n原油期货小幅上涨，尽管波斯湾周边船舶遇袭事件增多，但年末市场交投清淡，限制了投资者的买入意愿。\n交易员在年底前获利了结，期货交易清淡，全球基准原油期货未平仓合约数量近期触及两年低点。\n阿联酋重要航运枢纽富查伊拉附近船舶遭袭，部分超级油轮选择避开该港口；一艘卡塔尔液化天然气运输船周一在霍尔木兹海峡遇袭起火。\n渣打能源研究主管Emily Ashford表示，尽管地缘政治风险居高不下，但年末避险情绪令交易员对油价走势缺乏明确判断。\n原油市场趋于稳定之际，美国能源信息管理局下调2027年零售汽油价格预测。\n伦铜升至每吨1.2万美元上方，此前两个交易日累计下跌近3%。投资者预计美联储将加息25个基点，并将密切关注未来一年货币政策走向的线索。美国周四还将公布消费者价格指数（CPI）数据。"
-      },
-      {
-        "key": "5fad271370a5c85b",
-        "id": "N-5d001411c97a6539",
-        "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-09/doc-inkcnmxt6424436.shtml",
-        "capturedAt": "2026-12-09T06:05:21.275Z",
-        "requestedByAI": false,
-        "status": "ok",
-        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-09/doc-inkcnmxt6424436.shtml",
-        "excerpt": "彭博美元指数微升，投资者将注意力转向美联储利率前景以及本周晚些时候公布的重要通胀数据。\n美元即期指数上涨0.1%。科技股波动令交易员在周三美联储利率决策及主席凯文·沃什的记者会前不愿大举押注。交易员还在等待周四公布的美国通胀数据，这可能影响美元下一步走势。\n“外汇市场日内整体处于盘整状态，”道明证券外汇策略师Howard Du表示。“上周五美国就业数据不及预期，阻碍了美元的上涨势头，美元指数仍低于105.00。如果美联储经济预测摘要中的利率预测中值显示2027年将加息一次，我们预计美元会立即走弱。如果记者会引发对美联储公信力的任何担忧，美元可能进一步承压。”\n美元/加元基本持平，报1.4251，市场等待加拿大央行周三的利率决定。\n欧洲央行首席经济学家Philip Lane表示，如果欧洲央行决定本月提高借贷成本，此举将是“适度且审慎的”。\n新西兰元/美元上涨0.2%，至0.5410，市场等待新西兰央行公布官方现金利率决定。\n24小时滚动播报最新的财经资讯和视频，更多粉丝福利扫描二维码关注（sinafinance）"
-      },
-      {
-        "key": "a13fbdaa4dfe9092",
-        "id": "N-2edc269d548f01e7",
-        "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkcmuzz6652674.shtml",
-        "capturedAt": "2026-12-09T06:05:21.271Z",
-        "requestedByAI": false,
-        "status": "ok",
-        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkcmuzz6652674.shtml",
-        "excerpt": "参与美联储调查的受访者仍判断，美联储将在 12 月议息会议加息，并且在明年春季前再加一次。 调查中 72% 的受访者担忧通胀并非只由能源驱动，而是呈现更广范围的扩散。 当前油价约每桶 82 美元，预期未来六个月回落至 76 美元。\n尽管油价已经下行、且市场预期还会继续走低，本次 美联储调查受访者依旧认为美联储会在 12 月加息，并在春季前再加息一次。\n本次一共 29 位受访者，包括基金经理、分析师与经济学家。其中大多数人认为，摆在沃什及其美联储同僚面前的通胀问题，不只是能源价格那么简单。\n纳罗夫经济咨询总裁乔尔・纳罗夫表示：“现在正是沃什主席拿出控通胀决心的时候。否则大家就会发现，换了新负责人，政策思路和过去并无两样。”\n足足 72% 的受访者表示通胀令人担忧，因为通胀扩散面不止能源；28% 的人认为通胀压力主要来自能源。与此同时，35% 的受访者认为美联储必须把经济增速压至潜在增速之下，才能达成 2% 的通胀目标；另有 14% 认为只需将经济放缓至潜在增速水平（多数经济学家估算潜在增速约为 GDP 增长 2%）；还有 21% 认为美联储完全不需要压制经济。\n加息预期方面：受访者一致认为本周将加息 25 个基点；三分之二的受访者认为 1 月或 3 月会跟进再加一次。平均预测下，联邦基金利率在 2027 年末为 4.3%，意味着多数人判断春季之后不会再有更多加息。到 2028 年，联邦基金利率预计回落至 3.87%，反映通胀受控后降息的预期。\n这是调查的基准预期，但调整需要时间。预测显示，今年 CPI 全年为 3.7%，明年回落至 2.6%，2028 年进一步到 2.4%。经济增长预期同步走弱：今年增速 2.7%，到 2028 年降至 2.2%，接近潜在增速；失业率维持在 4.1%–4.2% 区间。"
-      },
-      {
-        "key": "f4e5d216f9996e66",
-        "id": "N-a846a188982152d6",
-        "sourceUrl": "https://finance.sina.com.cn/money/forex/whqqscgd/2026-12-08/doc-inkcmknf6670998.shtml",
-        "capturedAt": "2026-12-09T06:05:21.270Z",
-        "requestedByAI": false,
-        "status": "ok",
-        "url": "https://finance.sina.com.cn/money/forex/whqqscgd/2026-12-08/doc-inkcmknf6670998.shtml",
-        "excerpt": "2026年12月3日至4日，由Bloomberg《商业周刊》主办、汇丰科创金融担任创新合作伙伴的“The Year Ahead 展望峰会2027”在上海举办。通过对经济、金融、科技、商业及可持续发展等领域的分析，帮助商业决策者进行前瞻。延续Bloomberg《商业周刊》“领先，不跟随”的核心定位，十二年来“展望峰会”已成为在国内商界影响力深远的线下论坛，更是各界人士洞察商业趋势、链接优势资源的重要平台。\n在宏观经济展望的主题演讲中，Bloomberg高级经济学家曲天石指出，过去两年来，驱动市场主要有四个因素，“只有一个半跟经济有关”，分别是地缘政治、欧美的国内政治、以AI为代表的科技，以及贸易与财政失衡。\n曲天石表示，科技对经济的作用要跟股市分开看，“AI概念股近期剧烈调整，但抛开市场，人工智能对劳动生产率的提升肉眼可见。”\n据Bloomberg测算，截至2026年第二季度的四个季度中，美国劳动生产率平均增长了3.1%。这与上世纪90年代末互联网革命时期的水平相当，远高于官方数据反映的2.5%。\n曲天石称，AI投资，尤其云厂商的数据中心投资拉动了经济增长，带动就业。美国经济分析局的数据显示，过去一年，人工智能相关投资使GDP增长增加了约1个百分点。不过AI投资也推升了通胀。“此前不少行业、包括芯片一度被认为产能过剩，但今年多处供给紧张，不只是科技领域，混凝土、卡车司机等供给也出现缺口。”\n未来AI投资还能走多久？曲天石以2000年互联网泡沫为参照给出三条结论：即使市场崩了，但AI的资本支出还会持续一段时间；但硬件订单会下滑，因为下游囤货需求减少；芯片价格的变动可能先于出货量出现转折。\n曲天石直言，若AI泡沫真的破灭，对经济的冲击最大可达1.6万亿美元，接近全球GDP的1%，单季度或拖累全球GDP 1.6个百分点。"
-      },
-      {
-        "key": "8b3d4e9f80929f87",
-        "id": "N-02184b6b0d94d5c5",
-        "sourceUrl": "https://finance.sina.com.cn/money/future/fmnews/2026-12-09/doc-inkcnsey2501635.shtml",
-        "capturedAt": "2026-12-09T06:05:21.268Z",
-        "requestedByAI": false,
-        "status": "ok",
-        "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-09/doc-inkcnsey2501635.shtml",
-        "excerpt": "据央视新闻消息，沙特首都利雅得当地时间12月9日传出爆炸声。此前居民收到经由手机程序发布的防空警报。\n据央视新闻消息， 当地时间8日晚，也门首都萨那多地发生剧烈爆炸，市区有明显震感。据悉，当地遭到疑似来自沙特主导的多国联军的密集空袭。\n当天稍晚时，也门胡塞武装方面发布消息称，沙特主导的多国联军8日下午空袭了也门首都萨那的4座电站，据悉其中包括发电站和变电站。据披露，此次遭袭的4座电站是空袭发生前萨那仍能正常运行的最主要的4座电站。\n美股三大指数集体收涨，纳指涨0.84%，道指涨0.63%，标普500指数涨0.48%。大型科技股涨跌不一，SpaceX涨超5%，微软涨约4%，英伟达连跌5日。利弗莫尔中概股龙头指数收涨0.16%。欧洲主要股指均小幅收跌。\n商品方面，WTI 原油 期货价格涨0.86%，布伦特原油期货价格涨0.96%。COMEX 黄金 期货价格跌0.03%，报3783.6美元/盎司；COMEX 白银 期货价格涨0.34%，报45.22美元/盎司。\n当地时间周二，美国能源信息署（EIA）发布最新《短期能源展望》（STEO）报告，微幅下调了2026年和2027年的布伦特原油价格预期，同时大幅调低了明年美国零售汽油价格预测。\nEIA预计2026年布伦特原油现货均价为96美元/桶，2027年将回落至85美元/桶，分别较此前预期下调1美元/桶。"
       }
     ],
     "model": "dot",
     "lastRun": {
-      "at": "2026-12-09T07:27:18.985Z",
+      "at": "2026-12-09T07:32:12.281Z",
       "submitted": 1,
       "accepted": 1,
       "warnings": [],
@@ -55126,7 +55126,7 @@
       "schema": 1,
       "version": "news-factors-1",
       "model": "dot",
-      "generatedAt": "2026-12-09T07:27:19.150Z",
+      "generatedAt": "2026-12-09T07:32:12.445Z",
       "inputKey": "741638a5",
       "events": [],
       "coverage": {
