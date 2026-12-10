@@ -26,7 +26,7 @@
   "sourceUrl": "https://quote.eastmoney.com/q/118.AU9999.html",
   "officialSource": "上海黄金交易所延时行情",
   "officialUrl": "https://www.sge.com.cn/sjzx/yshqbg",
-  "delay": "国内公开行情刷新；副合约 AUTD 暂未返回",
+  "delay": "国内公开行情刷新；非交易终端逐笔行情",
   "dataTier": "domestic-live",
   "contracts": [
     {
@@ -44,6 +44,22 @@
       "insideVolume": 224950,
       "amplitudePct": 0.99,
       "asOf": "2026-12-10T07:45:00.000Z"
+    },
+    {
+      "symbol": "AUTD",
+      "name": "黄金T+D",
+      "latest": 811.37,
+      "high": 819,
+      "low": 805.48,
+      "open": 810,
+      "previousClose": 807.24,
+      "change": 4.44,
+      "changePct": 0.55,
+      "volume": 45284,
+      "turnover": 36711220224,
+      "insideVolume": 25304,
+      "amplitudePct": 1.05,
+      "asOf": "2026-12-10T07:45:00.000Z"
     }
   ],
   "fetchedAt": null,
@@ -51,76 +67,45 @@
   "domesticPremiumPct": null,
   "premiumNote": "国际报价或汇率时间不匹配，暂不比较",
   "sourceConflict": false,
-  "checkedAt": "2026-12-10T11:07:05.762Z",
-  "lastSuccessAt": "2026-12-10T11:07:05.762Z",
+  "checkedAt": "2026-12-10T11:11:59.162Z",
+  "lastSuccessAt": "2026-12-10T11:11:59.162Z",
   "collectionError": null,
   "sourceHealth": [
     {
       "source": "Eastmoney AU9999",
       "ok": true,
-      "checkedAt": "2026-12-10T11:06:57.701Z",
-      "lastSuccessAt": "2026-12-10T11:06:57.701Z",
+      "checkedAt": "2026-12-10T11:11:56.648Z",
+      "lastSuccessAt": "2026-12-10T11:11:56.648Z",
       "kind": "quote",
       "asOf": "2026-12-10T07:45:00.000Z",
-      "latencyMs": 8060
+      "latencyMs": 2514
     },
     {
       "source": "Sina AU9999",
       "ok": true,
-      "checkedAt": "2026-12-10T11:06:57.701Z",
-      "lastSuccessAt": "2026-12-10T11:06:57.701Z",
+      "checkedAt": "2026-12-10T11:11:56.648Z",
+      "lastSuccessAt": "2026-12-10T11:11:56.648Z",
       "kind": "quote",
       "asOf": "2026-12-10T07:29:55.000Z",
-      "latencyMs": 1540
+      "latencyMs": 1528
     },
     {
       "source": "SGE delayed",
-      "ok": true,
-      "checkedAt": "2026-12-10T11:06:57.701Z",
+      "ok": false,
+      "checkedAt": "2026-12-10T11:11:56.648Z",
       "lastSuccessAt": "2026-12-10T11:06:57.701Z",
-      "kind": "reference",
-      "asOf": null,
-      "referenceDate": "2026-12-10",
-      "latencyMs": 1460
+      "error": "Official page has no valid Au99.99 reference"
     }
   ],
-  "officialReference": {
-    "market": "CN-SGE",
-    "primaryContract": "AU9999",
-    "unit": "CNY/g",
-    "priceCnyGram": 811.99,
-    "highCnyGram": 818,
-    "lowCnyGram": 806,
-    "openCnyGram": 811,
-    "previousCnyGram": null,
-    "changeCnyGram": null,
-    "changePct": null,
-    "volume": null,
-    "turnover": null,
-    "asOf": null,
-    "referenceDate": "2026-12-10",
-    "timePrecision": "date-only",
-    "dataTier": "official-reference",
-    "source": "上海黄金交易所官方日期级参照",
-    "sourceUrl": "https://www.sge.com.cn/sjzx/yshqbg",
-    "observed": {
-      "previous": false,
-      "open": true,
-      "range": true,
-      "change": false,
-      "changeAmount": false,
-      "volume": false,
-      "turnover": false
-    }
-  },
-  "collectionMs": 8061,
+  "officialReference": null,
+  "collectionMs": 2514,
   "usdCny": null,
   "fxAsOf": null,
   "fxSource": null,
   "internationalReference": {
     "market": "COMEX",
     "symbol": "GC=F",
-    "priceUsdOz": 3801.60009765625,
+    "priceUsdOz": 3800,
     "previousUsdOz": 3801.800048828125,
     "priceCnyGram": null,
     "asOf": "2026-12-10T05:00:00.000Z",
