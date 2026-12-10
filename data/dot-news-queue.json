@@ -3,189 +3,19 @@
   "jobs": [
     {
       "schema": 1,
-      "key": "5fa70573557a415901fbdf82560942eb222f01f2bc5c59d86b77b9cb18452f67",
+      "key": "dcb5e2e8bc7ff3b9705a6e0009c4b3b24031757a1e4a1f700b508aef809d6140",
       "ids": [
-        "N-82b90eedc8a3d787"
-      ],
-      "fingerprints": {
-        "N-82b90eedc8a3d787": "df6b0d7ab2643eda"
-      },
-      "input": {
-        "asOf": "2026-12-10T14:51:05.855Z",
-        "anchor": "2026-12-10",
-        "inputKey": "8dd778fbddf9c6e7",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-10T15:30:00+08:00",
-            "knownAt": "2026-12-10T14:41:03.159Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-10T15:30:00+08:00",
-            "knownAt": "2026-12-10T14:41:03.159Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-09T00:00:00Z",
-            "knownAt": "2026-12-09T14:59:33.099Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-09T00:00:00Z",
-            "knownAt": "2026-12-09T14:59:33.099Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-09T00:00:00Z",
-            "knownAt": "2026-12-09T20:56:18.770Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-09T00:00:00Z",
-            "knownAt": "2026-12-10T02:32:39.075Z",
-            "observedChange": "权益波动代理上升"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-09T00:00:00Z",
-            "knownAt": "2026-12-09T20:56:18.770Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-09T00:00:00Z",
-            "knownAt": "2026-12-09T20:56:18.770Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-oil",
-            "type": "factor",
-            "factorId": "oil",
-            "label": "WTI 原油",
-            "source": "oil",
-            "publishedAt": "2026-12-08T00:00:00Z",
-            "knownAt": "2026-12-09T18:23:31.711Z",
-            "observedChange": "原油价格下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-01T00:00:00Z",
-            "knownAt": "2026-12-04T20:31:51.852Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-09T00:00:00Z",
-            "knownAt": "2026-12-09T20:56:18.770Z",
-            "observedChange": "10 年盈亏平衡通胀近似下降"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-04T00:00:00Z",
-            "knownAt": "2026-12-07T21:20:09.063Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-09T00:00:00Z",
-            "knownAt": "2026-12-10T13:03:47.408Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-82b90eedc8a3d787",
-            "type": "event",
-            "label": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
-            "summary": "Trump's latest comments on the Fed's interest rate decision show him standing by chairman Kevin Warsh, even as he hints at new shades of discontent.",
-            "source": "CNBC Top News",
-            "publishedAt": "2026-12-10T14:49:43.000Z",
-            "knownAt": "2026-12-10T14:51:04.429Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "c48aa7cfb8f075b5",
-          "P-RETURN20": "af7f4cbbb185b8bf",
-          "F-cny": "59605774beb981ee",
-          "F-usd": "8a4c7db76d000aa5",
-          "F-realRates": "a33f67421c29ab5e",
-          "F-risk": "df490ab7941c89dd",
-          "F-nominal2y": "407fc2caf506b87a",
-          "F-yieldCurve": "62d0f464cc909ec6",
-          "F-oil": "bd7991841678c962",
-          "F-positioning": "ab16282bfe03abdb",
-          "F-inflation": "a6ce3a92ad8e9af0",
-          "F-broadUsd": "20eb367966bcf9fb",
-          "F-sofr": "0ce38a3fe533531d",
-          "N-82b90eedc8a3d787": "df6b0d7ab2643eda"
-        }
-      }
-    },
-    {
-      "schema": 1,
-      "key": "364fb31261bb58091b4d2b0ee4498991b9984788023e0ebf0ff805d6eb78fbdf",
-      "ids": [
+        "N-1368bf9d6eef4d11",
         "N-b9840c86a2ea0b0a"
       ],
       "fingerprints": {
-        "N-b9840c86a2ea0b0a": "f6946f03b4dc4329"
+        "N-1368bf9d6eef4d11": "334889134bbf2adb",
+        "N-b9840c86a2ea0b0a": "70095c3a6d50eed8"
       },
       "input": {
-        "asOf": "2026-12-10T14:51:43.457Z",
+        "asOf": "2026-12-10T14:56:43.823Z",
         "anchor": "2026-12-10",
-        "inputKey": "410f6095087ceed7",
+        "inputKey": "c301207e4ba5547e",
         "evidence": [
           {
             "id": "P-CLOSE",
@@ -314,6 +144,17 @@
             "publishedAt": "2026-12-09T00:00:00Z",
             "knownAt": "2026-12-10T13:03:47.408Z",
             "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-1368bf9d6eef4d11",
+            "type": "event",
+            "label": "The Fed Is Set to Finalize Bank Capital Rules Over Rare Dissent",
+            "summary": "Three Democratic-appointed governors questioned the rule, which will allow America&#x2019;s banks to hold billions of dollars less in capital to protect against economic downturns.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-10T14:54:00.000Z",
+            "knownAt": "2026-12-10T14:56:40.352Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
           },
           {
             "id": "N-b9840c86a2ea0b0a",
@@ -322,7 +163,7 @@
             "summary": "Federal Reserve issues FOMC statement",
             "source": "Fed Monetary Policy",
             "publishedAt": "2026-12-09T19:00:00.000Z",
-            "knownAt": "2026-12-10T14:51:40.741Z",
+            "knownAt": "2026-12-10T14:56:40.352Z",
             "conditional": false,
             "observedChange": "原文报道，不能仅凭标题证实因果"
           }
@@ -341,20 +182,13 @@
           "F-inflation": "a6ce3a92ad8e9af0",
           "F-broadUsd": "20eb367966bcf9fb",
           "F-sofr": "0ce38a3fe533531d",
-          "N-b9840c86a2ea0b0a": "f6946f03b4dc4329"
+          "N-1368bf9d6eef4d11": "334889134bbf2adb",
+          "N-b9840c86a2ea0b0a": "70095c3a6d50eed8"
         }
       }
     }
   ],
   "accepted": [
-    {
-      "key": "765a2893c96978b6b79fd9f0ce46146a97dfa2adb49bcf311968ad1554861c34",
-      "mode": "production",
-      "accepted": 1,
-      "narration": true,
-      "at": "2026-12-09T07:42:13.952Z",
-      "sourceSha": "1f2d63c0c3cd34414768a8a83a96ba9180d16be5"
-    },
     {
       "key": "d3c40e16140e61fb986070dcd2ff7410e69fa0efd32438e93c690b2535c13ba3",
       "mode": "production",
@@ -730,6 +564,14 @@
       "narration": true,
       "at": "2026-12-10T14:51:05.855Z",
       "sourceSha": "1fdb3333c7190fa555eaf8e15d06cd416b40388b"
+    },
+    {
+      "key": "5fa70573557a415901fbdf82560942eb222f01f2bc5c59d86b77b9cb18452f67",
+      "mode": "production",
+      "accepted": 1,
+      "narration": true,
+      "at": "2026-12-10T14:56:43.823Z",
+      "sourceSha": "91b35abdc9d6fd54f2010bc803c94c4007a4e24d"
     }
   ]
 }
