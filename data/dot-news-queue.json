@@ -3,315 +3,17 @@
   "jobs": [
     {
       "schema": 1,
-      "key": "9b40377949950d8a9a2fc3380c88b5dd78b9d8a3f89d2c74abc423db4f366b6c",
-      "ids": [
-        "N-0cd36145737ac427",
-        "N-34b16901ade237ff",
-        "N-7526923842796e60",
-        "N-828307cefe0dc4d4",
-        "N-831186dbeeb3660f",
-        "N-8d67a0dbe8ee613d",
-        "N-ba945bed4f8371c7",
-        "N-ba95d90e6f17df74",
-        "N-fcadb8c8a8e437a4",
-        "N-ffcc641d4ccadc49"
-      ],
-      "fingerprints": {
-        "N-0cd36145737ac427": "b0c9956d9d3ef0c9",
-        "N-34b16901ade237ff": "9ed119a0f676b394",
-        "N-7526923842796e60": "ddcc28c461c4c058",
-        "N-828307cefe0dc4d4": "b9000ebb6e8eb0fd",
-        "N-831186dbeeb3660f": "9993f576a196fdea",
-        "N-8d67a0dbe8ee613d": "492a2786785c4baa",
-        "N-ba945bed4f8371c7": "adcad5eb20be2889",
-        "N-ba95d90e6f17df74": "3a5436080e2fd49e",
-        "N-fcadb8c8a8e437a4": "08d83cf5d22154eb",
-        "N-ffcc641d4ccadc49": "2a8bcb6959363ac1"
-      },
-      "input": {
-        "asOf": "2026-12-10T23:46:08.628Z",
-        "anchor": "2026-12-10",
-        "inputKey": "482639c139fa0e0b",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-10T15:30:00+08:00",
-            "knownAt": "2026-12-10T20:42:53.211Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-10T15:30:00+08:00",
-            "knownAt": "2026-12-10T20:42:53.211Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-10T00:00:00Z",
-            "knownAt": "2026-12-10T15:01:38.154Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-10T00:00:00Z",
-            "knownAt": "2026-12-10T15:01:38.154Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-10T00:00:00Z",
-            "knownAt": "2026-12-10T20:53:29.657Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-09T00:00:00Z",
-            "knownAt": "2026-12-10T02:32:39.075Z",
-            "observedChange": "权益波动代理上升"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-10T00:00:00Z",
-            "knownAt": "2026-12-10T20:53:29.657Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-10T00:00:00Z",
-            "knownAt": "2026-12-10T20:53:29.657Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-oil",
-            "type": "factor",
-            "factorId": "oil",
-            "label": "WTI 原油",
-            "source": "oil",
-            "publishedAt": "2026-12-08T00:00:00Z",
-            "knownAt": "2026-12-09T18:23:31.711Z",
-            "observedChange": "原油价格下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-01T00:00:00Z",
-            "knownAt": "2026-12-04T20:31:51.852Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-10T00:00:00Z",
-            "knownAt": "2026-12-10T20:53:29.657Z",
-            "observedChange": "10 年盈亏平衡通胀近似下降"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-04T00:00:00Z",
-            "knownAt": "2026-12-07T21:20:09.063Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-09T00:00:00Z",
-            "knownAt": "2026-12-10T13:03:47.408Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-ba95d90e6f17df74",
-            "type": "event",
-            "label": "新西兰央行敦促民众开立第二银行账户，以防范网络攻击",
-            "summary": "新西兰央行周五表示，民众应考虑在第二家银行或其他存款机构开立账户；这样，一旦遭遇网络攻击或其他故障导致其主要金融服务提供方无法正常运作...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-10T23:45:38.000Z",
-            "knownAt": "2026-12-10T23:46:07.225Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-ba945bed4f8371c7",
-            "type": "event",
-            "label": "乌克兰央行行长辞职",
-            "summary": "乌克兰央行行长安德里·皮什内（Andriy Pyshnyi）周四表示，他已提交辞呈，理由是国家机构之间缺乏信任，且有必要维护央行的独立性。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-10T23:23:07.000Z",
-            "knownAt": "2026-12-10T23:26:07.181Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-ffcc641d4ccadc49",
-            "type": "event",
-            "label": "美股股指期货延续跌势 隔夜美股三大指数全线重挫",
-            "summary": "受通胀粘性推升美联储持续加息预期，以及人工智能（AI）基础设施建设受阻的双重利空冲击，隔夜美股（12月10日）遭遇全线抛售，三大股指均创下近期最大单日跌幅...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-10T23:10:07.000Z",
-            "knownAt": "2026-12-10T23:11:08.187Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-828307cefe0dc4d4",
-            "type": "event",
-            "label": "大宗商品综述：油价震荡 铜价下跌 金价重挫",
-            "summary": "原油价格周四在清淡交易中震荡，美元走强以及供应过剩预期抵消了中东袭击不断的影响。铜价下跌，美联储利率前景令金属需求面临更多不确定性。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-10T22:58:10.000Z",
-            "knownAt": "2026-12-10T23:11:08.187Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-8d67a0dbe8ee613d",
-            "type": "event",
-            "label": "The WSJ Dollar Index Rises 0.80% to 100.12",
-            "summary": "The WSJ Dollar Index rose to its highest closing value since March 2025.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-10T22:52:00.000Z",
-            "knownAt": "2026-12-10T23:00:26.008Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-fcadb8c8a8e437a4",
-            "type": "event",
-            "label": "12月11日隔夜要闻：道指重挫近1600点 英伟达逼近年内新低 美国11月CPI小幅回落",
-            "summary": "市场 12月11日收盘：道指重挫近1600点创逾一个月最大单日跌幅，AI融资担忧加剧，英伟达逼近年内新低 12月11日美股成交额前20：英伟达跌超5%...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-10T22:22:08.000Z",
-            "knownAt": "2026-12-10T22:24:50.984Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-7526923842796e60",
-            "type": "event",
-            "label": "Stock Market Today: Stocks Slide After CPI Data Cements Fed-Hike Expectations",
-            "summary": "Dow drops more than 1,500 points after November inflation report, AI financing woes add to worries",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-10T09:58:08.000Z",
-            "knownAt": "2026-12-10T22:55:25.706Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-831186dbeeb3660f",
-            "type": "event",
-            "label": "特朗普称美联储利率政策导致美国股市大幅下跌",
-            "summary": "来源：央视新闻客户端△美国总统特朗普（资料图） 当地时间12月10日，美国总统特朗普在社交媒体上发文表示，美联储刚刚导致美国股市下跌1500点，市值蒸发2.3万亿美元...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-10T22:25:00.000Z",
-            "knownAt": "2026-12-10T23:11:08.187Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-0cd36145737ac427",
-            "type": "event",
-            "label": "美国股市：纳斯达克100指数重挫 AI担忧与美联储加息前景施压",
-            "summary": "随着市场对人工智能的担忧再度升温，加之通胀报告强化了对美联储将继续加息的预期，美股周四下跌。 科技股占比较高的纳斯达克100指数收跌3.3% 标普500指数下跌2.9%...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-10T22:46:51.000Z",
-            "knownAt": "2026-12-10T23:11:08.187Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-34b16901ade237ff",
-            "type": "event",
-            "label": "U.S. Stocks Tumble on Fears Fed Might Break Bull Market",
-            "summary": "Thursday&#x2019;s inflation report reinforced bets that the central bank will keep fighting inflation through a series of interest-rate hikes, possibly overdoing it.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-10T21:58:00.000Z",
-            "knownAt": "2026-12-10T23:36:06.733Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "c48aa7cfb8f075b5",
-          "P-RETURN20": "af7f4cbbb185b8bf",
-          "F-cny": "7c6b2fb6c72762e2",
-          "F-usd": "14b6516a8811aef4",
-          "F-realRates": "071eb290e762a10a",
-          "F-risk": "df490ab7941c89dd",
-          "F-nominal2y": "b0c7d70c97aa8fb4",
-          "F-yieldCurve": "8d6cb9491e99da07",
-          "F-oil": "bd7991841678c962",
-          "F-positioning": "ab16282bfe03abdb",
-          "F-inflation": "50e751f85f2232c2",
-          "F-broadUsd": "20eb367966bcf9fb",
-          "F-sofr": "0ce38a3fe533531d",
-          "N-ba95d90e6f17df74": "3a5436080e2fd49e",
-          "N-ba945bed4f8371c7": "adcad5eb20be2889",
-          "N-ffcc641d4ccadc49": "2a8bcb6959363ac1",
-          "N-828307cefe0dc4d4": "b9000ebb6e8eb0fd",
-          "N-8d67a0dbe8ee613d": "492a2786785c4baa",
-          "N-0cd36145737ac427": "b0c9956d9d3ef0c9",
-          "N-831186dbeeb3660f": "9993f576a196fdea",
-          "N-fcadb8c8a8e437a4": "08d83cf5d22154eb",
-          "N-34b16901ade237ff": "9ed119a0f676b394",
-          "N-7526923842796e60": "ddcc28c461c4c058"
-        }
-      }
-    },
-    {
-      "schema": 1,
-      "key": "3dbd44f4c1fa1018eef910ed149732229b0bde0be087c7321a34a8efcc304e12",
+      "key": "2f4cc1da514cbf8f14968037e96831040c55785a887377883be1b155f68d8b26",
       "ids": [
         "N-b9840c86a2ea0b0a"
       ],
       "fingerprints": {
-        "N-b9840c86a2ea0b0a": "b7f8f7a3b53aeef1"
+        "N-b9840c86a2ea0b0a": "3ecbd89e3179740e"
       },
       "input": {
-        "asOf": "2026-12-10T23:46:43.342Z",
+        "asOf": "2026-12-10T23:51:43.905Z",
         "anchor": "2026-12-10",
-        "inputKey": "eef63caf6c83c2e5",
+        "inputKey": "99f3e63ec7f6a57a",
         "evidence": [
           {
             "id": "P-CLOSE",
@@ -448,7 +150,7 @@
             "summary": "Federal Reserve issues FOMC statement",
             "source": "Fed Monetary Policy",
             "publishedAt": "2026-12-09T19:00:00.000Z",
-            "knownAt": "2026-12-10T23:46:41.809Z",
+            "knownAt": "2026-12-10T23:51:41.286Z",
             "conditional": false,
             "observedChange": "原文报道，不能仅凭标题证实因果"
           }
@@ -467,20 +169,12 @@
           "F-inflation": "50e751f85f2232c2",
           "F-broadUsd": "20eb367966bcf9fb",
           "F-sofr": "0ce38a3fe533531d",
-          "N-b9840c86a2ea0b0a": "b7f8f7a3b53aeef1"
+          "N-b9840c86a2ea0b0a": "3ecbd89e3179740e"
         }
       }
     }
   ],
   "accepted": [
-    {
-      "key": "30767daa17cc39cb142d111337bb8aecd7cb6f8e567ecaf69a8fdf832b868aa0",
-      "mode": "production",
-      "accepted": 4,
-      "narration": true,
-      "at": "2026-12-09T09:49:43.541Z",
-      "sourceSha": "23a10d12de7f1da50bd14f819bc60a47c392fab7"
-    },
     {
       "key": "db961a885d469e5967e13806d846d793d6ff98dadd32709f2e3efcaf452967db",
       "mode": "production",
@@ -856,6 +550,14 @@
       "narration": true,
       "at": "2026-12-10T22:09:54.430Z",
       "sourceSha": "dffbfe7a4bae68ba4db2e5bca8f39e763207479b"
+    },
+    {
+      "key": "9b40377949950d8a9a2fc3380c88b5dd78b9d8a3f89d2c74abc423db4f366b6c",
+      "mode": "production",
+      "accepted": 10,
+      "narration": true,
+      "at": "2026-12-10T23:51:43.905Z",
+      "sourceSha": "c42a3075781cb690eb62b24baf9b77ce1ed23078"
     }
   ]
 }
