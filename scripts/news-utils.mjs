@@ -7,15 +7,29 @@ export function mergeFeedResults(previous, results, sourceNames, now = new Date(
   const healthy = succeeded.filter(i=>results[i].value?.stale!==true);
   const failed = sourceNames.filter((_, i) => !healthy.includes(i));
   const retained = (previous.items || []).filter(valid);
-  const incoming = succeeded.flatMap(i => itemsOf(results[i]).filter(valid));
   const byURL = new Map(retained.map(x=>[x.url,{...x,firstSeenAt:x.firstSeenAt||now}]));
   const previousByURL = new Map(retained.map(item => [item.url,item]));
-  for(const item of incoming){
+  const titleOnly = item => !item.summary?.trim() || item.summary.trim()===item.title.trim();
+  const sameRelease = (a,b) => a.title===b.title && a.publishedAt===b.publishedAt;
+  // Several channels can carry the same release. Select one before recording
+  // revisions; alternating between feed and enriched copies isn't a correction.
+  const selected = new Map();
+  for(const item of succeeded.flatMap(i => itemsOf(results[i]).filter(valid))){
+    const candidate=selected.get(item.url),old=byURL.get(item.url);
+    if(candidate){
+      if(sameRelease(item,candidate)&&titleOnly(item)!==titleOnly(candidate)){
+        if(titleOnly(item))continue;
+      }else if(old&&candidate.source===old.source&&item.source!==old.source)continue;
+    }
+    selected.set(item.url,item);
+  }
+  const version=x=>({title:x.title,summary:x.summary,publishedAt:x.publishedAt,firstSeenAt:x.firstSeenAt});
+  for(const item of selected.values()){
     const old=byURL.get(item.url);
     if(!old){byURL.set(item.url,{...item,firstSeenAt:now});}
-    else if(old.title!==item.title||old.summary!==item.summary){
-      const version=x=>({title:x.title,summary:x.summary,publishedAt:x.publishedAt,firstSeenAt:x.firstSeenAt});
-      const versions=old.versions||[version(old)];
+    else if(!sameRelease(old,item)||old.summary!==item.summary){
+      if(sameRelease(old,item)&&!titleOnly(old)&&titleOnly(item))continue;
+      const versions=old.versions?.length?old.versions:[version(old)];
       byURL.set(item.url,{...item,firstSeenAt:old.firstSeenAt,versions:versions.concat({...version(item),firstSeenAt:now}).slice(-100)});
     }
   }
@@ -25,7 +39,7 @@ export function mergeFeedResults(previous, results, sourceNames, now = new Date(
   for (const item of items) {
     const old=previousByURL.get(item.url);
     if (!old) added++;
-    else if (old.title!==item.title || old.summary!==item.summary) revised++;
+    else if (!sameRelease(old,item) || old.summary!==item.summary) revised++;
   }
   return { generatedAt: now, checkedAt:now, lastChangeAt:added||revised?now:previous.lastChangeAt||null,changes:{added,revised},failedSources: failed, sourceStatus:sourceNames.map((source,i)=>{
     const old=(previous.sourceStatus||[]).find(s=>s.source===source)||{},ok=healthy.includes(i),received=results[i].status==='fulfilled'?itemsOf(results[i]).filter(valid):[],meta=results[i].value||{},stale=meta.stale===true;
