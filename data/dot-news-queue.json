@@ -1,6 +1,179 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "006cd28092a959590552a4ead06a2447be074176f48fbbce2e6553d50ea7a44d",
+      "ids": [
+        "N-d0807acfece90645"
+      ],
+      "fingerprints": {
+        "N-d0807acfece90645": "8e6009183851e5d0"
+      },
+      "input": {
+        "asOf": "2026-12-11T19:54:08.358Z",
+        "anchor": "2026-12-11",
+        "inputKey": "1e813dc1e08caf3b",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-11T15:30:00+08:00",
+            "knownAt": "2026-12-11T14:08:02.017Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-11T15:30:00+08:00",
+            "knownAt": "2026-12-11T14:08:02.017Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T14:58:34.822Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T14:58:34.822Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-10T00:00:00Z",
+            "knownAt": "2026-12-10T20:53:29.657Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-10T00:00:00Z",
+            "knownAt": "2026-12-11T02:24:23.498Z",
+            "observedChange": "权益波动代理上升"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-10T00:00:00Z",
+            "knownAt": "2026-12-10T20:53:29.657Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-10T00:00:00Z",
+            "knownAt": "2026-12-10T20:53:29.657Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-09T18:23:31.711Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "knownAt": "2026-12-04T20:31:51.852Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-10T00:00:00Z",
+            "knownAt": "2026-12-10T20:53:29.657Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-04T00:00:00Z",
+            "knownAt": "2026-12-07T21:20:09.063Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-10T00:00:00Z",
+            "knownAt": "2026-12-11T13:01:23.449Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-d0807acfece90645",
+            "type": "event",
+            "label": "Fed&apos;s Goolsbee worries that inflation is &apos;getting worse&apos;; Waller presses case for more hikes",
+            "summary": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-11T19:52:02.000Z",
+            "knownAt": "2026-12-11T19:54:05.945Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "c13113c725275707",
+          "P-RETURN20": "b6c07d3f78af26ad",
+          "F-cny": "05d12c2faac6e4e1",
+          "F-usd": "aeec95e8a174e7d4",
+          "F-realRates": "071eb290e762a10a",
+          "F-risk": "2101b9ae921fab68",
+          "F-nominal2y": "b0c7d70c97aa8fb4",
+          "F-yieldCurve": "8d6cb9491e99da07",
+          "F-oil": "bd7991841678c962",
+          "F-positioning": "ab16282bfe03abdb",
+          "F-inflation": "50e751f85f2232c2",
+          "F-broadUsd": "20eb367966bcf9fb",
+          "F-sofr": "7c8fb4b5847eb36b",
+          "N-d0807acfece90645": "8e6009183851e5d0"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "8ab2c61d813f022bd9fad50b3f2e4811a8d7265c573e4a299a4f12e93b2381da",
