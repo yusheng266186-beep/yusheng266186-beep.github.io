@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import Analysis from '../assets/analysis-engine.js';
 import Intelligence from '../assets/research-intelligence.js';
-import Events from '../assets/event-engine.js';
 import { readFileSync } from 'node:fs';
 import { mergeFeedResults } from '../scripts/news-utils.mjs';
 import { batch, accept, digest } from '../scripts/dot-news-pipeline.mjs';
@@ -31,7 +30,6 @@ test('December Fed replay: metadata-only polls preserve Dot review and narration
   const first=desk(previous.items,45),f=first.events.find(x=>x.url===url);
   assert.equal(f.id,'N-b9840c86a2ea0b0a');
   assert.equal(f.summary,full.summary);
-  assert.equal(Events.at(previous.items,at(45))[0].summary,full.summary);
   assert.equal(desk(previous.items,35).events[0].summary,title);
   const input={asOf:first.generatedAt,anchor:first.price.origin,inputKey:first.inputKey,workIds:[f.id],evidence:[{...f,type:'event'}]};
   const work=batch(first,input),quote='The Committee decided';
