@@ -3,7 +3,7 @@
  'use strict';const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  function at(news,cutoff,expectations=[]){const time=Date.parse(cutoff),seen=new Set(),events=[];
   for(const item of news||[]){
-   const versions=item.versions?.length?item.versions:[item],usable=versions.slice().reverse().filter(v=>Date.parse(v.firstSeenAt||item.firstSeenAt)<=time&&Date.parse(v.publishedAt||item.publishedAt)<=time).sort((a,b)=>Date.parse(b.firstSeenAt)-Date.parse(a.firstSeenAt)),v=usable[0];if(!v)continue;
+   const versions=item.versions?.length?item.versions:[item],usable=versions.filter(v=>Date.parse(v.firstSeenAt||item.firstSeenAt)<=time&&Date.parse(v.publishedAt||item.publishedAt)<=time).sort((a,b)=>Date.parse(b.firstSeenAt)-Date.parse(a.firstSeenAt)),v=usable[0];if(!v)continue;
    const knownAt=new Date(Math.max(Date.parse(v.firstSeenAt||item.firstSeenAt),Date.parse(v.publishedAt||item.publishedAt))).toISOString(),age=(time-Date.parse(v.publishedAt||item.publishedAt))/86400000;if(age<0||age>3650)continue;
    const text=(v.title||item.title||'')+' '+(v.summary||item.summary||''),key=(v.title||item.title||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');if(seen.has(key))continue;seen.add(key);
    const signal=Evidence.classifyNews({...item,...v}),conditional=/可能|或将|预计|若|如果|\b(?:may|might|could|expects?|forecast|if)\b/i.test(text);
