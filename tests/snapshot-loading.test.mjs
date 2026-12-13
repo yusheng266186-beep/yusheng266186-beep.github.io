@@ -168,6 +168,18 @@ test('an Android-style browser without AbortSignal.timeout can load the snapshot
   assert.deepEqual(calls.map(url=>url.includes('?')),[true,false]);
 });
 
+test('news preview never claims the backend has not reviewed an item', () => {
+  const status = runInNewContext(extract('  function newsReviewPlaceholder(', '  function renderNewsItem(')+';newsReviewPlaceholder');
+  const fresh = new Date().toISOString(), old = '2000-01-01T00:00:00Z';
+  assert.equal(status(fresh, 'loading'), '正在读取审阅结果');
+  assert.equal(status(old, 'unavailable'), '审阅状态暂不可用');
+  assert.equal(status(fresh, 'available'), '暂无审阅记录');
+  assert.equal(status(old, 'available'), '历史原文');
+  const rendering = extract('  function renderNewsFeed(', '  function renderResearchHealth(');
+  assert.match(rendering, /"news", "analysisDesk", "history", "research"\]\.every\(sectionIsCurrent\)/);
+  assert.match(rendering, /renderNewsItem\(item, i, reviewState\)/);
+});
+
 test('request deadline still aborts a stuck body without relying on AbortSignal.timeout',async()=>{
   const fn=runInNewContext(deadline+';withFetchDeadline',{AbortSignal:{},AbortController,setTimeout,clearTimeout});
   let signal;
