@@ -29,23 +29,32 @@ test('preview displays originals without claiming gold relevance or a partial to
   const item = {title:'一条原文',category:'macro',publishedAt:fixture.generatedAt};
   const loadedSections = new Map();
   const state = {newsQuery:'',newsFilter:'all',newsLimit:5,news:{items:[item],sourceStatus:[]},
-    siteSnapshot:{newsPreview:[item]}, analysisDesk:{intelligence:{}}};
+    siteSnapshot:{newsPreview:[item],resources:{news:{version:'v1'},analysisDesk:{version:'a1'},history:{version:'h1'},research:{version:'r1'}}}, analysisDesk:{intelligence:{}}};
   let curated = 0;
-  const render = runInNewContext(newsUI+';renderNewsFeed', {
+  const section = extract('  function sectionIsCurrent(', '  function redrawPublishedData(');
+  const render = runInNewContext(section+newsUI+';renderNewsFeed', {
     state, loadedSections, DATA:{}, document:{body:{dataset:{chapter:'intelligence'}}},
     location:{protocol:'https:'}, navigator:{onLine:true}, $:el, normalizeNews:x=>x, formatShortDate:()=>'', formatDateTime:()=>'', SOURCES:[],
-    setText:(id,text)=>{el(id).textContent=text;}, renderNewsItem:x=>x.title,
+    setText:(id,text)=>{el(id).textContent=text;}, renderNewsItem:(x,i,status)=>x.title+' '+status,
     window:{AurumAnalysis:{build:()=>({ready:true})},AurumResearchIntelligence:{feed:()=>{curated++;return [item];}}}
   });
   render();
-  assert.match(el('newsList').innerHTML,/一条原文/);
+  assert.match(el('newsList').innerHTML,/一条原文 loading/);
+  state.researchFailures = ['analysisDesk']; render();
+  assert.match(el('newsList').innerHTML,/一条原文 unavailable/);
+  state.researchFailures = [];
   assert.match(el('newsSourceState').textContent,/原文预览/);
   assert.doesNotMatch(el('newsResultCount').textContent,/1 \/ 1/);
   assert.equal(el('moreNews').hidden,true);
   assert.equal(curated,0);
   loadedSections.set('news','v1'); loadedSections.set('analysisDesk','a1'); loadedSections.set('history','h1'); loadedSections.set('research','r1'); render();
   assert.equal(curated,1);
+  assert.match(el('newsList').innerHTML,/一条原文 available/);
   assert.equal(el('newsResultCount').textContent,'已显示 1 / 1 条');
+  state.siteSnapshot.resources.analysisDesk.version = 'a2'; render();
+  assert.match(el('newsList').innerHTML,/一条原文 loading/);
+  state.newsFilter = 'raw'; render();
+  assert.match(el('newsList').innerHTML,/一条原文 loading/);
 });
 
 test('news paints before a stalled desk; a stale CDN object is reloaded and verified',async()=>{
