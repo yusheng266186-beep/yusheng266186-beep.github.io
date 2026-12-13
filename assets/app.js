@@ -424,12 +424,10 @@
     if (!state.siteSnapshot) return refreshResearchData(true);
     if (document.body.dataset.chapter === "intelligence") renderNewsFeed();
     var details = await loadChapterData();
+    state.researchFailures = details.failed;
     if (details.changed) redrawPublishedData();
-    if (details.failed.length) {
-      state.researchFailures = details.failed;
-      renderResearchHealth();
-      if (document.body.dataset.chapter === "intelligence") renderNewsFeed();
-    }
+    renderResearchHealth();
+    if (document.body.dataset.chapter === "intelligence") renderNewsFeed();
   }
 
   async function refreshResearchData(force) {
@@ -1472,7 +1470,7 @@
     var onlineChapter = location.protocol !== "file:" && document.body.dataset.chapter === "intelligence";
     var hasNews = loadedSections.has("news") || !!DATA.news;
     var preview = onlineChapter && !hasNews;
-    var reviewing = onlineChapter && !raw && !["analysisDesk", "history", "research"].every(function (name) {return loadedSections.has(name);});
+    var reviewing = onlineChapter && !["news", "analysisDesk", "history", "research"].every(sectionIsCurrent);
     var cachedPreview = preview && !state.siteSnapshot ? (state.newsPreviewCache ??= readNewsPreview() || false) : null;
     if (cachedPreview && cachedPreview.expiresAt < Date.now()) cachedPreview = state.newsPreviewCache = false;
     var items = preview ? normalizeNews({items:state.siteSnapshot?.newsPreview || cachedPreview?.items}).items : state.news.items;
@@ -1495,7 +1493,8 @@
       : !checkedAt ? (provisional && items.length ? "原文预览 · " : "") + (navigator.onLine === false ? "当前离线，尚未读取采集记录。" : state.researchFailures?.length ? "未能读取采集记录。可点上方「核对更新」重试。" : "正在读取采集记录。")
       : (provisional && items.length ? "原文预览 · 黄金相关性尚待核对。 " : "") + "最近采集 "+formatDateTime(checkedAt)+" · "+state.news.sourceStatus.filter(function(source){return source.ok;}).length+" / "+state.news.sourceStatus.length+" 渠道可用"+changeNote+(state.news.lastChangeAt?" · 最近入库 "+formatDateTime(state.news.lastChangeAt):"")+(staleNewsSources.length?"。原文停更："+staleNewsSources.join("、"):"")+((state.researchFailures||[]).length?" · 本次核对失败，保留原记录":"");
     var pending = (state.researchFailures || []).some(name => name === "news" || name === "analysisDesk" || typeof name === "number") ? "完整快照暂不可用，稍后重试。" : preview ? "正在读取完整快照。" : "正在核对黄金相关性。";
-    var html = filtered.length ? filtered.slice(0,state.newsLimit).map(renderNewsItem).join("") : provisional
+    var reviewState = !provisional ? "available" : (state.researchFailures || []).some(name => ["news", "analysisDesk", "history", "research"].includes(name) || typeof name === "number") ? "unavailable" : "loading";
+    var html = filtered.length ? filtered.slice(0,state.newsLimit).map(function (item, i) {return renderNewsItem(item, i, reviewState);}).join("") : provisional
       ? '<div class="news-empty"><strong>' + pending + '</strong></div>'
       : '<div class="news-empty"><strong>暂时没有匹配的原文。</strong><p>试试其他关键词，或切换资讯类别。</p></div>';
     if (state.newsHTML !== html) { $("newsList").innerHTML = html; state.newsHTML = html; }
@@ -1581,12 +1580,18 @@
     ].filter(function (item) { return item.publishedAt && Core.ageHours(item.publishedAt) !== Infinity; });
   }
 
-  function renderNewsItem(item,index) {
+  function newsReviewPlaceholder(publishedAt, reviewState) {
+    if (reviewState === "unavailable") return "审阅状态暂不可用";
+    if (reviewState === "loading") return "正在读取审阅结果";
+    return Date.now()-Date.parse(publishedAt)>7*864e5 ? "历史原文" : "暂无审阅记录";
+  }
+
+  function renderNewsItem(item,index,reviewState) {
     var time = new Date(item.publishedAt), label = item.category === "domestic" ? "国内" : "宏观";
     var source=item.source+(item.publisher&&item.publisher!==item.source?" / "+item.publisher:"");
     var summary=String(item.summary||"").trim();
     var review=item.aiReview, statusLabels={reported:"报道已发生",statement:"讲话 / 宣称",proposal:"提议",conditional:"预期 / 条件",background:"背景"}, reviewLabels={unrelated:"关联弱 / 已筛出",direct:"黄金直接相关",context:"关联线索",uncertain:"关联待核实"};
-    var reviewTag=review?'<span class="news-ai-tag">'+escapeHtml((review.model==="dot"?"Dot · ":"")+(reviewLabels[review.relevance]||"AI 审阅")+" · "+(statusLabels[review.status]||"待核实"))+'</span>':'<span class="news-ai-tag pending">'+(Date.now()-Date.parse(item.publishedAt)>7*864e5?'历史原文':'待语义审阅')+'</span>';
+    var reviewTag=review?'<span class="news-ai-tag">'+escapeHtml((review.model==="dot"?"Dot · ":"")+(reviewLabels[review.relevance]||"AI 审阅")+" · "+(statusLabels[review.status]||"待核实"))+'</span>':'<span class="news-ai-tag pending">'+newsReviewPlaceholder(item.publishedAt, reviewState)+'</span>';
     var grouped=item.relatedSources?.length?'<span class="news-group-note">同一事件另有 '+item.relatedSources.length+' 条报道 · 已合并阅读</span>':'';
     return '<a class="news-item" href="'+safeUrl(item.url)+'" target="_blank" rel="noreferrer"><div class="news-meta-line"><time datetime="'+escapeHtml(item.publishedAt)+'">'+escapeHtml(item.timePrecision==="date-only"?formatShortDate(time).slice(0,10)+" · 仅日期":formatShortDate(time))+'</time><span class="news-publisher">'+escapeHtml(source)+'</span><span class="news-category">'+label+'</span></div><strong>'+escapeHtml(item.title)+'</strong>'+reviewTag+grouped+(summary&&summary!==item.title?'<p class="news-summary">'+escapeHtml(summary)+'</p>':'')+'<span class="news-read">'+(index===0?'最新原文':'阅读原文')+' ↗</span></a>';
   }
