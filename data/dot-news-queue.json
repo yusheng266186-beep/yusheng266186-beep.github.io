@@ -1,6 +1,182 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "e408011d884c39ab86b1e07bb24ec4d4763d8f2f9ffc8cae3fe26cd90e328a3e",
+      "ids": [
+        "N-0284d56d7530be19",
+        "N-043109b5530e6ebf"
+      ],
+      "fingerprints": {
+        "N-0284d56d7530be19": "10c16ead8abcb37b",
+        "N-043109b5530e6ebf": "4513b1dbf83797b7"
+      },
+      "input": {
+        "asOf": "2026-12-14T16:44:58.000Z",
+        "anchor": "2026-12-14",
+        "inputKey": "b2d27077dfdb55bd",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-14T15:30:00+08:00",
+            "knownAt": "2026-12-14T11:44:38.715Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-14T15:30:00+08:00",
+            "knownAt": "2026-12-14T11:44:38.715Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-14T00:00:00Z",
+            "knownAt": "2026-12-14T14:57:47.715Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-14T00:00:00Z",
+            "knownAt": "2026-12-14T14:57:47.715Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T20:50:21.315Z",
+            "observedChange": "实际收益率下降"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-12T02:36:19.707Z",
+            "observedChange": "权益波动代理上升"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T20:50:21.315Z",
+            "observedChange": "美国 2 年名义收益率下降"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T20:50:21.315Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-09T18:23:31.711Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-11T20:29:47.744Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T20:50:21.315Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-14T13:00:56.404Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-043109b5530e6ebf",
+            "type": "event",
+            "label": "特朗普再度敦促美联储降息 称美国经济有望达到空前水平",
+            "summary": "美国总统特朗普在佛罗里达州举行的二十国集团（G20）峰会上发表讲话时表示，如果美联储降息，美国国内生产总值（GDP）将达到“前所未见的水平”。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-14T16:41:08.000Z",
+            "knownAt": "2026-12-14T16:44:56.562Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-0284d56d7530be19",
+            "type": "event",
+            "label": "ECB selects design for new euro banknotes",
+            "summary": "ECB selects design for new euro banknotes",
+            "source": "European Central Bank",
+            "publishedAt": "2026-12-14T16:40:00.000Z",
+            "knownAt": "2026-12-14T16:44:56.562Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "5443c59388c72815",
+          "P-RETURN20": "a414d901e46f4c45",
+          "F-cny": "dd689e6bfc23ada5",
+          "F-usd": "ddab3812e758b184",
+          "F-realRates": "11d710d0ce23e144",
+          "F-risk": "9d46201195d571df",
+          "F-nominal2y": "6bc02a965303ba94",
+          "F-yieldCurve": "f0e5e7da1ad10d28",
+          "F-oil": "bd7991841678c962",
+          "F-positioning": "990550b4f544c9b2",
+          "F-inflation": "d425a03353bb95e3",
+          "F-sofr": "27844538a1692b7e",
+          "N-043109b5530e6ebf": "4513b1dbf83797b7",
+          "N-0284d56d7530be19": "10c16ead8abcb37b"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "f68ee99a28d4811fc8aad7c0095fe991277efc1b1a5b8c0fc1ecff3e195b6742",
