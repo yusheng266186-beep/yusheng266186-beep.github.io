@@ -1,6 +1,196 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "f59b0512c37dd4a20c3523f5b7b7d0140b3b2bf8253e7ccee062f7c450ad3d46",
+      "ids": [
+        "N-3814beca79fe24e0",
+        "N-bde95ca99942191f",
+        "N-ee2e004892e75682"
+      ],
+      "fingerprints": {
+        "N-3814beca79fe24e0": "a929c4a5719343e1",
+        "N-bde95ca99942191f": "8ab5615fe23d39d5",
+        "N-ee2e004892e75682": "46dcf8a6b14430e2"
+      },
+      "input": {
+        "asOf": "2026-12-14T08:56:19.861Z",
+        "anchor": "2026-12-11",
+        "inputKey": "86825738aa01327e",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-11T15:30:00+08:00",
+            "knownAt": "2026-12-14T08:36:15.255Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-11T15:30:00+08:00",
+            "knownAt": "2026-12-14T08:36:15.255Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T14:58:34.822Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T14:58:34.822Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T20:50:21.315Z",
+            "observedChange": "实际收益率下降"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-12T02:36:19.707Z",
+            "observedChange": "权益波动代理上升"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T20:50:21.315Z",
+            "observedChange": "美国 2 年名义收益率下降"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T20:50:21.315Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-09T18:23:31.711Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-11T20:29:47.744Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T20:50:21.315Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-10T00:00:00Z",
+            "knownAt": "2026-12-11T13:01:23.449Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-ee2e004892e75682",
+            "type": "event",
+            "label": "BP agrees $3.6 billion deal to end more than 60 years of North Sea production",
+            "summary": "The deal comes ahead of BP’s Strategy Day, where investors will look for clues on how CEO Meg O’Neill plans to invest the company’s Iran war windfall.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-14T08:51:26.000Z",
+            "knownAt": "2026-12-14T08:56:16.902Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-bde95ca99942191f",
+            "type": "event",
+            "label": "美联储加息落地，黄金板块有望等来布局机会",
+            "summary": "12月10日凌晨，美联储加息25个基点至4.00%—4.25%，点阵图指向2027年还有两次加息，金价盘中随即冲高。议息前后金价波动放大，黄金股单日一度涨逾5%。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-14T08:27:20.000Z",
+            "knownAt": "2026-12-14T08:56:16.902Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-3814beca79fe24e0",
+            "type": "event",
+            "label": "2026期货市场大回顾！发生了哪些大事？触发了哪些年度行情？",
+            "summary": "文 | 一德菁英汇 如果要用一句话概括2026年的期货市场：不是行情变大了，而是驱动行情的变量变了。 年初，市场还在交易“降息+去美元化+AI产业革命”的宽松叙事，黄金...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-14T08:14:29.000Z",
+            "knownAt": "2026-12-14T08:56:16.902Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "a6842f5da334561b",
+          "P-RETURN20": "7d8f3f751d1d33b1",
+          "F-cny": "05d12c2faac6e4e1",
+          "F-usd": "aeec95e8a174e7d4",
+          "F-realRates": "11d710d0ce23e144",
+          "F-risk": "9d46201195d571df",
+          "F-nominal2y": "6bc02a965303ba94",
+          "F-yieldCurve": "f0e5e7da1ad10d28",
+          "F-oil": "bd7991841678c962",
+          "F-positioning": "990550b4f544c9b2",
+          "F-inflation": "d425a03353bb95e3",
+          "F-sofr": "7c8fb4b5847eb36b",
+          "N-ee2e004892e75682": "46dcf8a6b14430e2",
+          "N-bde95ca99942191f": "8ab5615fe23d39d5",
+          "N-3814beca79fe24e0": "a929c4a5719343e1"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "3508c679206d923c34e59ce9acc76a701368faaf7ad43da68593656847463a4a",
