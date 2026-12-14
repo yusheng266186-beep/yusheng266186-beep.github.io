@@ -1,6 +1,224 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "56f8d1cd3efdbe6d6282c258b1d8b0c2fe9ad2448f9a43750f590f7a5189e1f4",
+      "ids": [
+        "N-57291ca618f0ac1a",
+        "N-60355574ff39b220",
+        "N-b52a725aeb0ba6c4",
+        "N-be8363297325e74f",
+        "N-c83a7dd7db81f439"
+      ],
+      "fingerprints": {
+        "N-57291ca618f0ac1a": "298da512976f92e0",
+        "N-60355574ff39b220": "b96bc48870db10e6",
+        "N-b52a725aeb0ba6c4": "3c68a23a4ffaa6c2",
+        "N-be8363297325e74f": "d087fd6c4ab46f92",
+        "N-c83a7dd7db81f439": "348ae0c0553b581a"
+      },
+      "input": {
+        "asOf": "2026-12-14T07:09:23.357Z",
+        "anchor": "2026-12-11",
+        "inputKey": "31e84eea2fbd082c",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-11T15:30:00+08:00",
+            "knownAt": "2026-12-14T02:19:07.999Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-11T15:30:00+08:00",
+            "knownAt": "2026-12-14T02:19:07.999Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T14:58:34.822Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T14:58:34.822Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T20:50:21.315Z",
+            "observedChange": "实际收益率下降"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-12T02:36:19.707Z",
+            "observedChange": "权益波动代理上升"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T20:50:21.315Z",
+            "observedChange": "美国 2 年名义收益率下降"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T20:50:21.315Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-09T18:23:31.711Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-08T00:00:00Z",
+            "knownAt": "2026-12-11T20:29:47.744Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-11T20:50:21.315Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-10T00:00:00Z",
+            "knownAt": "2026-12-11T13:01:23.449Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-be8363297325e74f",
+            "type": "event",
+            "label": "今日比特币：徘徊于4.7万美元附近，利率及加密安全担忧限制反弹",
+            "summary": "12月14日，比特币在亚洲交易时段小幅下跌，延续周末的震荡走势。尽管比特币上周累计反弹近11%，但市场对利率进一步上升，以及人工智能和量子计算技术突破可能威胁现有加密...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-14T07:08:25.000Z",
+            "knownAt": "2026-12-14T07:09:21.485Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-57291ca618f0ac1a",
+            "type": "event",
+            "label": "U.S. Two- to 10-Year Yield Spread Narrows to Two-Year Low on Prospect of More Fed Hikes",
+            "summary": "The two- to 10-year Treasury yield spread narrowed to a two-year low on Monday amid market expectations of further Federal Reserve interest-rate hikes.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-14T07:07:00.000Z",
+            "knownAt": "2026-12-14T07:09:21.485Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-60355574ff39b220",
+            "type": "event",
+            "label": "Deutsche Bank Closes Long in Two- to 10-Year Treasury Spread, Ready to Re-Enter",
+            "summary": "The two- to 10-year yield spread narrowed to a two-year low. For 2027 DB expects the spread around current levels through the first quarter, followed by a gradual steepening once Fed rate hikes near an end, it said.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-14T07:06:00.000Z",
+            "knownAt": "2026-12-14T07:09:21.485Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-b52a725aeb0ba6c4",
+            "type": "event",
+            "label": "俄军领土推进速度放缓，黑海贸易面临更多风险",
+            "summary": "俄罗斯国防部称，俄军袭击了乌克兰黑海港口敖德萨附近的三艘货船，并对乌克兰能源及工业设施发动打击。俄方称上述货船载有军事物资。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-14T07:04:15.000Z",
+            "knownAt": "2026-12-14T07:09:21.485Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-c83a7dd7db81f439",
+            "type": "event",
+            "label": "Comex Gold Futures&#x2019; Bullish Momentum Yet to Pick Up, Chart Shows",
+            "summary": "Spot gold was lower. Comex gold futures&#x2019; bullish momentum was yet to pick up, RHB Retail said, adding that if the commodity remained above the 20-day simple moving average, it could attempt a retest of resistance at $3,875.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-14T07:03:00.000Z",
+            "knownAt": "2026-12-14T07:09:21.485Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "a6842f5da334561b",
+          "P-RETURN20": "7d8f3f751d1d33b1",
+          "F-cny": "05d12c2faac6e4e1",
+          "F-usd": "aeec95e8a174e7d4",
+          "F-realRates": "11d710d0ce23e144",
+          "F-risk": "9d46201195d571df",
+          "F-nominal2y": "6bc02a965303ba94",
+          "F-yieldCurve": "f0e5e7da1ad10d28",
+          "F-oil": "bd7991841678c962",
+          "F-positioning": "990550b4f544c9b2",
+          "F-inflation": "d425a03353bb95e3",
+          "F-sofr": "7c8fb4b5847eb36b",
+          "N-be8363297325e74f": "d087fd6c4ab46f92",
+          "N-57291ca618f0ac1a": "298da512976f92e0",
+          "N-60355574ff39b220": "b96bc48870db10e6",
+          "N-b52a725aeb0ba6c4": "3c68a23a4ffaa6c2",
+          "N-c83a7dd7db81f439": "348ae0c0553b581a"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "8d1bc43cb5856d7c7077d54e107acf35fd66aee230818e54e7c23548871acdca",
