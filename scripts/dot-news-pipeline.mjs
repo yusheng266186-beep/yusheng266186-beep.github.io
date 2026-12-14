@@ -34,6 +34,33 @@ export function dispatchSignal(key,sha,runId) {
  if(!ident.test(key)||!shaRE.test(sha)||!/^\d{1,20}$/.test(runId))throw Error('DOT_INVALID_SIGNAL');
  return 'AURUM_DOT_NEWS_V1 '+key+' '+sha+' '+runId;
 }
+// A key identifies the news evidence, not a particular generation of the queue job.
+export async function unsignaledDotJobs(jobs,comments,sent,{issueUrl,readQueue,now=Date.now()}){
+ const pending=[], snapshots=new Map();
+ for(const job of jobs){
+  const asOf=Date.parse(job?.input?.asOf),instance=digest(job);
+  if(!ident.test(job?.key)||!Number.isFinite(asOf)||asOf>now||sent.has(instance))continue;
+  let covered=false;
+  for(const c of comments){
+   if(c?.user?.id!==41898282||c.user.login!=='github-actions[bot]'||c.user.type!=='Bot'||c.issue_url!==issueUrl||c.created_at!==c.updated_at)continue;
+   const timestamp=c.created_at;
+   if(typeof timestamp!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(timestamp))continue;
+   const when=Date.parse(timestamp);
+   // GitHub truncates comment times to seconds. A same-second marker needs the
+   // exact same snapshot proof as any other marker, never a time-only match.
+   if(!Number.isFinite(when)||when<Math.floor(asOf/1000)*1000||when>now)continue;
+   const m=/^AURUM_DOT_NEWS_V1 ([a-f0-9]{64}) ([a-f0-9]{40}) (\d{1,20})$/.exec(c.body);
+   if(!m||m[0]!==c.body||m[1]!==job.key)continue;
+   const sha=m[2];
+   if(!snapshots.has(sha))snapshots.set(sha,await readQueue(sha));
+   const queue=snapshots.get(sha);
+   const hits=queue?.schema===schema&&Array.isArray(queue.jobs)?queue.jobs.filter(w=>w?.key===job.key):[];
+   if(hits.length===1&&digest(hits[0])===instance){sent.add(instance);covered=true;break;}
+  }
+  if(!covered)pending.push(job);
+ }
+ return pending;
+}
 export function accept(desk,work,receipt,now=Date.now()) {
  if(!ident.test(work.key)||receipt?.schema!==schema||receipt?.key!==work.key||!shaRE.test(receipt.sourceSha)||receipt?.provider!==model||receipt.workDigest!==digest(work))throw Error('DOT_INVALID_RECEIPT');
  if(!isFresh(desk,work))throw Error('DOT_EVIDENCE_DRIFT');

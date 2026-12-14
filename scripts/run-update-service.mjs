@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {runUpdateWindow,dataPaths} from './update-service.mjs';
 import {actionsApi,dispatchWorkflow} from './actions-api.mjs';
-import {dispatchSignal} from './dot-news-pipeline.mjs';
+import {dispatchSignal,digest as dotJobDigest,unsignaledDotJobs} from './dot-news-pipeline.mjs';
 import {readLiveRoute} from './live-model-route.mjs';
 import {buildHealth} from './pipeline-utils.mjs';
 if(process.env.GITHUB_ACTIONS!=='true')throw Error('Service only runs in its disposable GitHub Actions checkout');
@@ -87,14 +87,23 @@ const results=await runUpdateWindow({rounds,maxRounds:bulk?30:8,continueService:
   if(dotEnabled&&/^\d{1,7}$/.test(channel||'')){
    try{
     const q=await json('data/dot-news-queue.json'),sourceSha=await git('rev-parse','HEAD');
-    const rows=await actionsApi('issues/'+channel+'/comments?per_page=100&sort=created&direction=desc');
-    for(const c of rows)if(c.user?.id===41898282&&c.user?.login==='github-actions[bot]'){
-     const m=/^AURUM_DOT_NEWS_V1 ([a-f0-9]{64}) /.exec(c.body||'');if(m)sent.add(m[1]);
-    }
-    for(const w of (q.jobs||[]).filter(w=>!sent.has(w.key)).slice(0,2)){
-     const body=dispatchSignal(w.key,sourceSha,String(process.env.GITHUB_RUN_ID||''));
-     await actionsApi('issues/'+channel+'/comments',{method:'POST',body:{body}});
-     sent.add(w.key);
+    const jobs=q.schema===1&&Array.isArray(q.jobs)?q.jobs:[];
+    if(jobs.length){
+     // Recent current-generation markers only; the API orders issue comments
+     // by creation, so an unbounded first page need not contain recent ones.
+     const since=new Date(Date.now()-3*60*60*1000).toISOString();
+     const rows=await actionsApi('issues/'+channel+'/comments?per_page=100&since='+encodeURIComponent(since));
+     const issueUrl='https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY+'/issues/'+channel;
+     const pending=await unsignaledDotJobs(jobs,rows,sent,{issueUrl,readQueue:async sha=>{
+      const file=await actionsApi('contents/data/dot-news-queue.json?ref='+sha);
+      if(file.type!=='file'||file.encoding!=='base64')throw Error('Invalid Dot queue snapshot');
+      return JSON.parse(Buffer.from(file.content,'base64').toString('utf8'));
+     }});
+     for(const w of pending.slice(0,2)){
+      const body=dispatchSignal(w.key,sourceSha,String(process.env.GITHUB_RUN_ID||''));
+      await actionsApi('issues/'+channel+'/comments',{method:'POST',body:{body}});
+      sent.add(dotJobDigest(w));
+     }
     }
    }catch{console.warn('::warning::Dot signal not submitted; next collection round will retry.');}
   }
