@@ -68,11 +68,14 @@ export function accept(desk,work,receipt,now=Date.now()) {
  if(!Array.isArray(receipt.output?.newsReviews))throw Error('DOT_INVALID_RECEIPT');
  const claimed=receipt.output.newsReviews.map(x=>x?.id).sort();
  if(JSON.stringify(claimed)!==JSON.stringify(work.ids))throw Error('DOT_INCOMPLETE_RECEIPT');
- const result=validateResearch(receipt.output,work.input,desk,now,model);
+ const current=new Map(desk.facts.map(row=>[row.id,row]));
+ // Optional snapshot factors can expire while the job is queued. Never substitute
+ // current data for pinned evidence; the validator rejects any row citing a removed ID.
+ const evidence=work.input.evidence.filter(row=>row.type==='event'||current.has(row.id));
+ const result=validateResearch(receipt.output,{...work.input,evidence},desk,now,model);
  if(Object.keys(result.reviews).sort().join('|')!==work.ids.join('|')||
     Object.values(result.reviews).some(r=>!r.factor))throw Error('DOT_INCOMPLETE_RECEIPT');
  // Validate all referenced fields against the snapshot and current fact fingerprints.
- const current=new Map(desk.facts.map(row=>[row.id,row]));
  const byId=new Map(work.input.evidence.map(row=>[row.id,row]));
  const refsMatch=id=>{
   const row=current.get(id),old=byId.get(id);
