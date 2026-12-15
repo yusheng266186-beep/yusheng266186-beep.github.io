@@ -39,3 +39,27 @@ test('Dot pending count ignores body-only updates, but counts revisions and unre
  assert.equal(inFlight.backlog,1);
  assert.deepEqual(inFlight.workIds,[]);
 });
+
+test('missing optional snapshot evidence does not block an event-only Dot review',()=>{
+ const current={...desk,facts:desk.facts.filter(f=>f.id!==p.id)};
+ const output={...out,questions:[{text:'是否有其他来源核实这条报道？',evidenceIds:[e.id]}]};
+ const result=accept(current,w,{...receipt,output});
+ assert.ok(result.reviews[e.id]);
+ assert.equal(result.narration.provider,'dot');
+ assert.deepEqual(Object.keys(result.narration.basis),[e.id]);
+});
+
+test('missing evidence actually cited by a Dot review cannot be published',()=>{
+ const current={...desk,facts:desk.facts.filter(f=>f.id!==p.id)};
+ assert.throws(()=>accept(current,w,receipt),{message:'MODEL_INSUFFICIENT_GROUNDED_ITEMS'});
+});
+
+test('a mixed reference loses the whole item, not just its expired evidence ID',()=>{
+ const current={...desk,facts:desk.facts.filter(f=>f.id!==p.id)};
+ const valid={text:'是否有其他来源核实这条报道？',evidenceIds:[e.id]};
+ const invalid={text:'是否应当结合这项背景再核对？',evidenceIds:[e.id,p.id]};
+ const output={...out,questions:[invalid,valid]};
+ const result=accept(current,w,{...receipt,output});
+ assert.deepEqual(result.narration.questions,[valid]);
+ assert.ok(result.narration.warnings.length);
+});
