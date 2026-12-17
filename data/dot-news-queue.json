@@ -1,202 +1,7 @@
 {
   "schema": 1,
-  "jobs": [
-    {
-      "schema": 1,
-      "key": "494653ddec9d263e60075d719347b3f0aac342d79ec72e9d6f4f0ce530b832e8",
-      "ids": [
-        "N-82100150f5bfe1b8",
-        "N-ef1c1038c2587d62"
-      ],
-      "fingerprints": {
-        "N-82100150f5bfe1b8": "d4ba199ac6e5f03a",
-        "N-ef1c1038c2587d62": "8e50fba917aaeb1d"
-      },
-      "input": {
-        "asOf": "2026-12-17T22:39:09.562Z",
-        "anchor": "2026-12-17",
-        "inputKey": "39e94deac7ab2968",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-17T15:30:00+08:00",
-            "knownAt": "2026-12-17T20:11:37.938Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-17T15:30:00+08:00",
-            "knownAt": "2026-12-17T20:11:37.938Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-17T00:00:00Z",
-            "knownAt": "2026-12-17T15:00:53.374Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-17T00:00:00Z",
-            "knownAt": "2026-12-17T15:00:53.374Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-17T00:00:00Z",
-            "knownAt": "2026-12-17T20:52:23.891Z",
-            "observedChange": "实际收益率下降"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-17T02:16:47.397Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-17T00:00:00Z",
-            "knownAt": "2026-12-17T20:52:23.891Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-17T00:00:00Z",
-            "knownAt": "2026-12-17T20:52:23.891Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-oil",
-            "type": "factor",
-            "factorId": "oil",
-            "label": "WTI 原油",
-            "source": "oil",
-            "publishedAt": "2026-12-15T00:00:00Z",
-            "knownAt": "2026-12-16T20:46:07.117Z",
-            "observedChange": "原油价格下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-14T00:00:00Z",
-            "knownAt": "2026-12-16T20:30:13.877Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-17T00:00:00Z",
-            "knownAt": "2026-12-17T20:52:23.891Z",
-            "observedChange": "10 年盈亏平衡通胀近似下降"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-11T00:00:00Z",
-            "knownAt": "2026-12-14T21:24:48.365Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-17T13:03:19.306Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-ef1c1038c2587d62",
-            "type": "event",
-            "label": "原油：布伦特涨4% 中东航运再遭袭击且金融市场整体走强",
-            "summary": "原油上涨，金融市场整体情绪偏乐观，中东航运再遭袭击，威胁到该地区迄今仍保持坚挺的能源外运量。 随着科技股反弹带动股市走强，布伦特原油上涨4%...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-17T22:34:27.000Z",
-            "knownAt": "2026-12-17T22:39:07.821Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-82100150f5bfe1b8",
-            "type": "event",
-            "label": "12月18日隔夜要闻：三大股指大涨 布油涨4% 特朗普对美联储感到失望 Meta公布AI路线图 欧央行考虑进一步加息",
-            "summary": "市场 12月18日收盘：三大指数年内收益转正 纳指大涨4.1% 英伟达涨超11% 12月18日美股成交前20：英伟达收涨11.75% 成交额518.09亿美元 12月18日热门中概股涨跌不一...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-17T22:30:56.000Z",
-            "knownAt": "2026-12-17T22:39:07.821Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "83e202ffcd3a39c1",
-          "P-RETURN20": "913559f53ebac31f",
-          "F-cny": "a3b3bd69edd1da0d",
-          "F-usd": "c59a6935f4c70003",
-          "F-realRates": "2cf2a774619eca46",
-          "F-risk": "cfe7cdf02a1f7fbe",
-          "F-nominal2y": "0d4b1da7157f3f43",
-          "F-yieldCurve": "57be52acd9c876dc",
-          "F-oil": "054b93a12f28a163",
-          "F-positioning": "458cf3fdf3594719",
-          "F-inflation": "e462fba68db8a352",
-          "F-broadUsd": "88b8d69241f86308",
-          "F-sofr": "5a9ef7ea02b4c286",
-          "N-ef1c1038c2587d62": "8e50fba917aaeb1d",
-          "N-82100150f5bfe1b8": "d4ba199ac6e5f03a"
-        }
-      }
-    }
-  ],
+  "jobs": [],
   "accepted": [
-    {
-      "key": "d81d9af653e3c17e0fea03c3378e395ce593908123774605949d4f9460f82225",
-      "mode": "production",
-      "accepted": 2,
-      "narration": true,
-      "at": "2026-12-17T10:40:55.272Z",
-      "sourceSha": "7c5c674afc2143288fb765cdc20f516709a3f206"
-    },
     {
       "key": "e8492777e1828244f3a215dd7892e6b39cc9212513b4f2413467fcdf6ceccef6",
       "mode": "production",
@@ -572,6 +377,14 @@
       "narration": true,
       "at": "2026-12-17T21:28:02.143Z",
       "sourceSha": "af35a409382f27e66f0c5e6b47604e77efb4255d"
+    },
+    {
+      "key": "494653ddec9d263e60075d719347b3f0aac342d79ec72e9d6f4f0ce530b832e8",
+      "mode": "production",
+      "accepted": 2,
+      "narration": true,
+      "at": "2026-12-17T22:44:56.981Z",
+      "sourceSha": "8c8b8f8f5670fe1aaefdbd89c9e6b63182d7e070"
     }
   ]
 }
