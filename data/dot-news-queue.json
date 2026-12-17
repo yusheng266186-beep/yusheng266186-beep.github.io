@@ -1,6 +1,193 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "4e22daa91a5a5e58b1ba57dc65dc689f44571a8afaf6e9464aeff2eb728fa8c4",
+      "ids": [
+        "N-8b6d76971f9d2b0f",
+        "N-dd29a77b11d0c377"
+      ],
+      "fingerprints": {
+        "N-8b6d76971f9d2b0f": "1747e76184526ebb",
+        "N-dd29a77b11d0c377": "91d63defdc2342df"
+      },
+      "input": {
+        "asOf": "2026-12-17T06:16:09.761Z",
+        "anchor": "2026-12-16",
+        "inputKey": "cfb06e59acf34f5f",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-16T15:30:00+08:00",
+            "knownAt": "2026-12-17T02:11:47.422Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-16T15:30:00+08:00",
+            "knownAt": "2026-12-17T02:11:47.422Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T14:59:25.742Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T14:59:25.742Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "实际收益率下降"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-17T02:16:47.397Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "美国 2 年名义收益率下降"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-15T00:00:00Z",
+            "knownAt": "2026-12-16T20:46:07.117Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-14T00:00:00Z",
+            "knownAt": "2026-12-16T20:30:13.877Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-14T21:24:48.365Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-15T00:00:00Z",
+            "knownAt": "2026-12-16T13:02:32.499Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-dd29a77b11d0c377",
+            "type": "event",
+            "label": "快讯：现货白银日内涨超2%，现报43.23美元/盎司。",
+            "summary": "北京时间12月17日下午，现货白银日内涨超2%，现报43.23美元/盎司。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-17T06:14:57.000Z",
+            "knownAt": "2026-12-17T06:16:08.196Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-8b6d76971f9d2b0f",
+            "type": "event",
+            "label": "园城黄金（600766）索赔案再收到胜诉判决，凌云B股索赔案已有胜诉继续推进",
+            "summary": "2026年12月14日，上海久诚律师事务所股票索赔律师许峰律师代理的园城黄金（600766）投资者索赔案再收到青岛市中级人民法院的判决，投资者获得胜诉。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-17T06:12:06.000Z",
+            "knownAt": "2026-12-17T06:16:08.196Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "8acdb49d4f72102d",
+          "P-RETURN20": "e1ca42cd32e5af11",
+          "F-cny": "7cb742f7cc5c9cc3",
+          "F-usd": "01a4eac81eb5c2f2",
+          "F-realRates": "72c2b805b87a1d91",
+          "F-risk": "cfe7cdf02a1f7fbe",
+          "F-nominal2y": "4adad7d4fbbc46da",
+          "F-yieldCurve": "f88048f0a2ea10a2",
+          "F-oil": "054b93a12f28a163",
+          "F-positioning": "458cf3fdf3594719",
+          "F-inflation": "769257203e582a6e",
+          "F-broadUsd": "88b8d69241f86308",
+          "F-sofr": "0f73b305d65fc62d",
+          "N-dd29a77b11d0c377": "91d63defdc2342df",
+          "N-8b6d76971f9d2b0f": "1747e76184526ebb"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "079730350e137aeb77774aca4b52adfb5e30fb65342f0b77ba0a09cbba4cd966",
