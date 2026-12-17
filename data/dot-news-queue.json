@@ -1,6 +1,207 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "4653e7243b875e0926d897c561ce72021cf50ea244f7f0eb7c2e97e066043fe2",
+      "ids": [
+        "N-5bc72157016ba4a7",
+        "N-db0a64190bdeaa0f",
+        "N-e12ee9bf63e6fcff"
+      ],
+      "fingerprints": {
+        "N-5bc72157016ba4a7": "b4c65a6828d81770",
+        "N-db0a64190bdeaa0f": "90a0ff2272a34436",
+        "N-e12ee9bf63e6fcff": "723135713a0d12eb"
+      },
+      "input": {
+        "asOf": "2026-12-17T16:01:47.238Z",
+        "anchor": "2026-12-17",
+        "inputKey": "9011408337ac7f83",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-17T15:30:00+08:00",
+            "knownAt": "2026-12-17T08:07:54.363Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-17T15:30:00+08:00",
+            "knownAt": "2026-12-17T08:07:54.363Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-17T00:00:00Z",
+            "knownAt": "2026-12-17T15:00:53.374Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-17T00:00:00Z",
+            "knownAt": "2026-12-17T15:00:53.374Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "实际收益率下降"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-17T02:16:47.397Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "美国 2 年名义收益率下降"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-15T00:00:00Z",
+            "knownAt": "2026-12-16T20:46:07.117Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-14T00:00:00Z",
+            "knownAt": "2026-12-16T20:30:13.877Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-14T21:24:48.365Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-17T13:03:19.306Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-db0a64190bdeaa0f",
+            "type": "event",
+            "label": "欧洲央行官员考虑明年进一步加息 以应对顽固通胀",
+            "summary": "据知情人士透露，欧洲央行官员对进一步收紧货币政策持开放态度，此前最新预测显示伊朗战争对通胀的影响将持续存在。 因涉及非公开讨论而要求匿名的知情人士表示...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-17T16:00:49.000Z",
+            "knownAt": "2026-12-17T16:01:45.667Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-e12ee9bf63e6fcff",
+            "type": "event",
+            "label": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+            "summary": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+            "source": "Federal Reserve",
+            "publishedAt": "2026-12-17T16:00:00.000Z",
+            "knownAt": "2026-12-17T16:01:45.667Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-5bc72157016ba4a7",
+            "type": "event",
+            "label": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+            "summary": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+            "source": "Federal Reserve",
+            "publishedAt": "2026-12-17T16:00:00.000Z",
+            "knownAt": "2026-12-17T16:01:45.667Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "43320035840eaab5",
+          "P-RETURN20": "f19766b3ac7abd33",
+          "F-cny": "a3b3bd69edd1da0d",
+          "F-usd": "c59a6935f4c70003",
+          "F-realRates": "72c2b805b87a1d91",
+          "F-risk": "cfe7cdf02a1f7fbe",
+          "F-nominal2y": "4adad7d4fbbc46da",
+          "F-yieldCurve": "f88048f0a2ea10a2",
+          "F-oil": "054b93a12f28a163",
+          "F-positioning": "458cf3fdf3594719",
+          "F-inflation": "769257203e582a6e",
+          "F-broadUsd": "88b8d69241f86308",
+          "F-sofr": "5a9ef7ea02b4c286",
+          "N-db0a64190bdeaa0f": "90a0ff2272a34436",
+          "N-e12ee9bf63e6fcff": "723135713a0d12eb",
+          "N-5bc72157016ba4a7": "b4c65a6828d81770"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "3fd83e5261e8e4a0927aad8e5c655b180e7d967438b34b4cdead8768266e4f55",
