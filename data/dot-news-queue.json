@@ -1,6 +1,207 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "773f3dfee5dca1aeccfbc3368c94900f5ba27296615d2be49e930319fe420924",
+      "ids": [
+        "N-55e286697519ca03",
+        "N-5812fb37520d43cd",
+        "N-830780cd4ade4bb7"
+      ],
+      "fingerprints": {
+        "N-55e286697519ca03": "a29645c7d5edb10d",
+        "N-5812fb37520d43cd": "5b5ef52fc8d695d7",
+        "N-830780cd4ade4bb7": "2683384cb61ed450"
+      },
+      "input": {
+        "asOf": "2026-12-17T09:50:12.860Z",
+        "anchor": "2026-12-17",
+        "inputKey": "20a5445100ede01b",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-17T15:30:00+08:00",
+            "knownAt": "2026-12-17T08:07:54.363Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-17T15:30:00+08:00",
+            "knownAt": "2026-12-17T08:07:54.363Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T14:59:25.742Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T14:59:25.742Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "实际收益率下降"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-17T02:16:47.397Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "美国 2 年名义收益率下降"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-15T00:00:00Z",
+            "knownAt": "2026-12-16T20:46:07.117Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-14T00:00:00Z",
+            "knownAt": "2026-12-16T20:30:13.877Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-14T21:24:48.365Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-15T00:00:00Z",
+            "knownAt": "2026-12-16T13:02:32.499Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-5812fb37520d43cd",
+            "type": "event",
+            "label": "Treasury, European Bond Yields Rise Ahead of BOE, ECB Rate Decisions",
+            "summary": "U.S. Treasury and European government bond yields rose on Thursday as improved equity sentiment damped demand for safe havens.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-17T09:46:00.000Z",
+            "knownAt": "2026-12-17T09:50:11.234Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-55e286697519ca03",
+            "type": "event",
+            "label": "Oil Prices to Trend Lower as Supplies Grow",
+            "summary": "Oil prices were expected to trend lower as supplies grew and the risk premium deflated, Julius Baer said.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-17T09:45:00.000Z",
+            "knownAt": "2026-12-17T09:50:11.234Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-830780cd4ade4bb7",
+            "type": "event",
+            "label": "挪威央行维持基准利率在4.5%不变，小幅上调利率路径并释放潜在加息信号",
+            "summary": "当地时间12月17日，挪威央行（Norges Bank）宣布将关键政策利率维持在4.5%不变，符合市场普遍预期。这是该行继9月加息至4.5%后，连续第二次在议息会议上按兵不动。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-17T09:35:20.000Z",
+            "knownAt": "2026-12-17T09:50:11.234Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "83e202ffcd3a39c1",
+          "P-RETURN20": "913559f53ebac31f",
+          "F-cny": "7cb742f7cc5c9cc3",
+          "F-usd": "01a4eac81eb5c2f2",
+          "F-realRates": "72c2b805b87a1d91",
+          "F-risk": "cfe7cdf02a1f7fbe",
+          "F-nominal2y": "4adad7d4fbbc46da",
+          "F-yieldCurve": "f88048f0a2ea10a2",
+          "F-oil": "054b93a12f28a163",
+          "F-positioning": "458cf3fdf3594719",
+          "F-inflation": "769257203e582a6e",
+          "F-broadUsd": "88b8d69241f86308",
+          "F-sofr": "0f73b305d65fc62d",
+          "N-5812fb37520d43cd": "5b5ef52fc8d695d7",
+          "N-55e286697519ca03": "a29645c7d5edb10d",
+          "N-830780cd4ade4bb7": "2683384cb61ed450"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "4d5231c8a804b21492434bca7879d842a92600f67ba054de2b9e8d3f539b7e8b",
