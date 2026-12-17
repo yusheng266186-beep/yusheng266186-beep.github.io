@@ -1,6 +1,179 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "3de3f560fa5f905a8593f12a32e06079dc9959aea13accd2283b1d434461c92d",
+      "ids": [
+        "N-3584629dfdcdd417"
+      ],
+      "fingerprints": {
+        "N-3584629dfdcdd417": "cea3796399975719"
+      },
+      "input": {
+        "asOf": "2026-12-17T03:18:23.993Z",
+        "anchor": "2026-12-16",
+        "inputKey": "7e1d1341be71ec3d",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-16T15:30:00+08:00",
+            "knownAt": "2026-12-17T02:11:47.422Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-16T15:30:00+08:00",
+            "knownAt": "2026-12-17T02:11:47.422Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T14:59:25.742Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T14:59:25.742Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "实际收益率下降"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-17T02:16:47.397Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "美国 2 年名义收益率下降"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-15T00:00:00Z",
+            "knownAt": "2026-12-16T20:46:07.117Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-14T00:00:00Z",
+            "knownAt": "2026-12-16T20:30:13.877Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-14T21:24:48.365Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-15T00:00:00Z",
+            "knownAt": "2026-12-16T13:02:32.499Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-3584629dfdcdd417",
+            "type": "event",
+            "label": "黄金承压下探两周低点，美联储集体鹰派表态施压金价",
+            "summary": "文章来源：汇通财经 周四亚洲交易时段，XAU/USD 卖压释放，价格下行触及两周低点3665美元附近，随后小幅反弹。无息黄金持续承受来自美联储加息预期的压力...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-17T02:22:00.000Z",
+            "knownAt": "2026-12-17T03:18:12.936Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "8acdb49d4f72102d",
+          "P-RETURN20": "e1ca42cd32e5af11",
+          "F-cny": "7cb742f7cc5c9cc3",
+          "F-usd": "01a4eac81eb5c2f2",
+          "F-realRates": "72c2b805b87a1d91",
+          "F-risk": "cfe7cdf02a1f7fbe",
+          "F-nominal2y": "4adad7d4fbbc46da",
+          "F-yieldCurve": "f88048f0a2ea10a2",
+          "F-oil": "054b93a12f28a163",
+          "F-positioning": "458cf3fdf3594719",
+          "F-inflation": "769257203e582a6e",
+          "F-broadUsd": "88b8d69241f86308",
+          "F-sofr": "0f73b305d65fc62d",
+          "N-3584629dfdcdd417": "cea3796399975719"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "46b023763b089f1c0a358985c40a97e9d3b934539601426c4c8d747a98298893",
