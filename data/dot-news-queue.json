@@ -1,6 +1,207 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "896412ce4997841bd33a1b5d79af6c6bd2cd1514762e40fd34342788ab75de41",
+      "ids": [
+        "N-8292982cdf8c0300",
+        "N-8d238970868b15c8",
+        "N-9a7a103b61cb7c99"
+      ],
+      "fingerprints": {
+        "N-8292982cdf8c0300": "49c7c32adb1ed920",
+        "N-8d238970868b15c8": "4e0bef175e9de32f",
+        "N-9a7a103b61cb7c99": "96308c1128682cd5"
+      },
+      "input": {
+        "asOf": "2026-12-17T03:03:22.041Z",
+        "anchor": "2026-12-16",
+        "inputKey": "5cf5d4733286a2af",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-16T15:30:00+08:00",
+            "knownAt": "2026-12-17T02:11:47.422Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-16T15:30:00+08:00",
+            "knownAt": "2026-12-17T02:11:47.422Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T14:59:25.742Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T14:59:25.742Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "实际收益率下降"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-17T02:16:47.397Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "美国 2 年名义收益率下降"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-15T00:00:00Z",
+            "knownAt": "2026-12-16T20:46:07.117Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-14T00:00:00Z",
+            "knownAt": "2026-12-16T20:30:13.877Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-16T20:56:07.762Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-14T21:24:48.365Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-15T00:00:00Z",
+            "knownAt": "2026-12-16T13:02:32.499Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-8292982cdf8c0300",
+            "type": "event",
+            "label": "美联储紧缩预期推高美元至21个月高位，日元跌破162关口，全球聚焦欧英央行决议",
+            "summary": "受市场持续押注美联储将在2027年继续采取紧缩货币政策的影响，国际汇市正经历新一轮剧烈波动。在隔夜交易时段，衡量美元对六种主要货币的美元指数强势攀升至106.65附近...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-17T03:00:29.000Z",
+            "knownAt": "2026-12-17T03:03:13.186Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-8d238970868b15c8",
+            "type": "event",
+            "label": "快讯：原油系期货主力合约涨幅持续扩大",
+            "summary": "原油系期货主力合约涨幅持续扩大，SC原油上涨7.28%，现报573.6元/桶。低硫燃料油（LU）上涨5.23%，现报4608元/吨。燃油上涨5.96%，现报3718元/吨。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-17T02:51:13.000Z",
+            "knownAt": "2026-12-17T03:03:13.186Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-9a7a103b61cb7c99",
+            "type": "event",
+            "label": "阿根廷10亿美元黄金运伦敦惹众怒：民众要求“还回来”！",
+            "summary": "文章来源：金十数据 阿根廷总统哈维尔·米莱（Javier Milei）正面临一场意外的政治风波：两年前运往伦敦、价值约10亿美元的黄金，成为国内舆论和反对派攻击政府的新焦点。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-17T02:14:17.000Z",
+            "knownAt": "2026-12-17T03:03:13.186Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "8acdb49d4f72102d",
+          "P-RETURN20": "e1ca42cd32e5af11",
+          "F-cny": "7cb742f7cc5c9cc3",
+          "F-usd": "01a4eac81eb5c2f2",
+          "F-realRates": "72c2b805b87a1d91",
+          "F-risk": "cfe7cdf02a1f7fbe",
+          "F-nominal2y": "4adad7d4fbbc46da",
+          "F-yieldCurve": "f88048f0a2ea10a2",
+          "F-oil": "054b93a12f28a163",
+          "F-positioning": "458cf3fdf3594719",
+          "F-inflation": "769257203e582a6e",
+          "F-broadUsd": "88b8d69241f86308",
+          "F-sofr": "0f73b305d65fc62d",
+          "N-8292982cdf8c0300": "49c7c32adb1ed920",
+          "N-8d238970868b15c8": "4e0bef175e9de32f",
+          "N-9a7a103b61cb7c99": "96308c1128682cd5"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "bdf2712976fcdc610347787dfa170727a0a1b71ab3f86e26bc88a1c4d7e7fb03",
