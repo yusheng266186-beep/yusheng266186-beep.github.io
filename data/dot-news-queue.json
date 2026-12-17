@@ -1,202 +1,7 @@
 {
   "schema": 1,
-  "jobs": [
-    {
-      "schema": 1,
-      "key": "a37b91aef795dc8d97f62c6140e16bff6f7481bb74b2cfc2b275bc758c029081",
-      "ids": [
-        "N-38311b463ac9043e",
-        "N-eb647464a58bcbe4"
-      ],
-      "fingerprints": {
-        "N-38311b463ac9043e": "d2692d4a88500a02",
-        "N-eb647464a58bcbe4": "72798bfec964482a"
-      },
-      "input": {
-        "asOf": "2026-12-17T13:29:01.116Z",
-        "anchor": "2026-12-17",
-        "inputKey": "c176d7df560b0fed",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-17T15:30:00+08:00",
-            "knownAt": "2026-12-17T08:07:54.363Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-17T15:30:00+08:00",
-            "knownAt": "2026-12-17T08:07:54.363Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-16T14:59:25.742Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-16T14:59:25.742Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-16T20:56:07.762Z",
-            "observedChange": "实际收益率下降"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-17T02:16:47.397Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-16T20:56:07.762Z",
-            "observedChange": "美国 2 年名义收益率下降"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-16T20:56:07.762Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-oil",
-            "type": "factor",
-            "factorId": "oil",
-            "label": "WTI 原油",
-            "source": "oil",
-            "publishedAt": "2026-12-15T00:00:00Z",
-            "knownAt": "2026-12-16T20:46:07.117Z",
-            "observedChange": "原油价格下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-14T00:00:00Z",
-            "knownAt": "2026-12-16T20:30:13.877Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-16T20:56:07.762Z",
-            "observedChange": "10 年盈亏平衡通胀近似下降"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-11T00:00:00Z",
-            "knownAt": "2026-12-14T21:24:48.365Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-17T13:03:19.306Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-38311b463ac9043e",
-            "type": "event",
-            "label": "European Central Bank follows Fed with interest rate hike",
-            "summary": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
-            "source": "CNBC Top News",
-            "publishedAt": "2026-12-17T13:27:49.000Z",
-            "knownAt": "2026-12-17T13:28:57.985Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-eb647464a58bcbe4",
-            "type": "event",
-            "label": "Monetary policy decisions",
-            "summary": "Fixed-term employee Short-term employee Trainee Cost-free secondee FAQs Search Menu ANYTIME PAST MONTH PAST YEAR Search Options Image Preview Sort by ANYTIME PAST MONTH PAST YEAR Suggestions Search Results --> Home Media Explainers Research & Publications Statistics Monetary Policy The &euro;uro Payments & Markets Careers Suggestions Sort by Relevance Date PRESS RELEASE Monetary policy decisions 17 December 2026 The ",
-            "source": "European Central Bank",
-            "publishedAt": "2026-12-17T13:15:00.000Z",
-            "knownAt": "2026-12-17T13:18:57.462Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "83e202ffcd3a39c1",
-          "P-RETURN20": "913559f53ebac31f",
-          "F-cny": "7cb742f7cc5c9cc3",
-          "F-usd": "01a4eac81eb5c2f2",
-          "F-realRates": "72c2b805b87a1d91",
-          "F-risk": "cfe7cdf02a1f7fbe",
-          "F-nominal2y": "4adad7d4fbbc46da",
-          "F-yieldCurve": "f88048f0a2ea10a2",
-          "F-oil": "054b93a12f28a163",
-          "F-positioning": "458cf3fdf3594719",
-          "F-inflation": "769257203e582a6e",
-          "F-broadUsd": "88b8d69241f86308",
-          "F-sofr": "5a9ef7ea02b4c286",
-          "N-38311b463ac9043e": "d2692d4a88500a02",
-          "N-eb647464a58bcbe4": "72798bfec964482a"
-        }
-      }
-    }
-  ],
+  "jobs": [],
   "accepted": [
-    {
-      "key": "54250878acec172056305ca0c326140bd1e60fb5a3bf21cd2a37763c01a4857e",
-      "mode": "production",
-      "accepted": 1,
-      "narration": true,
-      "at": "2026-12-17T01:05:45.704Z",
-      "sourceSha": "36f8d46012e874548db3dd12db3f52bd483b79e9"
-    },
     {
       "key": "700c7a110fa7fce553d7a7d92ec7d18908286a05f7001e112d8c886dca054fcc",
       "mode": "production",
@@ -572,6 +377,14 @@
       "narration": true,
       "at": "2026-12-17T13:29:01.116Z",
       "sourceSha": "9ad718e7d049c870ddca4de8724a19b76fbed844"
+    },
+    {
+      "key": "a37b91aef795dc8d97f62c6140e16bff6f7481bb74b2cfc2b275bc758c029081",
+      "mode": "production",
+      "accepted": 2,
+      "narration": true,
+      "at": "2026-12-17T13:34:03.546Z",
+      "sourceSha": "bd13df4ef8ef01095b94449841e4d116a854dee4"
     }
   ]
 }
