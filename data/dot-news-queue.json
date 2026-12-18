@@ -1,6 +1,179 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "46bdaa92f2e89bb438448a4bf5a35039ba7339c84fe65bc93080aeb68b326018",
+      "ids": [
+        "N-7d1482969f536e5a"
+      ],
+      "fingerprints": {
+        "N-7d1482969f536e5a": "eff2a8d7135c804d"
+      },
+      "input": {
+        "asOf": "2026-12-18T17:38:31.563Z",
+        "anchor": "2026-12-18",
+        "inputKey": "22e9ec67af8050a1",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-18T15:30:00+08:00",
+            "knownAt": "2026-12-18T09:07:30.494Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-18T15:30:00+08:00",
+            "knownAt": "2026-12-18T09:07:30.494Z",
+            "observedChange": "过去窗口的价格上升"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-18T00:00:00Z",
+            "knownAt": "2026-12-18T15:00:00.566Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-18T00:00:00Z",
+            "knownAt": "2026-12-18T15:00:00.566Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-17T00:00:00Z",
+            "knownAt": "2026-12-17T20:52:23.891Z",
+            "observedChange": "实际收益率下降"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-17T00:00:00Z",
+            "knownAt": "2026-12-18T02:34:49.653Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-17T00:00:00Z",
+            "knownAt": "2026-12-17T20:52:23.891Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-17T00:00:00Z",
+            "knownAt": "2026-12-17T20:52:23.891Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-15T00:00:00Z",
+            "knownAt": "2026-12-16T20:46:07.117Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-14T00:00:00Z",
+            "knownAt": "2026-12-16T20:30:13.877Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-17T00:00:00Z",
+            "knownAt": "2026-12-17T20:52:23.891Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-11T00:00:00Z",
+            "knownAt": "2026-12-14T21:24:48.365Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-17T00:00:00Z",
+            "knownAt": "2026-12-18T13:02:40.650Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-7d1482969f536e5a",
+            "type": "event",
+            "label": "美国国会预算办公室上调增长和通胀预期 料明年二季度利率升至4.5%",
+            "summary": "美国国会预算办公室（CBO）上调了经济增长预期，同时预计未来几年通胀率将高于此前预期，这也意味着利率将处于更高水平。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-18T17:35:47.000Z",
+            "knownAt": "2026-12-18T17:38:30.090Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "a8a5e646d055783e",
+          "P-RETURN20": "98867ed7aef49d69",
+          "F-cny": "51bdf44b9879251b",
+          "F-usd": "0946cd357837ab85",
+          "F-realRates": "2cf2a774619eca46",
+          "F-risk": "4cff38bade46864c",
+          "F-nominal2y": "0d4b1da7157f3f43",
+          "F-yieldCurve": "57be52acd9c876dc",
+          "F-oil": "054b93a12f28a163",
+          "F-positioning": "458cf3fdf3594719",
+          "F-inflation": "e462fba68db8a352",
+          "F-broadUsd": "88b8d69241f86308",
+          "F-sofr": "b585752f1f7e980f",
+          "N-7d1482969f536e5a": "eff2a8d7135c804d"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "f2bcc2f498cda278f060b60dd13dd4c09da715427f842561cc0bbb6f3b2a0cfe",
