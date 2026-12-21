@@ -1,177 +1,7 @@
 {
   "schema": 1,
-  "jobs": [
-    {
-      "schema": 1,
-      "key": "77824901e506ea0903565692a87c22bfb8227c8a108d5a106031c533c0b04b07",
-      "ids": [
-        "N-2dd0262ac035ac1e"
-      ],
-      "fingerprints": {
-        "N-2dd0262ac035ac1e": "035dbe0d6aee03a9"
-      },
-      "input": {
-        "asOf": "2026-12-21T01:23:23.417Z",
-        "anchor": "2026-12-18",
-        "inputKey": "2ed9e6ee54cb2ab4",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-12-18T15:30:00+08:00",
-            "knownAt": "2026-12-20T21:28:08.496Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-12-18T15:30:00+08:00",
-            "knownAt": "2026-12-20T21:28:08.496Z",
-            "observedChange": "过去窗口的价格上升"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-18T00:00:00Z",
-            "knownAt": "2026-12-18T15:00:00.566Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-18T00:00:00Z",
-            "knownAt": "2026-12-18T15:00:00.566Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-18T00:00:00Z",
-            "knownAt": "2026-12-18T20:52:57.784Z",
-            "observedChange": "实际收益率下降"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-18T00:00:00Z",
-            "knownAt": "2026-12-19T02:19:04.079Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-18T00:00:00Z",
-            "knownAt": "2026-12-18T20:52:57.784Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-18T00:00:00Z",
-            "knownAt": "2026-12-18T20:52:57.784Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-oil",
-            "type": "factor",
-            "factorId": "oil",
-            "label": "WTI 原油",
-            "source": "oil",
-            "publishedAt": "2026-12-15T00:00:00Z",
-            "knownAt": "2026-12-16T20:46:07.117Z",
-            "observedChange": "原油价格下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-18T20:32:19.065Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-18T00:00:00Z",
-            "knownAt": "2026-12-18T20:52:57.784Z",
-            "observedChange": "10 年盈亏平衡通胀近似下降"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-17T00:00:00Z",
-            "knownAt": "2026-12-18T13:02:40.650Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-2dd0262ac035ac1e",
-            "type": "event",
-            "label": "光大期货1221黄金点评：黄金聚焦通胀数据验证，警惕流动性扰动",
-            "summary": "上周伦敦金现货周跌近2%，沪金主力小幅收跌，内外盘同步偏弱。主导因素是美国就业、PPI数据显示通胀韧性，美元和美债收益率表现强劲；另外...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-21T01:22:56.000Z",
-            "knownAt": "2026-12-21T01:23:21.341Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "a8a5e646d055783e",
-          "P-RETURN20": "98867ed7aef49d69",
-          "F-cny": "51bdf44b9879251b",
-          "F-usd": "0946cd357837ab85",
-          "F-realRates": "4a15894f5fff4553",
-          "F-risk": "f0e1d28b7e480b35",
-          "F-nominal2y": "7375d74b58959669",
-          "F-yieldCurve": "1ab749252ed31f43",
-          "F-oil": "054b93a12f28a163",
-          "F-positioning": "838c3172bd0bbc36",
-          "F-inflation": "63e4191d35bd85fd",
-          "F-sofr": "b585752f1f7e980f",
-          "N-2dd0262ac035ac1e": "035dbe0d6aee03a9"
-        }
-      }
-    }
-  ],
+  "jobs": [],
   "accepted": [
-    {
-      "key": "f0730b3f1abf8360636409491551be971526a7e39552eefdf142635c0aaa17dd",
-      "mode": "production",
-      "accepted": 1,
-      "narration": true,
-      "at": "2026-12-18T14:55:03.093Z",
-      "sourceSha": "2096306950879018fd093112023a2e92747dbe0f"
-    },
     {
       "key": "d5a42bf5b2335b3342d304e537e408c8b7a13233400c84c1f9e44bc2d7c4d6a6",
       "mode": "production",
@@ -547,6 +377,14 @@
       "narration": true,
       "at": "2026-12-21T01:13:23.798Z",
       "sourceSha": "400bb3d86c7109ea3b6f6b09e3aa397ba9ea34b7"
+    },
+    {
+      "key": "77824901e506ea0903565692a87c22bfb8227c8a108d5a106031c533c0b04b07",
+      "mode": "production",
+      "accepted": 1,
+      "narration": true,
+      "at": "2026-12-21T01:28:32.949Z",
+      "sourceSha": "5b9af7e88a9b530079a3b74ac5ab0c318a5a39fc"
     }
   ]
 }
