@@ -3,181 +3,6 @@
   "jobs": [
     {
       "schema": 1,
-      "key": "b9ea4bb7314ad2d30616f90b374d86861478b210a4c6063b17d36cef90d6713d",
-      "ids": [
-        "N-7b989c8dd79dbad1",
-        "N-a56a1c1ef0c952d4"
-      ],
-      "fingerprints": {
-        "N-7b989c8dd79dbad1": "0bae5f85e9d9e3f3",
-        "N-a56a1c1ef0c952d4": "94bf71ca70a16166"
-      },
-      "input": {
-        "asOf": "2026-12-22T13:25:02.874Z",
-        "anchor": "2026-12-22",
-        "inputKey": "6282b47fbe0b35c7",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-22T15:30:00+08:00",
-            "knownAt": "2026-12-22T08:09:21.210Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-22T15:30:00+08:00",
-            "knownAt": "2026-12-22T08:09:21.210Z",
-            "observedChange": "过去窗口的价格上升"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-21T14:57:34.486Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-21T14:57:34.486Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-21T20:49:59.164Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-22T02:32:04.380Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-21T20:49:59.164Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-21T20:49:59.164Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-18T20:32:19.065Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-21T20:49:59.164Z",
-            "observedChange": "10 年盈亏平衡通胀近似下降"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-18T00:00:00Z",
-            "knownAt": "2026-12-21T21:20:41.842Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-22T12:59:53.600Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-a56a1c1ef0c952d4",
-            "type": "event",
-            "label": "美国众议院通过收紧AI出口管制法案，ASML股价下跌3%",
-            "summary": "核心要点美国周一推进一揽子先进 AI 芯片出口管制法案。荷兰芯片设备制造商 ASML 周二警告，该法案可能加剧芯片短缺，并加速中国自主替代设备的研发。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T09:17:02.000Z",
-            "knownAt": "2026-12-22T09:20:42.065Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-7b989c8dd79dbad1",
-            "type": "event",
-            "label": "日本央行一项通胀趋势指标触及三年来最高水平",
-            "summary": "日本央行一项衡量潜在通胀的指标显示，物价增速达到三年多来的最快水平，强化进一步加息的前景。上周，日本央行将借贷成本上调至三十年来最高水平。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T09:16:29.000Z",
-            "knownAt": "2026-12-22T09:20:42.065Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "b5c6e3f213d31d50",
-          "P-RETURN20": "15b17c2eb211b2d8",
-          "F-cny": "9e6835c297ea4f00",
-          "F-usd": "101cb9dd3a38cc91",
-          "F-realRates": "bd5cf281c0c1aefd",
-          "F-risk": "06c0e8fb24f9ff35",
-          "F-nominal2y": "3d4ffa65749027f3",
-          "F-yieldCurve": "0c6f8abfbc178507",
-          "F-positioning": "838c3172bd0bbc36",
-          "F-inflation": "2ed49417feedf493",
-          "F-broadUsd": "99e9e352eaa381fa",
-          "F-sofr": "abc04b8d8bc68051",
-          "N-a56a1c1ef0c952d4": "94bf71ca70a16166",
-          "N-7b989c8dd79dbad1": "0bae5f85e9d9e3f3"
-        }
-      }
-    },
-    {
-      "schema": 1,
       "key": "01db357ae1c93aa0babda8327a544504e0bd19f4784b7c693d529a3ae6883dd9",
       "ids": [
         "N-4da399c783b35fdf",
@@ -2238,6 +2063,181 @@
           "F-broadUsd": "99e9e352eaa381fa",
           "F-sofr": "abc04b8d8bc68051",
           "N-36dffe7c01c3e84c": "a93226adeab92df5"
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "key": "b9ea4bb7314ad2d30616f90b374d86861478b210a4c6063b17d36cef90d6713d",
+      "ids": [
+        "N-7b989c8dd79dbad1",
+        "N-a56a1c1ef0c952d4"
+      ],
+      "fingerprints": {
+        "N-7b989c8dd79dbad1": "0bae5f85e9d9e3f3",
+        "N-a56a1c1ef0c952d4": "94bf71ca70a16166"
+      },
+      "input": {
+        "asOf": "2026-12-22T15:28:06.708Z",
+        "anchor": "2026-12-22",
+        "inputKey": "f67c1d2e08d7c9e4",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-22T15:30:00+08:00",
+            "knownAt": "2026-12-22T14:11:28.030Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-22T15:30:00+08:00",
+            "knownAt": "2026-12-22T14:11:28.030Z",
+            "observedChange": "过去窗口的价格上升"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-22T14:57:18.582Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-22T14:57:18.582Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T20:49:59.164Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-22T02:32:04.380Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T20:49:59.164Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T20:49:59.164Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-18T20:32:19.065Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T20:49:59.164Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-18T00:00:00Z",
+            "knownAt": "2026-12-21T21:20:41.842Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-22T12:59:53.600Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-a56a1c1ef0c952d4",
+            "type": "event",
+            "label": "美国众议院通过收紧AI出口管制法案，ASML股价下跌3%",
+            "summary": "核心要点美国周一推进一揽子先进 AI 芯片出口管制法案。荷兰芯片设备制造商 ASML 周二警告，该法案可能加剧芯片短缺，并加速中国自主替代设备的研发。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T09:17:02.000Z",
+            "knownAt": "2026-12-22T09:20:42.065Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-7b989c8dd79dbad1",
+            "type": "event",
+            "label": "日本央行一项通胀趋势指标触及三年来最高水平",
+            "summary": "日本央行一项衡量潜在通胀的指标显示，物价增速达到三年多来的最快水平，强化进一步加息的前景。上周，日本央行将借贷成本上调至三十年来最高水平。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T09:16:29.000Z",
+            "knownAt": "2026-12-22T09:20:42.065Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "b5c6e3f213d31d50",
+          "P-RETURN20": "15b17c2eb211b2d8",
+          "F-cny": "a5fb89c7e7d1c547",
+          "F-usd": "c7b472c1757b8863",
+          "F-realRates": "bd5cf281c0c1aefd",
+          "F-risk": "06c0e8fb24f9ff35",
+          "F-nominal2y": "3d4ffa65749027f3",
+          "F-yieldCurve": "0c6f8abfbc178507",
+          "F-positioning": "838c3172bd0bbc36",
+          "F-inflation": "2ed49417feedf493",
+          "F-broadUsd": "99e9e352eaa381fa",
+          "F-sofr": "abc04b8d8bc68051",
+          "N-a56a1c1ef0c952d4": "94bf71ca70a16166",
+          "N-7b989c8dd79dbad1": "0bae5f85e9d9e3f3"
         }
       }
     }
