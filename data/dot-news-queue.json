@@ -1575,6 +1575,251 @@
           "N-885d3dde4a69592a": "219eea00a5317f8a"
         }
       }
+    },
+    {
+      "schema": 1,
+      "key": "f16243a502739a6ca2697ebb557eb303b57dc73a59dcd9081124b2537ab42407",
+      "ids": [
+        "N-0164eb0e2b00f886",
+        "N-07909f02ce634410",
+        "N-1ddbb302de26d094",
+        "N-5e71235c8186fa14",
+        "N-87be3350ac0a5a30",
+        "N-a4cd6d9ed37a5894",
+        "N-dac762ecf4be3060"
+      ],
+      "fingerprints": {
+        "N-0164eb0e2b00f886": "29e176fe80084b88",
+        "N-07909f02ce634410": "6bc7a89fa1ce112f",
+        "N-1ddbb302de26d094": "9b947394e126e9fa",
+        "N-5e71235c8186fa14": "5be82feca196ffca",
+        "N-87be3350ac0a5a30": "30070124c13a6edc",
+        "N-a4cd6d9ed37a5894": "32e021a8bc301eae",
+        "N-dac762ecf4be3060": "c00ca21d28d4a347"
+      },
+      "input": {
+        "asOf": "2026-12-22T18:47:48.619Z",
+        "anchor": "2026-12-22",
+        "inputKey": "21f263bc5674816c",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-22T15:30:00+08:00",
+            "knownAt": "2026-12-22T14:11:28.030Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-22T15:30:00+08:00",
+            "knownAt": "2026-12-22T14:11:28.030Z",
+            "observedChange": "过去窗口的价格上升"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-22T14:57:18.582Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-22T14:57:18.582Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T20:49:59.164Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-22T02:32:04.380Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T20:49:59.164Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T20:49:59.164Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-18T20:32:19.065Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T20:49:59.164Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-18T00:00:00Z",
+            "knownAt": "2026-12-21T21:20:41.842Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-22T12:59:53.600Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-0164eb0e2b00f886",
+            "type": "event",
+            "label": "开盘：纳指五日来首次下跌，芯片股因新AI芯片出口管制法案领跌",
+            "summary": "周二，纳指下跌，此前科技股推动华尔街连续第四个交易日上涨，而芯片股成为主要拖累。 道指涨0.10%，标普500指数跌0.52%，纳指跌1.12%。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T14:33:00.000Z",
+            "knownAt": "2026-12-22T14:36:30.671Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-07909f02ce634410",
+            "type": "event",
+            "label": "2026《世界经济论坛》全球财经复盘：AI热潮、地缘冲突与高利率时代",
+            "summary": "2026 年，金融领域的核心问题已经从 “AI 能做什么” 转向 “谁来为 AI 买单”。 越来越多的答案是借款：科技公司为建设数据中心承担了大量债务。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T12:40:44.000Z",
+            "knownAt": "2026-12-22T12:44:16.085Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-1ddbb302de26d094",
+            "type": "event",
+            "label": "内塔尼亚胡称卸任前曾下令打击伊朗 以色列新政府否认叫停行动",
+            "summary": "以色列前总理内塔尼亚胡指责其继任者取消了他在卸任前不久下令对伊朗发动的军事打击。加迪·艾森科特领导的政府否认了这一指控。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T09:32:20.000Z",
+            "knownAt": "2026-12-22T09:35:43.966Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-a4cd6d9ed37a5894",
+            "type": "event",
+            "label": "Gold Futures at Lowest in Nearly Three Weeks",
+            "summary": "Gold prices fell to their lowest in nearly three weeks as expectations of further interest-rate hikes by the Federal Reserve continued to weigh on sentiment.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-22T09:26:00.000Z",
+            "knownAt": "2026-12-22T16:35:00.041Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-dac762ecf4be3060",
+            "type": "event",
+            "label": "金价跌破3600美元，PCE公布前加息预期仍主导盘面",
+            "summary": "文章来源：汇通财经 周二（12月22日）目前现货黄金交投于3599.63美元/盎司，日内跌0.76%。13：00前后流动性切换至欧洲后金价未能收复早间跌幅...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T09:14:00.000Z",
+            "knownAt": "2026-12-22T09:30:42.346Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-5e71235c8186fa14",
+            "type": "event",
+            "label": "中国黄金ETF五个月来首现月度流出",
+            "summary": "12月21日，世界黄金协会数据显示，中国市场黄金ETF在2026年11月流出8.5吨，结束了此前连续四个月的资金流入，这是五个月来该市场首次出现月度流出。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T09:01:12.000Z",
+            "knownAt": "2026-12-22T09:40:42.010Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-87be3350ac0a5a30",
+            "type": "event",
+            "label": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
+            "summary": "The U.S. current-account deficit resulting from international economic transactions widened by $101.4 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third-quarter deficit was 4.4 percent of current-dollar gross domestic product, up from 3.2 percent in th",
+            "source": "BEA Economic Releases",
+            "publishedAt": "2026-12-18T13:30:00.000Z",
+            "knownAt": "2026-12-22T15:43:05.540Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "b5c6e3f213d31d50",
+          "P-RETURN20": "15b17c2eb211b2d8",
+          "F-cny": "a5fb89c7e7d1c547",
+          "F-usd": "c7b472c1757b8863",
+          "F-realRates": "bd5cf281c0c1aefd",
+          "F-risk": "06c0e8fb24f9ff35",
+          "F-nominal2y": "3d4ffa65749027f3",
+          "F-yieldCurve": "0c6f8abfbc178507",
+          "F-positioning": "838c3172bd0bbc36",
+          "F-inflation": "2ed49417feedf493",
+          "F-broadUsd": "99e9e352eaa381fa",
+          "F-sofr": "abc04b8d8bc68051",
+          "N-0164eb0e2b00f886": "29e176fe80084b88",
+          "N-07909f02ce634410": "6bc7a89fa1ce112f",
+          "N-1ddbb302de26d094": "9b947394e126e9fa",
+          "N-a4cd6d9ed37a5894": "32e021a8bc301eae",
+          "N-dac762ecf4be3060": "c00ca21d28d4a347",
+          "N-5e71235c8186fa14": "5be82feca196ffca",
+          "N-87be3350ac0a5a30": "30070124c13a6edc"
+        }
+      }
     }
   ],
   "accepted": [
