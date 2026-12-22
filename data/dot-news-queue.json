@@ -1,6 +1,168 @@
 {
   "schema": 1,
-  "jobs": [],
+  "jobs": [
+    {
+      "schema": 1,
+      "key": "20baaea1a9ecd58d0d52b4137f0ca2d4cd492ddc45aa9b1b2741eefb133cebb8",
+      "ids": [
+        "N-4b33c7d98b48d009"
+      ],
+      "fingerprints": {
+        "N-4b33c7d98b48d009": "d7cded89b598f691"
+      },
+      "input": {
+        "asOf": "2026-12-22T01:05:46.038Z",
+        "anchor": "2026-12-21",
+        "inputKey": "c04f2e2b01f16563",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-21T15:30:00+08:00",
+            "knownAt": "2026-12-21T20:14:16.149Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-21T15:30:00+08:00",
+            "knownAt": "2026-12-21T20:14:16.149Z",
+            "observedChange": "过去窗口的价格上升"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T14:57:34.486Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T14:57:34.486Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T20:49:59.164Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-18T00:00:00Z",
+            "knownAt": "2026-12-19T02:19:04.079Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T20:49:59.164Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T20:49:59.164Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-18T20:32:19.065Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-21T20:49:59.164Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-18T00:00:00Z",
+            "knownAt": "2026-12-21T21:20:41.842Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-18T00:00:00Z",
+            "knownAt": "2026-12-21T12:59:54.046Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-4b33c7d98b48d009",
+            "type": "event",
+            "label": "Gold Drops; Fed Rate Hike Expectations Continue to Weigh",
+            "summary": "Gold declined in Asian trade. The yellow metal likely remains under pressure due to expectations that the Fed could proceed with more rate increases than other major central banks, XM said.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-22T01:01:00.000Z",
+            "knownAt": "2026-12-22T01:05:44.386Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "b833929568a9cd21",
+          "P-RETURN20": "ee8bdc38b822cd42",
+          "F-cny": "9e6835c297ea4f00",
+          "F-usd": "101cb9dd3a38cc91",
+          "F-realRates": "bd5cf281c0c1aefd",
+          "F-risk": "f0e1d28b7e480b35",
+          "F-nominal2y": "3d4ffa65749027f3",
+          "F-yieldCurve": "0c6f8abfbc178507",
+          "F-positioning": "838c3172bd0bbc36",
+          "F-inflation": "2ed49417feedf493",
+          "F-broadUsd": "99e9e352eaa381fa",
+          "F-sofr": "d5f2d1c469baeca0",
+          "N-4b33c7d98b48d009": "d7cded89b598f691"
+        }
+      }
+    }
+  ],
   "accepted": [
     {
       "key": "a58646daebae00f3eeb018eb8bf7aee9486e64580aa24fdca935230739071f7b",
