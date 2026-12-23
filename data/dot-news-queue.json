@@ -3,510 +3,6 @@
   "jobs": [
     {
       "schema": 1,
-      "key": "19847227ac9aa9ba5226790086a467b4ef96d53c63758b34a50f27097b920da1",
-      "ids": [
-        "N-3c1f25d17ae8ad39",
-        "N-44e5d9a773497ea7",
-        "N-45afc850f5159628",
-        "N-506afe11c1e7e837",
-        "N-6a36e429c35630ab",
-        "N-93f0fdd8cd736ba4",
-        "N-ed3aecc4880830f2"
-      ],
-      "fingerprints": {
-        "N-3c1f25d17ae8ad39": "7dc2c9fbd3e7a469",
-        "N-44e5d9a773497ea7": "39c874068f231a38",
-        "N-45afc850f5159628": "0a10e37f6e60feeb",
-        "N-506afe11c1e7e837": "d1ed14d2d4d92eb0",
-        "N-6a36e429c35630ab": "669082e9e3684027",
-        "N-93f0fdd8cd736ba4": "461cba0ed567a1ca",
-        "N-ed3aecc4880830f2": "40ebc5a104e810ab"
-      },
-      "input": {
-        "asOf": "2026-12-23T04:44:55.207Z",
-        "anchor": "2026-12-22",
-        "inputKey": "0ee12b225eb3322c",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-22T15:30:00+08:00",
-            "knownAt": "2026-12-23T02:16:30.256Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-22T15:30:00+08:00",
-            "knownAt": "2026-12-23T02:16:30.256Z",
-            "observedChange": "过去窗口的价格上升"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-22T14:57:18.582Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-22T14:57:18.582Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-22T20:49:54.591Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-23T02:37:11.401Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-22T20:49:54.591Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-22T20:49:54.591Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-18T20:32:19.065Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-22T20:49:54.591Z",
-            "observedChange": "10 年盈亏平衡通胀近似上升"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-18T00:00:00Z",
-            "knownAt": "2026-12-21T21:20:41.842Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-22T12:59:53.600Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-44e5d9a773497ea7",
-            "type": "event",
-            "label": "日本央行会议纪要：部分委员敦促迅速将利率调整至中性水平",
-            "summary": "日本央行10月政策会议记录显示，尽管央行当时维持基准利率不变，但部分委员认为随着潜在通胀率达到2%目标，有必要迅速将政策利率调整至中性水平。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-23T00:37:01.000Z",
-            "knownAt": "2026-12-23T00:38:54.786Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-ed3aecc4880830f2",
-            "type": "event",
-            "label": "礼邦医药-B认购若干保本短期浮动利率结构性存款产品",
-            "summary": "礼邦医药-B（09637）发布公告，作为其资金运作的一部分，公司于2026年8月3日至2026年12月8日期间向中国银行及浦发银行认购一系列保本短期浮动利率结构性存款产品。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-23T00:29:44.000Z",
-            "knownAt": "2026-12-23T00:33:54.586Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-45afc850f5159628",
-            "type": "event",
-            "label": "大宗商品综述：油价涨逾3% 油轮遇袭升级 铜价跌破12000美元 金价下挫",
-            "summary": "圣诞假期前市场交投清淡，霍尔木兹海峡附近针对油轮的袭击愈演愈烈，推动油价上涨逾3%。伦敦期铜跌破每吨12，000美元，交易员权衡人工智能（AI）相关股票遭遇重挫与智利...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T22:36:02.000Z",
-            "knownAt": "2026-12-22T22:36:58.873Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-3c1f25d17ae8ad39",
-            "type": "event",
-            "label": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
-            "summary": "The Trump administration restricted access to four refundable tax credits, including the child tax credit and earned income tax credit.",
-            "source": "CNBC Top News",
-            "publishedAt": "2026-12-22T18:18:48.000Z",
-            "knownAt": "2026-12-22T18:22:06.210Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-6a36e429c35630ab",
-            "type": "event",
-            "label": "好市多利用关税退税下调牛肉馅、卫生纸等商品价格",
-            "summary": "好市多（COST）表示，将把本季度收到的关税退税用于下调最受欢迎商品的价格，包括牛肉、卫生纸、咖啡和糖浆。 好市多称，其在财年第一季度收到 3...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T17:02:12.000Z",
-            "knownAt": "2026-12-22T17:05:44.585Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-506afe11c1e7e837",
-            "type": "event",
-            "label": "金价回调 消费者购金意愿升温",
-            "summary": "文章来源：证券日报 临近岁末，黄金消费市场迎来传统旺季，各大品牌陆续推出促销活动，优惠形式涵盖克减、满减券及“一口价”商品折扣。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T00:35:05.000Z",
-            "knownAt": "2026-12-22T02:12:06.323Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-93f0fdd8cd736ba4",
-            "type": "event",
-            "label": "特朗普：民主党给伊朗颁发了“希望证书”",
-            "summary": "美国总统特朗普周一表示，在参议院未能推进年度国防政策法案后，民主党人给伊朗颁发了一张“希望证书”。 此前，民主党人寻求限制特朗普对伊朗发动进一步进攻性打击的权力。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T06:16:38.000Z",
-            "knownAt": "2026-12-22T06:17:14.228Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "b5c6e3f213d31d50",
-          "P-RETURN20": "15b17c2eb211b2d8",
-          "F-cny": "a5fb89c7e7d1c547",
-          "F-usd": "c7b472c1757b8863",
-          "F-realRates": "99eeddd849297a74",
-          "F-risk": "507c9575e7a16e99",
-          "F-nominal2y": "7866c2711db2a4c1",
-          "F-yieldCurve": "ee9cee2930f18345",
-          "F-positioning": "838c3172bd0bbc36",
-          "F-inflation": "1176036eee9986c6",
-          "F-broadUsd": "99e9e352eaa381fa",
-          "F-sofr": "abc04b8d8bc68051",
-          "N-44e5d9a773497ea7": "39c874068f231a38",
-          "N-ed3aecc4880830f2": "40ebc5a104e810ab",
-          "N-45afc850f5159628": "0a10e37f6e60feeb",
-          "N-3c1f25d17ae8ad39": "7dc2c9fbd3e7a469",
-          "N-6a36e429c35630ab": "669082e9e3684027",
-          "N-93f0fdd8cd736ba4": "461cba0ed567a1ca",
-          "N-506afe11c1e7e837": "d1ed14d2d4d92eb0"
-        }
-      }
-    },
-    {
-      "schema": 1,
-      "key": "5fbaca4ca3a1fe076edd52305728d0e936f24cd073b8bcfe72c65e5e107f593b",
-      "ids": [
-        "N-0130cf96d29410b2",
-        "N-9ae49b733454246b",
-        "N-b82c88ff702b62f3",
-        "N-c32c93a176d63ebd",
-        "N-ce4596f23f483412",
-        "N-d5abcd67ed316d59",
-        "N-e366a1ae82868c66",
-        "N-f1c48aa69adc56aa"
-      ],
-      "fingerprints": {
-        "N-0130cf96d29410b2": "08e6adb9c143f261",
-        "N-9ae49b733454246b": "c96b034217d33a36",
-        "N-b82c88ff702b62f3": "0d500b8af8bbc2be",
-        "N-c32c93a176d63ebd": "d33e3e617af94d1b",
-        "N-ce4596f23f483412": "617d5e6da1cfd43b",
-        "N-d5abcd67ed316d59": "d57944dc3b337f22",
-        "N-e366a1ae82868c66": "db3cd28f6539a949",
-        "N-f1c48aa69adc56aa": "89e7fbbc22077b2a"
-      },
-      "input": {
-        "asOf": "2026-12-23T04:49:55.275Z",
-        "anchor": "2026-12-22",
-        "inputKey": "a74a993920328f01",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-22T15:30:00+08:00",
-            "knownAt": "2026-12-23T02:16:30.256Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-22T15:30:00+08:00",
-            "knownAt": "2026-12-23T02:16:30.256Z",
-            "observedChange": "过去窗口的价格上升"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-22T14:57:18.582Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-22T14:57:18.582Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-22T20:49:54.591Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-23T02:37:11.401Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-22T20:49:54.591Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-22T20:49:54.591Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-16T00:00:00Z",
-            "knownAt": "2026-12-18T20:32:19.065Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-22T20:49:54.591Z",
-            "observedChange": "10 年盈亏平衡通胀近似上升"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-18T00:00:00Z",
-            "knownAt": "2026-12-21T21:20:41.842Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-22T12:59:53.600Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-b82c88ff702b62f3",
-            "type": "event",
-            "label": "瑞银：老铺黄金维持“买入”评级 目标价由600港元降至350港元",
-            "summary": "瑞银发布研报称，覆盖老铺黄金（06181），将目标价由600港元降至350港元，维持“买入”评级。该行下调2026至2028年每股盈利预测21%、49%及48%...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-23T04:46:00.000Z",
-            "knownAt": "2026-12-23T04:49:52.336Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-c32c93a176d63ebd",
-            "type": "event",
-            "label": "石油股早盘全线走高 中国石油股份涨超4%中国海洋石油涨超3%",
-            "summary": "石油股早盘全线走高，截至发稿，中国石油股份（00857）上涨4.12%，报9.86港元；中国海洋石油（00883）上涨3.61%，报22.38港元；中国石油化工股份（00386）上涨1.41%，报4...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-23T02:44:39.000Z",
-            "knownAt": "2026-12-23T02:47:14.886Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-e366a1ae82868c66",
-            "type": "event",
-            "label": "Singapore Dollar Consolidates Amid Pre-Holiday-Thinned Trading",
-            "summary": "The Singapore dollar consolidated against its U.S. counterpart in the Asian session amid thin trading ahead of the Christmas holiday this week.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-23T02:41:00.000Z",
-            "knownAt": "2026-12-23T02:47:14.886Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-0130cf96d29410b2",
-            "type": "event",
-            "label": "假日薄流动性遇上PCE：一个微小意外，可能放大美元与金价波动？",
-            "summary": "文章来源：汇通财经 美国11月个人消费支出数据即将公布，这份报告之所以受到高度关注，不仅因为它是美联储偏好的通胀指标，更因为它是美联储12月9日加息25个基点...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-23T02:39:00.000Z",
-            "knownAt": "2026-12-23T02:47:14.886Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-ce4596f23f483412",
-            "type": "event",
-            "label": "Gold Ticks Higher as Key U.S. Data Loom",
-            "summary": "Gold was 0.1% higher in early Asian trade, battling pressure from a rebound in oil prices that is giving markets more reason to bet on higher interest rates.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-23T00:39:00.000Z",
-            "knownAt": "2026-12-23T00:43:54.951Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-d5abcd67ed316d59",
-            "type": "event",
-            "label": "What we know about Ukraine's new ballistic missile",
-            "summary": "President Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.",
-            "source": "BBC World",
-            "publishedAt": "2026-12-22T20:04:03.000Z",
-            "knownAt": "2026-12-22T20:39:56.449Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-9ae49b733454246b",
-            "type": "event",
-            "label": "泽连斯基：已与特朗普通话 讨论俄乌停火及被俘人员交换",
-            "summary": "转自：央视新闻△泽连斯基（资料图） 乌克兰总统泽连斯基当地时间12月22日表示，他已与美国总统特朗普通电话，双方讨论了继续开展俄乌被俘人员交换...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T20:42:48.000Z",
-            "knownAt": "2026-12-22T22:41:57.210Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-f1c48aa69adc56aa",
-            "type": "event",
-            "label": "内塔尼亚胡称离任前曾下令打伊朗",
-            "summary": "转自：新华网 新华社北京12月22日电 以色列新任总理艾森科特定于22日与美国总统特朗普在美国佛罗里达州海湖庄园举行首次面对面会晤。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T21:02:52.000Z",
-            "knownAt": "2026-12-22T22:41:57.210Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "b5c6e3f213d31d50",
-          "P-RETURN20": "15b17c2eb211b2d8",
-          "F-cny": "a5fb89c7e7d1c547",
-          "F-usd": "c7b472c1757b8863",
-          "F-realRates": "99eeddd849297a74",
-          "F-risk": "507c9575e7a16e99",
-          "F-nominal2y": "7866c2711db2a4c1",
-          "F-yieldCurve": "ee9cee2930f18345",
-          "F-positioning": "838c3172bd0bbc36",
-          "F-inflation": "1176036eee9986c6",
-          "F-broadUsd": "99e9e352eaa381fa",
-          "F-sofr": "abc04b8d8bc68051",
-          "N-b82c88ff702b62f3": "0d500b8af8bbc2be",
-          "N-c32c93a176d63ebd": "d33e3e617af94d1b",
-          "N-e366a1ae82868c66": "db3cd28f6539a949",
-          "N-0130cf96d29410b2": "08e6adb9c143f261",
-          "N-ce4596f23f483412": "617d5e6da1cfd43b",
-          "N-f1c48aa69adc56aa": "89e7fbbc22077b2a",
-          "N-9ae49b733454246b": "c96b034217d33a36",
-          "N-d5abcd67ed316d59": "d57944dc3b337f22"
-        }
-      }
-    },
-    {
-      "schema": 1,
       "key": "6b304986687f117a7759f4b2fda01334d32de06629ef8e35bd671d920fac5fbb",
       "ids": [
         "N-10f7ce6e627c188c",
@@ -3106,6 +2602,293 @@
           "N-99b5b132bb0e2d36": "24f1d8b2cbda68fe",
           "N-00f065f6a6520c3e": "582129855c263de5",
           "N-b4db06986f7ef2e6": "6f14ea5059759112"
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "key": "d7103478cb13aed2a55b8a832ee42b5c34d7cde3a98783b3744ceacdc1245e83",
+      "ids": [
+        "N-0130cf96d29410b2",
+        "N-3c1f25d17ae8ad39",
+        "N-506afe11c1e7e837",
+        "N-6a36e429c35630ab",
+        "N-93f0fdd8cd736ba4",
+        "N-b6ab7518268d5b7e",
+        "N-b82c88ff702b62f3",
+        "N-c32c93a176d63ebd",
+        "N-d5abcd67ed316d59",
+        "N-e366a1ae82868c66"
+      ],
+      "fingerprints": {
+        "N-0130cf96d29410b2": "08e6adb9c143f261",
+        "N-3c1f25d17ae8ad39": "7dc2c9fbd3e7a469",
+        "N-506afe11c1e7e837": "d1ed14d2d4d92eb0",
+        "N-6a36e429c35630ab": "669082e9e3684027",
+        "N-93f0fdd8cd736ba4": "461cba0ed567a1ca",
+        "N-b6ab7518268d5b7e": "289d292f37175489",
+        "N-b82c88ff702b62f3": "0d500b8af8bbc2be",
+        "N-c32c93a176d63ebd": "d33e3e617af94d1b",
+        "N-d5abcd67ed316d59": "d57944dc3b337f22",
+        "N-e366a1ae82868c66": "db3cd28f6539a949"
+      },
+      "input": {
+        "asOf": "2026-12-23T06:47:46.302Z",
+        "anchor": "2026-12-22",
+        "inputKey": "64d96e388d95b4a2",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-22T15:30:00+08:00",
+            "knownAt": "2026-12-23T02:16:30.256Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-22T15:30:00+08:00",
+            "knownAt": "2026-12-23T02:16:30.256Z",
+            "observedChange": "过去窗口的价格上升"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-22T14:57:18.582Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-22T14:57:18.582Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-22T20:49:54.591Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-23T02:37:11.401Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-22T20:49:54.591Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-22T20:49:54.591Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-16T00:00:00Z",
+            "knownAt": "2026-12-18T20:32:19.065Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-22T20:49:54.591Z",
+            "observedChange": "10 年盈亏平衡通胀近似上升"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-18T00:00:00Z",
+            "knownAt": "2026-12-21T21:20:41.842Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-22T12:59:53.600Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-b82c88ff702b62f3",
+            "type": "event",
+            "label": "瑞银：老铺黄金维持“买入”评级 目标价由600港元降至350港元",
+            "summary": "瑞银发布研报称，覆盖老铺黄金（06181），将目标价由600港元降至350港元，维持“买入”评级。该行下调2026至2028年每股盈利预测21%、49%及48%...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T04:46:00.000Z",
+            "knownAt": "2026-12-23T04:49:52.336Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-c32c93a176d63ebd",
+            "type": "event",
+            "label": "石油股早盘全线走高 中国石油股份涨超4%中国海洋石油涨超3%",
+            "summary": "石油股早盘全线走高，截至发稿，中国石油股份（00857）上涨4.12%，报9.86港元；中国海洋石油（00883）上涨3.61%，报22.38港元；中国石油化工股份（00386）上涨1.41%，报4...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T02:44:39.000Z",
+            "knownAt": "2026-12-23T02:47:14.886Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-e366a1ae82868c66",
+            "type": "event",
+            "label": "Singapore Dollar Consolidates Amid Pre-Holiday-Thinned Trading",
+            "summary": "The Singapore dollar consolidated against its U.S. counterpart in the Asian session amid thin trading ahead of the Christmas holiday this week.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-23T02:41:00.000Z",
+            "knownAt": "2026-12-23T02:47:14.886Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-b6ab7518268d5b7e",
+            "type": "event",
+            "label": "美联储主席考虑取消点阵图，利率定价标尺或将消失",
+            "summary": "文章来源：汇通财经 美联储主席凯文·沃什（Kevin Warsh）传出意向，计划调整甚至废除市场用来预判利率路径的点阵图。相关消息在2026年12月21日周一传出...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T02:40:00.000Z",
+            "knownAt": "2026-12-23T03:43:14.373Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-0130cf96d29410b2",
+            "type": "event",
+            "label": "假日薄流动性遇上PCE：一个微小意外，可能放大美元与金价波动？",
+            "summary": "文章来源：汇通财经 美国11月个人消费支出数据即将公布，这份报告之所以受到高度关注，不仅因为它是美联储偏好的通胀指标，更因为它是美联储12月9日加息25个基点...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T02:39:00.000Z",
+            "knownAt": "2026-12-23T02:47:14.886Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-506afe11c1e7e837",
+            "type": "event",
+            "label": "金价回调 消费者购金意愿升温",
+            "summary": "文章来源：证券日报 临近岁末，黄金消费市场迎来传统旺季，各大品牌陆续推出促销活动，优惠形式涵盖克减、满减券及“一口价”商品折扣。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T00:35:05.000Z",
+            "knownAt": "2026-12-22T02:12:06.323Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-93f0fdd8cd736ba4",
+            "type": "event",
+            "label": "特朗普：民主党给伊朗颁发了“希望证书”",
+            "summary": "美国总统特朗普周一表示，在参议院未能推进年度国防政策法案后，民主党人给伊朗颁发了一张“希望证书”。 此前，民主党人寻求限制特朗普对伊朗发动进一步进攻性打击的权力。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T06:16:38.000Z",
+            "knownAt": "2026-12-22T06:17:14.228Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-6a36e429c35630ab",
+            "type": "event",
+            "label": "好市多利用关税退税下调牛肉馅、卫生纸等商品价格",
+            "summary": "好市多（COST）表示，将把本季度收到的关税退税用于下调最受欢迎商品的价格，包括牛肉、卫生纸、咖啡和糖浆。 好市多称，其在财年第一季度收到 3...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T17:02:12.000Z",
+            "knownAt": "2026-12-22T17:05:44.585Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-3c1f25d17ae8ad39",
+            "type": "event",
+            "label": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
+            "summary": "The Trump administration restricted access to four refundable tax credits, including the child tax credit and earned income tax credit.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-22T18:18:48.000Z",
+            "knownAt": "2026-12-22T18:22:06.210Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-d5abcd67ed316d59",
+            "type": "event",
+            "label": "What we know about Ukraine's new ballistic missile",
+            "summary": "President Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.",
+            "source": "BBC World",
+            "publishedAt": "2026-12-22T20:04:03.000Z",
+            "knownAt": "2026-12-22T20:39:56.449Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "b5c6e3f213d31d50",
+          "P-RETURN20": "15b17c2eb211b2d8",
+          "F-cny": "a5fb89c7e7d1c547",
+          "F-usd": "c7b472c1757b8863",
+          "F-realRates": "99eeddd849297a74",
+          "F-risk": "507c9575e7a16e99",
+          "F-nominal2y": "7866c2711db2a4c1",
+          "F-yieldCurve": "ee9cee2930f18345",
+          "F-positioning": "838c3172bd0bbc36",
+          "F-inflation": "1176036eee9986c6",
+          "F-broadUsd": "99e9e352eaa381fa",
+          "F-sofr": "abc04b8d8bc68051",
+          "N-b82c88ff702b62f3": "0d500b8af8bbc2be",
+          "N-c32c93a176d63ebd": "d33e3e617af94d1b",
+          "N-e366a1ae82868c66": "db3cd28f6539a949",
+          "N-b6ab7518268d5b7e": "289d292f37175489",
+          "N-0130cf96d29410b2": "08e6adb9c143f261",
+          "N-d5abcd67ed316d59": "d57944dc3b337f22",
+          "N-3c1f25d17ae8ad39": "7dc2c9fbd3e7a469",
+          "N-6a36e429c35630ab": "669082e9e3684027",
+          "N-93f0fdd8cd736ba4": "461cba0ed567a1ca",
+          "N-506afe11c1e7e837": "d1ed14d2d4d92eb0"
         }
       }
     }
