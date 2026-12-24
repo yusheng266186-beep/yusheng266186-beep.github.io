@@ -3,304 +3,6 @@
   "jobs": [
     {
       "schema": 1,
-      "key": "7a6261c495fcbf84d801934d4146e1ad2bdf41b8406003fdd24bae5db8788332",
-      "ids": [
-        "N-07253cbf9ecff4ed",
-        "N-1b0068018a21b001",
-        "N-227771e52ce3ff09",
-        "N-3468f63e2a74d758",
-        "N-5dca5b4939deb735",
-        "N-669b441916be1353",
-        "N-7c4b496817b3a3a0",
-        "N-af2e27997639fcef",
-        "N-eaef6445fddac101",
-        "N-f8b5b74fd27e1f2f"
-      ],
-      "fingerprints": {
-        "N-07253cbf9ecff4ed": "5712616d4c1fba8f",
-        "N-1b0068018a21b001": "4c9f1edd958e89c3",
-        "N-227771e52ce3ff09": "60e745711dd5be97",
-        "N-3468f63e2a74d758": "fb728695fd912d47",
-        "N-5dca5b4939deb735": "fbba6daf75e592f9",
-        "N-669b441916be1353": "7bd30a2b857b71a7",
-        "N-7c4b496817b3a3a0": "e1f3edab025b4ea1",
-        "N-af2e27997639fcef": "15970bf6139b6d36",
-        "N-eaef6445fddac101": "ddc95eb2c1d650be",
-        "N-f8b5b74fd27e1f2f": "9ff624e8166c4fe8"
-      },
-      "input": {
-        "asOf": "2026-12-24T05:31:37.029Z",
-        "anchor": "2026-12-23",
-        "inputKey": "1ebd1381958cd623",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-23T15:30:00+08:00",
-            "knownAt": "2026-12-24T02:16:54.546Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-23T15:30:00+08:00",
-            "knownAt": "2026-12-24T02:16:54.546Z",
-            "observedChange": "过去窗口的价格上升"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-23T00:00:00Z",
-            "knownAt": "2026-12-23T14:57:22.944Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-23T00:00:00Z",
-            "knownAt": "2026-12-23T14:57:22.944Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-23T00:00:00Z",
-            "knownAt": "2026-12-23T20:50:11.902Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-23T00:00:00Z",
-            "knownAt": "2026-12-24T02:37:46.263Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-23T00:00:00Z",
-            "knownAt": "2026-12-23T20:50:11.902Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-23T00:00:00Z",
-            "knownAt": "2026-12-23T20:50:11.902Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-oil",
-            "type": "factor",
-            "factorId": "oil",
-            "label": "WTI 原油",
-            "source": "oil",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-23T18:32:00.609Z",
-            "observedChange": "原油价格上升"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-23T20:30:11.588Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-23T00:00:00Z",
-            "knownAt": "2026-12-23T20:50:11.902Z",
-            "observedChange": "10 年盈亏平衡通胀近似上升"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-18T00:00:00Z",
-            "knownAt": "2026-12-21T21:20:41.842Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-22T00:00:00Z",
-            "knownAt": "2026-12-23T13:00:04.654Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-07253cbf9ecff4ed",
-            "type": "event",
-            "label": "日本央行行长植田和男称AI是决定加息时机和步伐的一个关键因素",
-            "summary": "日本央行行长植田和男强调了全球人工智能（AI）热潮对日本经济和通胀的影响，称这是决定进一步加息时机和步伐的关键因素。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-24T05:29:14.000Z",
-            "knownAt": "2026-12-24T05:31:35.174Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-eaef6445fddac101",
-            "type": "event",
-            "label": "芯片出口管制恐招致全球反弹 特朗普面临艰难抉择",
-            "summary": "美国总统唐纳德·特朗普准备欢度节日之际，却发现自己陷入了进退两难的境地：要么签署人工智能芯片出口管控法案，冒着引发反制、进而可能重创美国产业的风险；要么否决这项...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-23T18:46:11.000Z",
-            "knownAt": "2026-12-23T19:13:22.085Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-1b0068018a21b001",
-            "type": "event",
-            "label": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
-            "summary": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
-            "source": "BBC World",
-            "publishedAt": "2026-12-23T18:43:15.000Z",
-            "knownAt": "2026-12-23T18:47:44.413Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-3468f63e2a74d758",
-            "type": "event",
-            "label": "法院为额外300亿美元关税退税扫清障碍",
-            "summary": "简要内容 根据美国国际贸易法院上周作出的裁决，更多托运人将有资格获得特朗普政府今年征收关税的退税。 根据 12 月 18 日的命令，作为 10 月提起的集体诉讼的一部分...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-23T16:47:11.000Z",
-            "knownAt": "2026-12-23T16:49:32.921Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-af2e27997639fcef",
-            "type": "event",
-            "label": "通胀与增长数据强化加息预期，美元走强",
-            "summary": "周三，数据显示 11 月通胀仍处高位、第三季度经济强劲增长，美元因此上涨。两份报告均强化了市场对美联储明年继续加息的预期。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-23T16:45:24.000Z",
-            "knownAt": "2026-12-23T16:49:32.921Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-f8b5b74fd27e1f2f",
-            "type": "event",
-            "label": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
-            "summary": "The strikes on bridges come as Ukraine says it has successfully launched a new domestically produced ballistic missile.",
-            "source": "BBC World",
-            "publishedAt": "2026-12-22T21:32:03.000Z",
-            "knownAt": "2026-12-22T21:35:36.209Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-669b441916be1353",
-            "type": "event",
-            "label": "U.S. Stocks Fall as AI, War Worries Return",
-            "summary": "U.S. stocks fell as the return of artificial-intelligence and Strait of Hormuz jitters moderated recent gains.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-22T21:39:00.000Z",
-            "knownAt": "2026-12-22T21:45:36.003Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-7c4b496817b3a3a0",
-            "type": "event",
-            "label": "美国债市：国债大体持稳 20年期国债发行表现强劲但收益率曲线仍趋陡",
-            "summary": "美国国债收益率曲线周二小幅趋陡，尾盘短端和中段收益率日内略有下降，长端收益率则小幅走高。市场波动有限，与周一收盘相比，各期限收益率变动幅度基本在两个基点以内。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T21:45:43.000Z",
-            "knownAt": "2026-12-22T21:46:14.573Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-5dca5b4939deb735",
-            "type": "event",
-            "label": "Basic Materials Roundup: Market Talk",
-            "summary": "Find insight on gold futures, Capstone Copper, Southern Cross and more in the latest Market Talks covering Basic Materials.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-22T21:58:00.000Z",
-            "knownAt": "2026-12-22T22:01:15.014Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-227771e52ce3ff09",
-            "type": "event",
-            "label": "美国股市：纳斯达克100指数止步四连涨 AI芯片出口管制法案冲击市场",
-            "summary": "纳斯达克100指数周二下跌，结束连续四个交易日的涨势，英伟达等大型半导体公司领跌。 受假期影响，本周交易日减少，纳斯达克100指数周二下跌1.3%。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T22:23:52.000Z",
-            "knownAt": "2026-12-22T22:26:58.474Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "c4f27bc33e059447",
-          "P-RETURN20": "743de7830b9996bf",
-          "F-cny": "dfb7af95041d6617",
-          "F-usd": "509f85977d2d6e91",
-          "F-realRates": "3133e2a909bcd1b7",
-          "F-risk": "d04059a932a51acb",
-          "F-nominal2y": "4bc7c07370426ee3",
-          "F-yieldCurve": "c4380d8fd39e4d2d",
-          "F-oil": "e5086eab30889113",
-          "F-positioning": "b3f2b71037dd0114",
-          "F-inflation": "b7a687e26f3e5144",
-          "F-broadUsd": "99e9e352eaa381fa",
-          "F-sofr": "6f0b6b897fd4d815",
-          "N-07253cbf9ecff4ed": "5712616d4c1fba8f",
-          "N-eaef6445fddac101": "ddc95eb2c1d650be",
-          "N-1b0068018a21b001": "4c9f1edd958e89c3",
-          "N-3468f63e2a74d758": "fb728695fd912d47",
-          "N-af2e27997639fcef": "15970bf6139b6d36",
-          "N-227771e52ce3ff09": "60e745711dd5be97",
-          "N-5dca5b4939deb735": "fbba6daf75e592f9",
-          "N-7c4b496817b3a3a0": "e1f3edab025b4ea1",
-          "N-669b441916be1353": "7bd30a2b857b71a7",
-          "N-f8b5b74fd27e1f2f": "9ff624e8166c4fe8"
-        }
-      }
-    },
-    {
-      "schema": 1,
       "key": "1e845436d332a6532ee87849f3e1c3b6b0c7969a9c1b56e59a3e7179ebef6043",
       "ids": [
         "N-191ce0aa435fdba4",
@@ -3574,6 +3276,304 @@
           "N-db070837edbf28f1": "db0f891669c797e0",
           "N-d5abcd67ed316d59": "d57944dc3b337f22",
           "N-988c24756de13327": "991336dd85d6102f"
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "key": "fc2aaf866057830644518e9c61ae4f66dda37fa780767df069584693c20b66e0",
+      "ids": [
+        "N-07253cbf9ecff4ed",
+        "N-1b0068018a21b001",
+        "N-227771e52ce3ff09",
+        "N-5dca5b4939deb735",
+        "N-669b441916be1353",
+        "N-7c4b496817b3a3a0",
+        "N-cd4d69dadcade790",
+        "N-d3f818dea1fa36b0",
+        "N-eaef6445fddac101",
+        "N-f8b5b74fd27e1f2f"
+      ],
+      "fingerprints": {
+        "N-07253cbf9ecff4ed": "5712616d4c1fba8f",
+        "N-1b0068018a21b001": "4c9f1edd958e89c3",
+        "N-227771e52ce3ff09": "60e745711dd5be97",
+        "N-5dca5b4939deb735": "fbba6daf75e592f9",
+        "N-669b441916be1353": "7bd30a2b857b71a7",
+        "N-7c4b496817b3a3a0": "e1f3edab025b4ea1",
+        "N-cd4d69dadcade790": "164f2cbc43210dac",
+        "N-d3f818dea1fa36b0": "72eefa2bbdaed03d",
+        "N-eaef6445fddac101": "ddc95eb2c1d650be",
+        "N-f8b5b74fd27e1f2f": "9ff624e8166c4fe8"
+      },
+      "input": {
+        "asOf": "2026-12-24T07:34:00.450Z",
+        "anchor": "2026-12-23",
+        "inputKey": "6d984b23067be885",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-23T15:30:00+08:00",
+            "knownAt": "2026-12-24T02:16:54.546Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-23T15:30:00+08:00",
+            "knownAt": "2026-12-24T02:16:54.546Z",
+            "observedChange": "过去窗口的价格上升"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-23T00:00:00Z",
+            "knownAt": "2026-12-23T14:57:22.944Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-23T00:00:00Z",
+            "knownAt": "2026-12-23T14:57:22.944Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-23T00:00:00Z",
+            "knownAt": "2026-12-23T20:50:11.902Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-23T00:00:00Z",
+            "knownAt": "2026-12-24T02:37:46.263Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-23T00:00:00Z",
+            "knownAt": "2026-12-23T20:50:11.902Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-23T00:00:00Z",
+            "knownAt": "2026-12-23T20:50:11.902Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-23T18:32:00.609Z",
+            "observedChange": "原油价格上升"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-23T20:30:11.588Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-23T00:00:00Z",
+            "knownAt": "2026-12-23T20:50:11.902Z",
+            "observedChange": "10 年盈亏平衡通胀近似上升"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-18T00:00:00Z",
+            "knownAt": "2026-12-21T21:20:41.842Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-22T00:00:00Z",
+            "knownAt": "2026-12-23T13:00:04.654Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-07253cbf9ecff4ed",
+            "type": "event",
+            "label": "日本央行行长植田和男称AI是决定加息时机和步伐的一个关键因素",
+            "summary": "日本央行行长植田和男强调了全球人工智能（AI）热潮对日本经济和通胀的影响，称这是决定进一步加息时机和步伐的关键因素。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T05:29:14.000Z",
+            "knownAt": "2026-12-24T05:31:35.174Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-d3f818dea1fa36b0",
+            "type": "event",
+            "label": "Gold Futures Edge Up After PCE-Induced Dip",
+            "summary": "Gold futures shook off weakness that followed an above-estimate U.S. PCE inflation reading and settled higher despite a pickup in the U.S. dollar and yields.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-23T19:06:00.000Z",
+            "knownAt": "2026-12-23T19:07:43.835Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-cd4d69dadcade790",
+            "type": "event",
+            "label": "SpaceX披露乌克兰星链限速事件更多细节",
+            "summary": "SpaceX披露了10月决定限制乌克兰星链（Starlink）通信服务网速的新细节。此事曾引发民主党国会议员的强烈不满，而这些议员即将掌控美国国会多个颇具影响力的委员会。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T19:00:39.000Z",
+            "knownAt": "2026-12-23T22:06:42.929Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-eaef6445fddac101",
+            "type": "event",
+            "label": "芯片出口管制恐招致全球反弹 特朗普面临艰难抉择",
+            "summary": "美国总统唐纳德·特朗普准备欢度节日之际，却发现自己陷入了进退两难的境地：要么签署人工智能芯片出口管控法案，冒着引发反制、进而可能重创美国产业的风险；要么否决这项...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T18:46:11.000Z",
+            "knownAt": "2026-12-23T19:13:22.085Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-1b0068018a21b001",
+            "type": "event",
+            "label": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
+            "summary": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
+            "source": "BBC World",
+            "publishedAt": "2026-12-23T18:43:15.000Z",
+            "knownAt": "2026-12-23T18:47:44.413Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-f8b5b74fd27e1f2f",
+            "type": "event",
+            "label": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
+            "summary": "The strikes on bridges come as Ukraine says it has successfully launched a new domestically produced ballistic missile.",
+            "source": "BBC World",
+            "publishedAt": "2026-12-22T21:32:03.000Z",
+            "knownAt": "2026-12-22T21:35:36.209Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-669b441916be1353",
+            "type": "event",
+            "label": "U.S. Stocks Fall as AI, War Worries Return",
+            "summary": "U.S. stocks fell as the return of artificial-intelligence and Strait of Hormuz jitters moderated recent gains.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-22T21:39:00.000Z",
+            "knownAt": "2026-12-22T21:45:36.003Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-7c4b496817b3a3a0",
+            "type": "event",
+            "label": "美国债市：国债大体持稳 20年期国债发行表现强劲但收益率曲线仍趋陡",
+            "summary": "美国国债收益率曲线周二小幅趋陡，尾盘短端和中段收益率日内略有下降，长端收益率则小幅走高。市场波动有限，与周一收盘相比，各期限收益率变动幅度基本在两个基点以内。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T21:45:43.000Z",
+            "knownAt": "2026-12-22T21:46:14.573Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-5dca5b4939deb735",
+            "type": "event",
+            "label": "Basic Materials Roundup: Market Talk",
+            "summary": "Find insight on gold futures, Capstone Copper, Southern Cross and more in the latest Market Talks covering Basic Materials.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-22T21:58:00.000Z",
+            "knownAt": "2026-12-22T22:01:15.014Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-227771e52ce3ff09",
+            "type": "event",
+            "label": "美国股市：纳斯达克100指数止步四连涨 AI芯片出口管制法案冲击市场",
+            "summary": "纳斯达克100指数周二下跌，结束连续四个交易日的涨势，英伟达等大型半导体公司领跌。 受假期影响，本周交易日减少，纳斯达克100指数周二下跌1.3%。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T22:23:52.000Z",
+            "knownAt": "2026-12-22T22:26:58.474Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "c4f27bc33e059447",
+          "P-RETURN20": "743de7830b9996bf",
+          "F-cny": "dfb7af95041d6617",
+          "F-usd": "509f85977d2d6e91",
+          "F-realRates": "3133e2a909bcd1b7",
+          "F-risk": "d04059a932a51acb",
+          "F-nominal2y": "4bc7c07370426ee3",
+          "F-yieldCurve": "c4380d8fd39e4d2d",
+          "F-oil": "e5086eab30889113",
+          "F-positioning": "b3f2b71037dd0114",
+          "F-inflation": "b7a687e26f3e5144",
+          "F-broadUsd": "99e9e352eaa381fa",
+          "F-sofr": "6f0b6b897fd4d815",
+          "N-07253cbf9ecff4ed": "5712616d4c1fba8f",
+          "N-d3f818dea1fa36b0": "72eefa2bbdaed03d",
+          "N-cd4d69dadcade790": "164f2cbc43210dac",
+          "N-eaef6445fddac101": "ddc95eb2c1d650be",
+          "N-1b0068018a21b001": "4c9f1edd958e89c3",
+          "N-227771e52ce3ff09": "60e745711dd5be97",
+          "N-5dca5b4939deb735": "fbba6daf75e592f9",
+          "N-7c4b496817b3a3a0": "e1f3edab025b4ea1",
+          "N-669b441916be1353": "7bd30a2b857b71a7",
+          "N-f8b5b74fd27e1f2f": "9ff624e8166c4fe8"
         }
       }
     }
