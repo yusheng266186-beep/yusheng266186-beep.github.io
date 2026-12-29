@@ -3157,6 +3157,293 @@
           "N-24b6bd1c6172f1ea": "84c446cea6b778c6"
         }
       }
+    },
+    {
+      "schema": 1,
+      "key": "bd04ff0ef940d819cf138da9595c2c13ab6549db6ed6e53b7bae1273cf593e10",
+      "ids": [
+        "N-10f7ce6e627c188c",
+        "N-2f80db3dd06af543",
+        "N-3cf0f8137f42f1b1",
+        "N-58f8c2d3679d6bd7",
+        "N-7671101d0e775a31",
+        "N-b00650bd9acbce2f",
+        "N-b6ab7518268d5b7e",
+        "N-b82c88ff702b62f3",
+        "N-f0597b326421562e",
+        "N-f4bc0ae5e26406c3"
+      ],
+      "fingerprints": {
+        "N-10f7ce6e627c188c": "63835c42ed6d2d72",
+        "N-2f80db3dd06af543": "734f5fa3df7dc523",
+        "N-3cf0f8137f42f1b1": "53a4592f1d3f5e91",
+        "N-58f8c2d3679d6bd7": "c670b055dacbf269",
+        "N-7671101d0e775a31": "d0082cff190924a3",
+        "N-b00650bd9acbce2f": "edfdbddf29801979",
+        "N-b6ab7518268d5b7e": "289d292f37175489",
+        "N-b82c88ff702b62f3": "0d500b8af8bbc2be",
+        "N-f0597b326421562e": "5d6facfcf750af18",
+        "N-f4bc0ae5e26406c3": "7d174c1ab751d78c"
+      },
+      "input": {
+        "asOf": "2026-12-29T15:16:34.031Z",
+        "anchor": "2026-12-29",
+        "inputKey": "40d47fa0758e589c",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-29T15:30:00+08:00",
+            "knownAt": "2026-12-29T08:06:37.639Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-29T15:30:00+08:00",
+            "knownAt": "2026-12-29T08:06:37.639Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-28T20:53:27.776Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-29T02:40:17.405Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-28T20:53:27.776Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-28T20:53:27.776Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-23T20:30:11.588Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-28T20:53:27.776Z",
+            "observedChange": "10 年盈亏平衡通胀近似上升"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-24T00:00:00Z",
+            "knownAt": "2026-12-28T21:24:12.148Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-29T13:03:20.483Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-b00650bd9acbce2f",
+            "type": "event",
+            "label": "【沥燃日报】原油反弹沥青领涨超4%，裂解价差明显修复",
+            "summary": "来源：能源研发中心 【燃料油】 期货：12月28日国内白天收盘，主力FU2703收3692元/吨，涨幅2.50%，持仓14.46万手，日增仓+7040手；主力LU2702日收4455元/吨，涨幅1.32%...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-28T22:36:00.000Z",
+            "knownAt": "2026-12-29T00:17:36.605Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-58f8c2d3679d6bd7",
+            "type": "event",
+            "label": "Dollar Strengthens After U.S. Attack on Cuba",
+            "summary": "The dollar rose against other developed-market currencies due to safe-haven demand after President Trump said the U.S. attacked a Cuban naval shipyard in Havana.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-28T19:00:00.000Z",
+            "knownAt": "2026-12-28T19:06:27.082Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-3cf0f8137f42f1b1",
+            "type": "event",
+            "label": "In a Weird 2026, Gold Often Traded More Like a Stock Than a Safe Haven",
+            "summary": "The precious metal has usually fallen with the S&P 500 since September.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-28T17:23:00.000Z",
+            "knownAt": "2026-12-29T08:37:40.114Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-7671101d0e775a31",
+            "type": "event",
+            "label": "特朗普可能于1月1日将加拿大汽车及零部件关税提高至50%",
+            "summary": "要点美国总统唐纳德・特朗普曾在 8 月威胁，自 1 月 1 日起将加拿大汽车、卡车和汽车零部件的美国关税提高至 50%。北美汽车制造商和供应商一直在关注谈判进展；零部件在装...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-28T14:24:17.000Z",
+            "knownAt": "2026-12-28T14:25:37.983Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-f4bc0ae5e26406c3",
+            "type": "event",
+            "label": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+            "summary": "President Donald Trump announced the Jan. 1 deadline in a Truth Social post in August amid a lack of progress in trade talks between the countries.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-28T13:00:41.000Z",
+            "knownAt": "2026-12-28T13:19:07.821Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-f0597b326421562e",
+            "type": "event",
+            "label": "AI乐观情绪重燃美联储加息预期 新西兰元反弹面临关键考验",
+            "summary": "文章来源：新华财经 新华财经北京12月23日电 周三亚洲交易时段，新西兰元兑美元在两周高位附近盘整，等待有效突破0.5400关口，以延续自2009年3月以来最低水平开启的反弹行...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T02:18:04.000Z",
+            "knownAt": "2026-12-23T03:43:14.373Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-b6ab7518268d5b7e",
+            "type": "event",
+            "label": "美联储主席考虑取消点阵图，利率定价标尺或将消失",
+            "summary": "文章来源：汇通财经 美联储主席凯文·沃什（Kevin Warsh）传出意向，计划调整甚至废除市场用来预判利率路径的点阵图。相关消息在2026年12月21日周一传出...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T02:40:00.000Z",
+            "knownAt": "2026-12-23T03:43:14.373Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-b82c88ff702b62f3",
+            "type": "event",
+            "label": "瑞银：老铺黄金维持“买入”评级 目标价由600港元降至350港元",
+            "summary": "瑞银发布研报称，覆盖老铺黄金（06181），将目标价由600港元降至350港元，维持“买入”评级。该行下调2026至2028年每股盈利预测21%、49%及48%...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T04:46:00.000Z",
+            "knownAt": "2026-12-23T04:49:52.336Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-10f7ce6e627c188c",
+            "type": "event",
+            "label": "韩国央行：网络威胁、AI投资放缓和私营部门债务可能带来金融稳定风险",
+            "summary": "韩国央行周三表示，日益扩大的网络威胁、人工智能（AI）相关投资的收缩、全球货币政策紧缩，以及私营部门财务稳健性较弱，这些因素可能会损害韩国的金融稳定。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T04:59:32.000Z",
+            "knownAt": "2026-12-23T05:00:30.364Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-2f80db3dd06af543",
+            "type": "event",
+            "label": "光大期货1223黄金点评：市场聚焦今晚PCE数据，黄金短线失守3600美元/盎司",
+            "summary": "隔夜伦敦现货黄金震荡走弱，盘中跌至3600美元/盎司下方，COMEX黄金期货、沪金主力合约同步低走。鹰派定价继续主导盘面，CME美联储观察12月23日数据显示...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T05:39:31.000Z",
+            "knownAt": "2026-12-23T05:41:19.078Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "02f8969d59fa2517",
+          "P-RETURN20": "416741f7612f865b",
+          "F-cny": "bc5a09d3281e135b",
+          "F-usd": "c4f0d6f2c667d140",
+          "F-realRates": "818d7ba9b32428dd",
+          "F-risk": "11f9a919b4e7029d",
+          "F-nominal2y": "110541bbe173c1ff",
+          "F-yieldCurve": "cab71e22f74ec9fc",
+          "F-positioning": "b3f2b71037dd0114",
+          "F-inflation": "b93be4686933cd02",
+          "F-broadUsd": "065625c551d7eac9",
+          "F-sofr": "11f974a7af32bb4d",
+          "N-b00650bd9acbce2f": "edfdbddf29801979",
+          "N-58f8c2d3679d6bd7": "c670b055dacbf269",
+          "N-3cf0f8137f42f1b1": "53a4592f1d3f5e91",
+          "N-7671101d0e775a31": "d0082cff190924a3",
+          "N-f4bc0ae5e26406c3": "7d174c1ab751d78c",
+          "N-2f80db3dd06af543": "734f5fa3df7dc523",
+          "N-10f7ce6e627c188c": "63835c42ed6d2d72",
+          "N-b82c88ff702b62f3": "0d500b8af8bbc2be",
+          "N-b6ab7518268d5b7e": "289d292f37175489",
+          "N-f0597b326421562e": "5d6facfcf750af18"
+        }
+      }
     }
   ],
   "accepted": [
