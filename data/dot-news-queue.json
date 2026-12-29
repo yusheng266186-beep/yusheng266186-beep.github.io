@@ -3,293 +3,6 @@
   "jobs": [
     {
       "schema": 1,
-      "key": "36d81eb0b373f4071ec0ed9221eddad8954f1ba99c6f5ea44ad619942390766d",
-      "ids": [
-        "N-227771e52ce3ff09",
-        "N-24b6bd1c6172f1ea",
-        "N-47688e11d3d88ea5",
-        "N-5834377c59dc6d0c",
-        "N-88f2360876384834",
-        "N-9003b5eb94bc88e3",
-        "N-b1bed89335cbe7e3",
-        "N-bc1b3cc2bb8deba2",
-        "N-eb319950ce47d444",
-        "N-f0597b326421562e"
-      ],
-      "fingerprints": {
-        "N-227771e52ce3ff09": "60e745711dd5be97",
-        "N-24b6bd1c6172f1ea": "84c446cea6b778c6",
-        "N-47688e11d3d88ea5": "233497432813af27",
-        "N-5834377c59dc6d0c": "305311ab25c497e9",
-        "N-88f2360876384834": "ca7581e4f201d424",
-        "N-9003b5eb94bc88e3": "c5c7e055b6656e1f",
-        "N-b1bed89335cbe7e3": "116da9a4e080dacc",
-        "N-bc1b3cc2bb8deba2": "39537af721563ecd",
-        "N-eb319950ce47d444": "29e4d27cdf5bec6c",
-        "N-f0597b326421562e": "5d6facfcf750af18"
-      },
-      "input": {
-        "asOf": "2026-12-29T12:43:33.490Z",
-        "anchor": "2026-12-29",
-        "inputKey": "50eddacb831ec1a1",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-29T15:30:00+08:00",
-            "knownAt": "2026-12-29T08:06:37.639Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-29T15:30:00+08:00",
-            "knownAt": "2026-12-29T08:06:37.639Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-28T15:01:15.313Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-28T15:01:15.313Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-28T20:53:27.776Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-29T02:40:17.405Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-28T20:53:27.776Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-28T20:53:27.776Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-23T20:30:11.588Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-28T20:53:27.776Z",
-            "observedChange": "10 年盈亏平衡通胀近似上升"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-24T00:00:00Z",
-            "knownAt": "2026-12-28T21:24:12.148Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-24T00:00:00Z",
-            "knownAt": "2026-12-28T13:04:04.811Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-47688e11d3d88ea5",
-            "type": "event",
-            "label": "股市震荡、利率下行环境下，配置底仓如何选？",
-            "summary": "近期权益市场波动加剧，叠加国内利率中枢稳步下行，多家银行接连下调存款利率，普通投资者的闲钱理财面临收益缩水与资产波动的双重考验。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-29T05:00:08.000Z",
-            "knownAt": "2026-12-29T05:02:51.164Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-88f2360876384834",
-            "type": "event",
-            "label": "伊朗称三艘油轮在霍尔木兹海峡附近触雷",
-            "summary": "据伊朗伊斯兰革命卫队官方媒体Sepah News报道，在过去几小时内，三艘油轮在霍尔木兹海峡附近海域触雷并起火。报道称，一艘油轮在阿曼海塞卜港（Khasab）以北水域触雷...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-29T04:27:53.000Z",
-            "knownAt": "2026-12-29T04:32:14.277Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-5834377c59dc6d0c",
-            "type": "event",
-            "label": "The Iran war tested crypto. Here&apos;s how Dubai and bitcoin fared",
-            "summary": "The Iran war disrupted Dubai's crypto industry, but exchange flows recovered within weeks. Oil prices and U.S. sanctions could shape what happens in 2027.",
-            "source": "CNBC Top News",
-            "publishedAt": "2026-12-29T03:44:43.000Z",
-            "knownAt": "2026-12-29T03:46:00.050Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-b1bed89335cbe7e3",
-            "type": "event",
-            "label": "高盛前瞻：为何无惧2027年美股面临的最大宏观“拦路虎”",
-            "summary": "站在2026年岁末展望即将到来的2027年，华尔街投资者普遍对一个核心宏观变量感到焦虑——美联储的紧缩货币政策路径。在经历了2026年两次加息之后，当前利率期货市场定价显示...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-29T02:53:08.000Z",
-            "knownAt": "2026-12-29T03:10:21.402Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-bc1b3cc2bb8deba2",
-            "type": "event",
-            "label": "美军在霍尔木兹海峡摧毁一艘试图布雷的伊朗无人艇",
-            "summary": "美国中央司令部在社交平台X上发帖称，美军12月28日摧毁了一架涉嫌试图在霍尔木兹海峡布雷的伊朗无人水面艇。帖子称，伊朗伊斯兰革命卫队从伊朗中部沿海地区发射了这艘无人...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-28T23:58:05.000Z",
-            "knownAt": "2026-12-29T00:17:36.605Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-eb319950ce47d444",
-            "type": "event",
-            "label": "泽连斯基与特朗普通话 称美国防空拦截导弹将很快运抵乌克兰",
-            "summary": "乌克兰总统泽连斯基周二与美国总统特朗普通电话后表示，乌克兰将很快收到美国提供的防空拦截导弹。 “近日，拦截导弹的交付工作又向前迈进了一步...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T17:02:03.000Z",
-            "knownAt": "2026-12-22T17:05:44.585Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-227771e52ce3ff09",
-            "type": "event",
-            "label": "美国股市：纳斯达克100指数止步四连涨 AI芯片出口管制法案冲击市场",
-            "summary": "纳斯达克100指数周二下跌，结束连续四个交易日的涨势，英伟达等大型半导体公司领跌。 受假期影响，本周交易日减少，纳斯达克100指数周二下跌1.3%。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T22:23:52.000Z",
-            "knownAt": "2026-12-22T22:26:58.474Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-9003b5eb94bc88e3",
-            "type": "event",
-            "label": "Minutes of the Monetary Policy Meeting on October 29 and 30, 2026",
-            "summary": "",
-            "source": "日本银行",
-            "publishedAt": "2026-12-22T23:50:00.000Z",
-            "knownAt": "2026-12-22T23:53:13.662Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-24b6bd1c6172f1ea",
-            "type": "event",
-            "label": "美元指数22日下跌",
-            "summary": "来源：新华社新华社纽约12月22日电 美元指数22日下跌。衡量美元对六种主要货币的美元指数当天下跌0.04%，在汇市尾市收于106.109。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T23:32:00.000Z",
-            "knownAt": "2026-12-22T23:58:14.345Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-f0597b326421562e",
-            "type": "event",
-            "label": "AI乐观情绪重燃美联储加息预期 新西兰元反弹面临关键考验",
-            "summary": "文章来源：新华财经 新华财经北京12月23日电 周三亚洲交易时段，新西兰元兑美元在两周高位附近盘整，等待有效突破0.5400关口，以延续自2009年3月以来最低水平开启的反弹行...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-23T02:18:04.000Z",
-            "knownAt": "2026-12-23T03:43:14.373Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "d86f2207d3948a13",
-          "P-RETURN20": "358922c9bc69e447",
-          "F-cny": "18d106f5e9cefe75",
-          "F-usd": "7ffb3eba4da65a3a",
-          "F-realRates": "818d7ba9b32428dd",
-          "F-risk": "11f9a919b4e7029d",
-          "F-nominal2y": "110541bbe173c1ff",
-          "F-yieldCurve": "cab71e22f74ec9fc",
-          "F-positioning": "b3f2b71037dd0114",
-          "F-inflation": "b93be4686933cd02",
-          "F-broadUsd": "065625c551d7eac9",
-          "F-sofr": "f58f37b3e3b72d55",
-          "N-47688e11d3d88ea5": "233497432813af27",
-          "N-88f2360876384834": "ca7581e4f201d424",
-          "N-5834377c59dc6d0c": "305311ab25c497e9",
-          "N-b1bed89335cbe7e3": "116da9a4e080dacc",
-          "N-bc1b3cc2bb8deba2": "39537af721563ecd",
-          "N-f0597b326421562e": "5d6facfcf750af18",
-          "N-9003b5eb94bc88e3": "c5c7e055b6656e1f",
-          "N-24b6bd1c6172f1ea": "84c446cea6b778c6",
-          "N-227771e52ce3ff09": "60e745711dd5be97",
-          "N-eb319950ce47d444": "29e4d27cdf5bec6c"
-        }
-      }
-    },
-    {
-      "schema": 1,
       "key": "e664119a54ee72be35a0be0a82253b48abda5a93c56b9263089ac784e951f192",
       "ids": [
         "N-0130cf96d29410b2",
@@ -2873,293 +2586,6 @@
     },
     {
       "schema": 1,
-      "key": "1698910b634038d5c83fdcd7a2b85e93b95ae41367f6332677e49a6e8c06216b",
-      "ids": [
-        "N-088bd043ed45d91f",
-        "N-1d8e390bf59ee8f9",
-        "N-26028b1df947e4b1",
-        "N-36492d00d8a1a28a",
-        "N-36dffe7c01c3e84c",
-        "N-3d4e86f4077b6e5a",
-        "N-84846b1e66872316",
-        "N-88385db8bc8be44a",
-        "N-94c054eeecb98b94",
-        "N-fa2e341a01819a3e"
-      ],
-      "fingerprints": {
-        "N-088bd043ed45d91f": "c0dd2dc61757f3b6",
-        "N-1d8e390bf59ee8f9": "d67b15108d9c3a38",
-        "N-26028b1df947e4b1": "916c73c27cd505a6",
-        "N-36492d00d8a1a28a": "56f08757a0af932f",
-        "N-36dffe7c01c3e84c": "a93226adeab92df5",
-        "N-3d4e86f4077b6e5a": "03bd13a8ff460a76",
-        "N-84846b1e66872316": "b951807a9e322ce6",
-        "N-88385db8bc8be44a": "cffea02807276916",
-        "N-94c054eeecb98b94": "054a283c3ef7447a",
-        "N-fa2e341a01819a3e": "f1d173b94e624d25"
-      },
-      "input": {
-        "asOf": "2026-12-29T14:35:37.773Z",
-        "anchor": "2026-12-29",
-        "inputKey": "0dc28de624df1296",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-12-29T15:30:00+08:00",
-            "knownAt": "2026-12-29T08:06:37.639Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-12-29T15:30:00+08:00",
-            "knownAt": "2026-12-29T08:06:37.639Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-28T15:01:15.313Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-28T15:01:15.313Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-28T20:53:27.776Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-29T02:40:17.405Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-28T20:53:27.776Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-28T20:53:27.776Z",
-            "observedChange": "10 年减 2 年利差下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-23T20:30:11.588Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-28T20:53:27.776Z",
-            "observedChange": "10 年盈亏平衡通胀近似上升"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-24T00:00:00Z",
-            "knownAt": "2026-12-28T21:24:12.148Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-29T13:03:20.483Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-84846b1e66872316",
-            "type": "event",
-            "label": "Treasury yields rise, leaving 10-year yield above 5%, as investors look ahead to Fed minutes",
-            "summary": "Treasury yields rose Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday.",
-            "source": "CNBC Top News",
-            "publishedAt": "2026-12-29T13:09:44.000Z",
-            "knownAt": "2026-12-29T13:13:22.571Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-88385db8bc8be44a",
-            "type": "event",
-            "label": "Treasury and European Bond Yields Climb Due to Geopolitical Concerns",
-            "summary": "Treasury yields rose along with their European counterparts after fresh Middle East attacks and U.S. strikes in Cuba revived geopolitical concerns.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-29T13:07:00.000Z",
-            "knownAt": "2026-12-29T13:13:22.571Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-94c054eeecb98b94",
-            "type": "event",
-            "label": "Trump says U.S. has &apos;total control&apos; of Hormuz as Iran questions Washington&apos;s commitment to talks",
-            "summary": "Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.",
-            "source": "CNBC Top News",
-            "publishedAt": "2026-12-29T13:00:11.000Z",
-            "knownAt": "2026-12-29T13:03:22.160Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-26028b1df947e4b1",
-            "type": "event",
-            "label": "Holiday-Thinned Trade Could Exaggerate Dollar Moves",
-            "summary": "The DXY dollar index was steady at 106.408. XS.com said the currency was vulnerable to exaggerated moves in reaction to geopolitical headlines and year-end positioning adjustments during thin trade.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-29T11:54:00.000Z",
-            "knownAt": "2026-12-29T12:01:52.815Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-fa2e341a01819a3e",
-            "type": "event",
-            "label": "Stock Market Today: Treasury Yields Rise, Dow Opens Flat",
-            "summary": "High borrowing costs and uncertainty around the fate of the AI trade weigh on investors",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-29T09:59:19.000Z",
-            "knownAt": "2026-12-29T14:35:35.127Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-36492d00d8a1a28a",
-            "type": "event",
-            "label": "Trump says Democrats gave Iran a &apos;Hope Certificate&apos; after Senate defense bill vote",
-            "summary": "The senate fell four votes short of advancing the annual defense bill as Democrats sought limits on Trump's authority to launch further strikes on Iran.",
-            "source": "CNBC Top News",
-            "publishedAt": "2026-12-22T14:59:50.000Z",
-            "knownAt": "2026-12-22T15:02:24.417Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-36dffe7c01c3e84c",
-            "type": "event",
-            "label": "法国国债管理局：明年计划净发行创纪录的3400亿欧元债券",
-            "summary": "根据初步国家融资计划，法国国债管理局（AFT）计划2027年发行创纪录的3，400亿欧元中长期债券，扣除债券回购。 这一规模较2026年增加约10%。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T14:45:18.000Z",
-            "knownAt": "2026-12-22T15:13:08.936Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-088bd043ed45d91f",
-            "type": "event",
-            "label": "2.1万亿美元债务压顶 最脆弱借款人的苦日子还在后头",
-            "summary": "近五年前美联储当开始快速加息时，从私募股权公司到贷款机构和借款人，各方都决定推迟承受阵痛。他们押注央行最终将遏制通胀，使借贷成本重新下降、估值回升。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-22T15:34:10.000Z",
-            "knownAt": "2026-12-22T15:38:06.129Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-1d8e390bf59ee8f9",
-            "type": "event",
-            "label": "关于2027年度相关品种交易手续费率的通知",
-            "summary": "上海黄金交易所官方公告",
-            "source": "上海黄金交易所",
-            "publishedAt": "2026-12-22T15:59:59.000Z",
-            "knownAt": "2026-12-22T15:58:53.650Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-3d4e86f4077b6e5a",
-            "type": "event",
-            "label": "关于调整白银延期合约延期补偿费率的通知",
-            "summary": "上海黄金交易所官方公告",
-            "source": "上海黄金交易所",
-            "publishedAt": "2026-12-22T15:59:59.000Z",
-            "knownAt": "2026-12-22T15:58:53.650Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "02f8969d59fa2517",
-          "P-RETURN20": "416741f7612f865b",
-          "F-cny": "18d106f5e9cefe75",
-          "F-usd": "7ffb3eba4da65a3a",
-          "F-realRates": "818d7ba9b32428dd",
-          "F-risk": "11f9a919b4e7029d",
-          "F-nominal2y": "110541bbe173c1ff",
-          "F-yieldCurve": "cab71e22f74ec9fc",
-          "F-positioning": "b3f2b71037dd0114",
-          "F-inflation": "b93be4686933cd02",
-          "F-broadUsd": "065625c551d7eac9",
-          "F-sofr": "11f974a7af32bb4d",
-          "N-84846b1e66872316": "b951807a9e322ce6",
-          "N-88385db8bc8be44a": "cffea02807276916",
-          "N-94c054eeecb98b94": "054a283c3ef7447a",
-          "N-26028b1df947e4b1": "916c73c27cd505a6",
-          "N-fa2e341a01819a3e": "f1d173b94e624d25",
-          "N-1d8e390bf59ee8f9": "d67b15108d9c3a38",
-          "N-3d4e86f4077b6e5a": "03bd13a8ff460a76",
-          "N-088bd043ed45d91f": "c0dd2dc61757f3b6",
-          "N-36492d00d8a1a28a": "56f08757a0af932f",
-          "N-36dffe7c01c3e84c": "a93226adeab92df5"
-        }
-      }
-    },
-    {
-      "schema": 1,
       "key": "b3a1c31e4b8bf8ca1b94fd17cabffe28db21a72ab892d33f5cfb6d2d407a1ac0",
       "ids": [
         "N-13d7388a0c80d9e8",
@@ -3442,6 +2868,293 @@
           "N-f69143766233f71c": "3df7a4978af7e22b",
           "N-30f58f0f622d0d45": "1fdb6a075299c879",
           "N-70b85e642d626738": "c4f301ac3bfe1af2"
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "key": "dc6b6dd1061f2d15733c682c4386430d7ed42975f3b1989243f025b43b23b7b1",
+      "ids": [
+        "N-088bd043ed45d91f",
+        "N-1d8e390bf59ee8f9",
+        "N-26028b1df947e4b1",
+        "N-36492d00d8a1a28a",
+        "N-3d4e86f4077b6e5a",
+        "N-84846b1e66872316",
+        "N-88385db8bc8be44a",
+        "N-94c054eeecb98b94",
+        "N-eb319950ce47d444",
+        "N-fa2e341a01819a3e"
+      ],
+      "fingerprints": {
+        "N-088bd043ed45d91f": "c0dd2dc61757f3b6",
+        "N-1d8e390bf59ee8f9": "d67b15108d9c3a38",
+        "N-26028b1df947e4b1": "916c73c27cd505a6",
+        "N-36492d00d8a1a28a": "56f08757a0af932f",
+        "N-3d4e86f4077b6e5a": "03bd13a8ff460a76",
+        "N-84846b1e66872316": "0120f7131af8fd8d",
+        "N-88385db8bc8be44a": "cffea02807276916",
+        "N-94c054eeecb98b94": "054a283c3ef7447a",
+        "N-eb319950ce47d444": "29e4d27cdf5bec6c",
+        "N-fa2e341a01819a3e": "f1d173b94e624d25"
+      },
+      "input": {
+        "asOf": "2026-12-29T14:45:39.060Z",
+        "anchor": "2026-12-29",
+        "inputKey": "9021ef833fd5695b",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-29T15:30:00+08:00",
+            "knownAt": "2026-12-29T08:06:37.639Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-29T15:30:00+08:00",
+            "knownAt": "2026-12-29T08:06:37.639Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-28T15:01:15.313Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-28T15:01:15.313Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-28T20:53:27.776Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-29T02:40:17.405Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-28T20:53:27.776Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-28T20:53:27.776Z",
+            "observedChange": "10 年减 2 年利差下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-23T20:30:11.588Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-28T20:53:27.776Z",
+            "observedChange": "10 年盈亏平衡通胀近似上升"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-24T00:00:00Z",
+            "knownAt": "2026-12-28T21:24:12.148Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-29T13:03:20.483Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-84846b1e66872316",
+            "type": "event",
+            "label": "Treasury yields rise, leaving 10-year yield above 5%, as investors look ahead to Fed minutes",
+            "summary": "Treasury yields rose Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-29T14:41:01.000Z",
+            "knownAt": "2026-12-29T14:45:37.035Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-88385db8bc8be44a",
+            "type": "event",
+            "label": "Treasury and European Bond Yields Climb Due to Geopolitical Concerns",
+            "summary": "Treasury yields rose along with their European counterparts after fresh Middle East attacks and U.S. strikes in Cuba revived geopolitical concerns.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-29T13:07:00.000Z",
+            "knownAt": "2026-12-29T13:13:22.571Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-94c054eeecb98b94",
+            "type": "event",
+            "label": "Trump says U.S. has &apos;total control&apos; of Hormuz as Iran questions Washington&apos;s commitment to talks",
+            "summary": "Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-29T13:00:11.000Z",
+            "knownAt": "2026-12-29T13:03:22.160Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-26028b1df947e4b1",
+            "type": "event",
+            "label": "Holiday-Thinned Trade Could Exaggerate Dollar Moves",
+            "summary": "The DXY dollar index was steady at 106.408. XS.com said the currency was vulnerable to exaggerated moves in reaction to geopolitical headlines and year-end positioning adjustments during thin trade.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-29T11:54:00.000Z",
+            "knownAt": "2026-12-29T12:01:52.815Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-fa2e341a01819a3e",
+            "type": "event",
+            "label": "Stock Market Today: Treasury Yields Rise, Dow Opens Flat",
+            "summary": "High borrowing costs and uncertainty around the fate of the AI trade weigh on investors",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-29T09:59:19.000Z",
+            "knownAt": "2026-12-29T14:35:35.127Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-36492d00d8a1a28a",
+            "type": "event",
+            "label": "Trump says Democrats gave Iran a &apos;Hope Certificate&apos; after Senate defense bill vote",
+            "summary": "The senate fell four votes short of advancing the annual defense bill as Democrats sought limits on Trump's authority to launch further strikes on Iran.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-22T14:59:50.000Z",
+            "knownAt": "2026-12-22T15:02:24.417Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-088bd043ed45d91f",
+            "type": "event",
+            "label": "2.1万亿美元债务压顶 最脆弱借款人的苦日子还在后头",
+            "summary": "近五年前美联储当开始快速加息时，从私募股权公司到贷款机构和借款人，各方都决定推迟承受阵痛。他们押注央行最终将遏制通胀，使借贷成本重新下降、估值回升。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T15:34:10.000Z",
+            "knownAt": "2026-12-22T15:38:06.129Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-1d8e390bf59ee8f9",
+            "type": "event",
+            "label": "关于2027年度相关品种交易手续费率的通知",
+            "summary": "上海黄金交易所官方公告",
+            "source": "上海黄金交易所",
+            "publishedAt": "2026-12-22T15:59:59.000Z",
+            "knownAt": "2026-12-22T15:58:53.650Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-3d4e86f4077b6e5a",
+            "type": "event",
+            "label": "关于调整白银延期合约延期补偿费率的通知",
+            "summary": "上海黄金交易所官方公告",
+            "source": "上海黄金交易所",
+            "publishedAt": "2026-12-22T15:59:59.000Z",
+            "knownAt": "2026-12-22T15:58:53.650Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-eb319950ce47d444",
+            "type": "event",
+            "label": "泽连斯基与特朗普通话 称美国防空拦截导弹将很快运抵乌克兰",
+            "summary": "乌克兰总统泽连斯基周二与美国总统特朗普通电话后表示，乌克兰将很快收到美国提供的防空拦截导弹。 “近日，拦截导弹的交付工作又向前迈进了一步...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-22T17:02:03.000Z",
+            "knownAt": "2026-12-22T17:05:44.585Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "02f8969d59fa2517",
+          "P-RETURN20": "416741f7612f865b",
+          "F-cny": "18d106f5e9cefe75",
+          "F-usd": "7ffb3eba4da65a3a",
+          "F-realRates": "818d7ba9b32428dd",
+          "F-risk": "11f9a919b4e7029d",
+          "F-nominal2y": "110541bbe173c1ff",
+          "F-yieldCurve": "cab71e22f74ec9fc",
+          "F-positioning": "b3f2b71037dd0114",
+          "F-inflation": "b93be4686933cd02",
+          "F-broadUsd": "065625c551d7eac9",
+          "F-sofr": "11f974a7af32bb4d",
+          "N-84846b1e66872316": "0120f7131af8fd8d",
+          "N-88385db8bc8be44a": "cffea02807276916",
+          "N-94c054eeecb98b94": "054a283c3ef7447a",
+          "N-26028b1df947e4b1": "916c73c27cd505a6",
+          "N-fa2e341a01819a3e": "f1d173b94e624d25",
+          "N-eb319950ce47d444": "29e4d27cdf5bec6c",
+          "N-1d8e390bf59ee8f9": "d67b15108d9c3a38",
+          "N-3d4e86f4077b6e5a": "03bd13a8ff460a76",
+          "N-088bd043ed45d91f": "c0dd2dc61757f3b6",
+          "N-36492d00d8a1a28a": "56f08757a0af932f"
         }
       }
     }
