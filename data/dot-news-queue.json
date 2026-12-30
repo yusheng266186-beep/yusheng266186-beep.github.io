@@ -3157,6 +3157,293 @@
           "N-dd244502a345c734": "bcc25b4eff023394"
         }
       }
+    },
+    {
+      "schema": 1,
+      "key": "e581b0439c61b4da921b9dde94a4dec2ec1903c8db03edc0b0f0c57bdb58136e",
+      "ids": [
+        "N-1c8c910c10f3dffc",
+        "N-25abe0ee27073302",
+        "N-341de46cbe645548",
+        "N-3856a5401cae1474",
+        "N-6a4498b8008d6e54",
+        "N-6ad7d22c21a29ef8",
+        "N-8b5889d27e962f90",
+        "N-d8bcae705a8ddf0a",
+        "N-f33737c3b330da5d",
+        "N-f95b77bc4de8d2fa"
+      ],
+      "fingerprints": {
+        "N-1c8c910c10f3dffc": "db21d839c0825e27",
+        "N-25abe0ee27073302": "8551a816a3de8ee2",
+        "N-341de46cbe645548": "854024c011a8ae34",
+        "N-3856a5401cae1474": "12eb7616c26fffee",
+        "N-6a4498b8008d6e54": "17b550713294dd29",
+        "N-6ad7d22c21a29ef8": "ccaa77dac273acda",
+        "N-8b5889d27e962f90": "4c9cd67b4909485f",
+        "N-d8bcae705a8ddf0a": "96c4b02ff5222f8f",
+        "N-f33737c3b330da5d": "7c4052bdebad1a99",
+        "N-f95b77bc4de8d2fa": "72457eaa959f4968"
+      },
+      "input": {
+        "asOf": "2026-12-30T13:09:07.910Z",
+        "anchor": "2026-12-30",
+        "inputKey": "9e9769e300a4198f",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-30T15:30:00+08:00",
+            "knownAt": "2026-12-30T08:07:43.558Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-30T15:30:00+08:00",
+            "knownAt": "2026-12-30T08:07:43.558Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-30T02:30:58.571Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "10 年减 2 年利差上升"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-23T20:30:11.588Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "10 年盈亏平衡通胀近似上升"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-24T00:00:00Z",
+            "knownAt": "2026-12-28T21:24:12.148Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-30T13:03:59.707Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-d8bcae705a8ddf0a",
+            "type": "event",
+            "label": "Treasury and European Yields Rise on Improved Risk Sentiment, Oil Gains",
+            "summary": "Treasury yields rose along with their European counterparts after fresh Middle East attacks and the U.S. strike in Cuba revived geopolitical concerns.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-29T21:02:00.000Z",
+            "knownAt": "2026-12-29T21:54:46.394Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-f95b77bc4de8d2fa",
+            "type": "event",
+            "label": "Oil Futures Extend Decline With Market Focus on Middle East",
+            "summary": "Oil futures settled lower with the market making little of Iran&#x2019;s rejection of a U.S. proposal for direct talks unless they include the lifting of U.S. sanctions and the blockade of Iranian ports.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-29T21:01:00.000Z",
+            "knownAt": "2026-12-29T21:02:58.522Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-6a4498b8008d6e54",
+            "type": "event",
+            "label": "特朗普称俄乌将交换1400名战俘 于31日开始新年停火",
+            "summary": "转自：央视新闻 当地时间12月29日，美国总统特朗普表示，根据在阿布扎比会谈上达成的俄乌双方协议，协议涵盖的最后一批1400名战俘将于12月30日和31日在白俄罗斯获释并完成...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T20:21:53.000Z",
+            "knownAt": "2026-12-29T22:20:51.920Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-8b5889d27e962f90",
+            "type": "event",
+            "label": "U.S. Stocks Slip as Treasury Yields Climb",
+            "summary": "U.S. stocks slipped as investors weighed higher borrowing costs against a strong session for artificial-intelligence stocks in Asia.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-29T19:21:00.000Z",
+            "knownAt": "2026-12-29T19:26:41.845Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-f33737c3b330da5d",
+            "type": "event",
+            "label": "Gold Futures Fall As Market Awaits Fed Minutes",
+            "summary": "Gold futures posted back-to-back losses as the U.S. dollar strengthened and yields rose.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-29T19:19:00.000Z",
+            "knownAt": "2026-12-29T19:21:41.035Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-6ad7d22c21a29ef8",
+            "type": "event",
+            "label": "日本11月关键服务业通胀指标维持高位",
+            "summary": "周四公布的数据显示，由于企业持续面临运费和劳动力成本上升，日本服务业通胀的一项关键指标在11月维持高位，令日本央行继续加息的压力不减。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T00:26:15.000Z",
+            "knownAt": "2026-12-24T00:29:29.059Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-341de46cbe645548",
+            "type": "event",
+            "label": "日本11月服务业PPI同比上涨3.7%",
+            "summary": "周四公布的数据显示，11月份日本服务业通胀的一项关键指标仍处于高位；由于企业持续面临货运和劳动力成本上升的压力，日本央行仍面临继续加息的压力。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T00:33:42.000Z",
+            "knownAt": "2026-12-24T00:34:27.905Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-1c8c910c10f3dffc",
+            "type": "event",
+            "label": "美国圣诞节前燃油价格创千禧年以来最高水平",
+            "summary": "受伊朗战争及俄罗斯炼油厂遇袭持续扰乱全球燃料市场影响，美国驾车者正面临2000年有记录以来的最高12月燃油价格。美国汽车协会（AAA）数据显示，12月1日至21日期间...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T00:40:27.000Z",
+            "knownAt": "2026-12-24T00:45:10.117Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-25abe0ee27073302",
+            "type": "event",
+            "label": "开盘|国内期货主力合约跌多涨少，SC原油跌超4%",
+            "summary": "2026年12月24日，早盘开盘，国内期货主力合约跌多涨少，SC原油跌超4%，纯苯跌近4%，低硫燃料油（LU）、燃料油、苯乙烯（EB）、液化石油气（LPG）跌超3%，沥青跌近3%...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T01:00:52.000Z",
+            "knownAt": "2026-12-24T01:05:09.434Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-3856a5401cae1474",
+            "type": "event",
+            "label": "波黑央行黄金储备创历史新高",
+            "summary": "文章来源：新华财经 新华财经萨拉热窝12月24日电（记者解园）波黑中央银行行长亚斯米娜·塞利莫维奇（Jasmina Selimovic）23日在萨拉热窝介绍央行年度工作情况时称...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T07:42:47.000Z",
+            "knownAt": "2026-12-24T08:09:35.777Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "6310ca06d9a9de84",
+          "P-RETURN20": "d6244a75edb3bd93",
+          "F-cny": "bc5a09d3281e135b",
+          "F-usd": "c4f0d6f2c667d140",
+          "F-realRates": "da68356de36f98db",
+          "F-risk": "30d41d33d0a18281",
+          "F-nominal2y": "c259757effb9ebec",
+          "F-yieldCurve": "30249671fcfb2acd",
+          "F-positioning": "b3f2b71037dd0114",
+          "F-inflation": "086a6eb1dc3e1691",
+          "F-broadUsd": "065625c551d7eac9",
+          "F-sofr": "811cb8d271726494",
+          "N-d8bcae705a8ddf0a": "96c4b02ff5222f8f",
+          "N-f95b77bc4de8d2fa": "72457eaa959f4968",
+          "N-6a4498b8008d6e54": "17b550713294dd29",
+          "N-8b5889d27e962f90": "4c9cd67b4909485f",
+          "N-f33737c3b330da5d": "7c4052bdebad1a99",
+          "N-3856a5401cae1474": "12eb7616c26fffee",
+          "N-25abe0ee27073302": "8551a816a3de8ee2",
+          "N-1c8c910c10f3dffc": "db21d839c0825e27",
+          "N-341de46cbe645548": "854024c011a8ae34",
+          "N-6ad7d22c21a29ef8": "ccaa77dac273acda"
+        }
+      }
     }
   ],
   "accepted": [
