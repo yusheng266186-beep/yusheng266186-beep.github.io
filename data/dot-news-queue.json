@@ -2296,6 +2296,293 @@
           "N-21bc4b0785b8dbd3": "601c665d2d28012d"
         }
       }
+    },
+    {
+      "schema": 1,
+      "key": "9261e3b395b2e5db45442737ff708821df2c50298467d250f3927bf7af499c20",
+      "ids": [
+        "N-27b67dc6b66c3e4e",
+        "N-474dc2ab83eb3633",
+        "N-6651ebb5e20b7cf5",
+        "N-889209edcc80ac9b",
+        "N-89ab0991ebf7d539",
+        "N-c65973ecb22d786e",
+        "N-cee78fa1e205537f",
+        "N-d1ad3fa97c2acd51",
+        "N-d927946eca067a3a",
+        "N-fe28f0f2dee95efc"
+      ],
+      "fingerprints": {
+        "N-27b67dc6b66c3e4e": "4a17736959b40403",
+        "N-474dc2ab83eb3633": "d0ed84d58c268937",
+        "N-6651ebb5e20b7cf5": "0d9b9e5cb8dcd5fa",
+        "N-889209edcc80ac9b": "02ecc7d35d15429f",
+        "N-89ab0991ebf7d539": "974fc60562c5d9ab",
+        "N-c65973ecb22d786e": "25202583eb1271b7",
+        "N-cee78fa1e205537f": "f3da4a1adc025eb6",
+        "N-d1ad3fa97c2acd51": "daf8e1c0e81648d6",
+        "N-d927946eca067a3a": "b731721c347f5e48",
+        "N-fe28f0f2dee95efc": "26e5f5b1e17bf205"
+      },
+      "input": {
+        "asOf": "2026-12-30T14:56:07.364Z",
+        "anchor": "2026-12-30",
+        "inputKey": "f3cc2fc4493de37a",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-30T15:30:00+08:00",
+            "knownAt": "2026-12-30T14:10:18.983Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-30T15:30:00+08:00",
+            "knownAt": "2026-12-30T14:10:18.983Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-30T02:30:58.571Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "10 年减 2 年利差上升"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-23T20:30:11.588Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "10 年盈亏平衡通胀近似上升"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-24T00:00:00Z",
+            "knownAt": "2026-12-28T21:24:12.148Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-30T13:03:59.707Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-c65973ecb22d786e",
+            "type": "event",
+            "label": "黄金年内下跌超18%",
+            "summary": "在 2026 年最后一周，黄金期货继续走弱。 截至目前，该大宗商品年内下跌 18.46%，有望创下 2013 年以来最差年度表现；2013 年黄金曾暴跌超过 28%。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-30T14:52:02.000Z",
+            "knownAt": "2026-12-30T14:56:04.882Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-cee78fa1e205537f",
+            "type": "event",
+            "label": "Dollar Looks Overbought, Consolidation Possible",
+            "summary": "The DXY dollar index rose to a near 22-month high of 106.932. Trade Nation said the currency was looking overbought, suggesting it might have to pull back and consolidate in order to rise much further.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-30T11:43:00.000Z",
+            "knownAt": "2026-12-30T11:47:31.428Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-d1ad3fa97c2acd51",
+            "type": "event",
+            "label": "Stock Market Today: Nasdaq Edges Up Ahead of Fed Minutes",
+            "summary": "Investors await clues on interest-rate trajectory next year",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-30T10:08:56.000Z",
+            "knownAt": "2026-12-30T14:56:04.882Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-fe28f0f2dee95efc",
+            "type": "event",
+            "label": "美联储会议纪要公布前，美债收益率小幅上行，交易员权衡1月加息可能",
+            "summary": "周三，美国国债收益率小幅走高。投资者正在等待美联储 12 月会议纪要，以判断政策制定者是否准备在 1 月再次加息。 作为抵押贷款、汽车贷款和信用卡债务的关键基准...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-30T09:23:43.000Z",
+            "knownAt": "2026-12-30T09:24:20.104Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-474dc2ab83eb3633",
+            "type": "event",
+            "label": "印度两大国有炼油商恢复市场购汇，央行逐步退出美元供应支持",
+            "summary": "随着印度卢比近期企稳，印度央行正在逐步撤回此前为国有炼油企业提供的紧急美元供应支持。据外媒援引知情人士消息，印度石油公司（IOC）和巴拉特石油公司（BPCL）已停止使...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-30T07:21:42.000Z",
+            "knownAt": "2026-12-30T07:22:10.070Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-89ab0991ebf7d539",
+            "type": "event",
+            "label": "12月24日隔夜要闻：美股收高 俄乌停火 油价下跌 特朗普称暂无打击伊朗计划 将出口水平略低芯片 英伟达反弹",
+            "summary": "市场 12月24日收盘：美股三大指数收涨 道指重回50000点上方 英伟达反弹4% 12月24日美股成交额前20：英伟达涨超4% 特朗普拖延签署芯片出口管控法案 12月24日热门中概股涨跌...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T22:48:31.000Z",
+            "knownAt": "2026-12-23T22:53:03.153Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-6651ebb5e20b7cf5",
+            "type": "event",
+            "label": "Oil Mixed as U.S. Signals No Immediate Action on Iran",
+            "summary": "Oil prices were mixed in holiday-thinned trade. Prices have been easing after President Trump signaled that the U.S. doesn&#x2019;t intend to escalate the conflict with Iran, XS.com said.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-24T01:58:00.000Z",
+            "knownAt": "2026-12-24T02:06:57.394Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-27b67dc6b66c3e4e",
+            "type": "event",
+            "label": "日本政府下一财年拟维持约1万亿美元国债发行规模，微调短债结构并大幅扩容散户额度",
+            "summary": "日本财务省拟在2027财年将面向市场的国债发行总额维持在168.5万亿日元（约1.04万亿美元），与本财年初始计划持平，同时微调短债结构并计划将面向个人投资者的国债规模扩大...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T03:37:04.000Z",
+            "knownAt": "2026-12-24T04:09:58.193Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-889209edcc80ac9b",
+            "type": "event",
+            "label": "高利率持续抑制需求，美国11月新屋销售跌至四年多来最低水平",
+            "summary": "美国11月新建单户型住宅销售环比下降11.1%至经季节性调整后年化56.2万套，创下2022年9月以来最低水平，不仅远低于市场预期，同比降幅也高达25.8%。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T03:40:16.000Z",
+            "knownAt": "2026-12-24T04:09:58.193Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-d927946eca067a3a",
+            "type": "event",
+            "label": "日本央行行长称人工智能是影响加息步伐与时机的关键因素",
+            "summary": "日本央行行长植田和男周四表示，全球范围内对人工智能（AI）的强劲需求正在推高日本国内通胀；他强调，人工智能带来的影响将是决定日本央行加息步伐与时机的关键因素之一。...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T05:05:14.000Z",
+            "knownAt": "2026-12-24T05:05:50.588Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "6310ca06d9a9de84",
+          "P-RETURN20": "d6244a75edb3bd93",
+          "F-cny": "bc5a09d3281e135b",
+          "F-usd": "c4f0d6f2c667d140",
+          "F-realRates": "da68356de36f98db",
+          "F-risk": "30d41d33d0a18281",
+          "F-nominal2y": "c259757effb9ebec",
+          "F-yieldCurve": "30249671fcfb2acd",
+          "F-positioning": "b3f2b71037dd0114",
+          "F-inflation": "086a6eb1dc3e1691",
+          "F-broadUsd": "065625c551d7eac9",
+          "F-sofr": "811cb8d271726494",
+          "N-c65973ecb22d786e": "25202583eb1271b7",
+          "N-cee78fa1e205537f": "f3da4a1adc025eb6",
+          "N-d1ad3fa97c2acd51": "daf8e1c0e81648d6",
+          "N-fe28f0f2dee95efc": "26e5f5b1e17bf205",
+          "N-474dc2ab83eb3633": "d0ed84d58c268937",
+          "N-d927946eca067a3a": "b731721c347f5e48",
+          "N-889209edcc80ac9b": "02ecc7d35d15429f",
+          "N-27b67dc6b66c3e4e": "4a17736959b40403",
+          "N-6651ebb5e20b7cf5": "0d9b9e5cb8dcd5fa",
+          "N-89ab0991ebf7d539": "974fc60562c5d9ab"
+        }
+      }
     }
   ],
   "accepted": [
