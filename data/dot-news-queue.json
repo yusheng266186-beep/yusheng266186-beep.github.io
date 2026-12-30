@@ -3157,6 +3157,293 @@
           "N-ea427bb5e9747985": "a5badf56ab26e5ec"
         }
       }
+    },
+    {
+      "schema": 1,
+      "key": "08ce64531652a3224cf00d3cda5afe8a7300d1ecdf0440562f56a0197a15f0c5",
+      "ids": [
+        "N-21bc4b0785b8dbd3",
+        "N-5834377c59dc6d0c",
+        "N-64d9dc647d0d9dee",
+        "N-7b4026bbe1467c6b",
+        "N-833dbccda1b633b5",
+        "N-88f2360876384834",
+        "N-a7648ce19e50f277",
+        "N-e9d3cd593e354113",
+        "N-f2a540b873491c14",
+        "N-f2acb2cba0e43c5d"
+      ],
+      "fingerprints": {
+        "N-21bc4b0785b8dbd3": "601c665d2d28012d",
+        "N-5834377c59dc6d0c": "305311ab25c497e9",
+        "N-64d9dc647d0d9dee": "a08826f18cc818fd",
+        "N-7b4026bbe1467c6b": "ea23908a1f0b188c",
+        "N-833dbccda1b633b5": "94c8c07bd3f0ab17",
+        "N-88f2360876384834": "ca7581e4f201d424",
+        "N-a7648ce19e50f277": "5be5c7ec6330475e",
+        "N-e9d3cd593e354113": "730854e1140ddec3",
+        "N-f2a540b873491c14": "c8848288a817f6dc",
+        "N-f2acb2cba0e43c5d": "7d313b57c6a20227"
+      },
+      "input": {
+        "asOf": "2026-12-30T00:03:03.243Z",
+        "anchor": "2026-12-29",
+        "inputKey": "871b52c7fb89a265",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-29T15:30:00+08:00",
+            "knownAt": "2026-12-29T20:12:14.098Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-29T15:30:00+08:00",
+            "knownAt": "2026-12-29T20:12:14.098Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-29T02:40:17.405Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "10 年减 2 年利差上升"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-23T20:30:11.588Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "10 年盈亏平衡通胀近似上升"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-24T00:00:00Z",
+            "knownAt": "2026-12-28T21:24:12.148Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-29T13:03:20.483Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-f2a540b873491c14",
+            "type": "event",
+            "label": "美元兑日元或再现V形反弹",
+            "summary": "美元兑日元看来有望创下本轮周期新高，其熟悉的V形反弹走势正在再次上演。这一走势始于2023年美元上涨，此后美元兑日元虽波动剧烈，但整体仍呈上行趋势。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T07:44:21.000Z",
+            "knownAt": "2026-12-29T07:45:48.630Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-e9d3cd593e354113",
+            "type": "event",
+            "label": "日央行路径两难，美元兑日元在 163 关口前高位整理",
+            "summary": "文章来源：汇通财经 周二亚盘时段，美元兑日元（USD/JPY）交投于 162.76 附近，与前一交易日收盘 162.72 基本持平、微涨约 0.006%，日内区间为 162.53—162.84。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T07:40:00.000Z",
+            "knownAt": "2026-12-29T08:01:41.080Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-f2acb2cba0e43c5d",
+            "type": "event",
+            "label": "达拉斯联储调查拉响通胀警报，债市定价再加息两次半，高盛只认1月一次：预计2027年底迎降息拐点",
+            "summary": "达拉斯联储12月28日发布的调查显示，得州企业在过去12个月把售价上调3.5%，为三年来最快涨幅，高于9月调查的3.0%；同期工资上涨3.8%、投入成本上涨5%。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T07:15:24.000Z",
+            "knownAt": "2026-12-29T07:35:49.953Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-88f2360876384834",
+            "type": "event",
+            "label": "伊朗称三艘油轮在霍尔木兹海峡附近触雷",
+            "summary": "据伊朗伊斯兰革命卫队官方媒体Sepah News报道，在过去几小时内，三艘油轮在霍尔木兹海峡附近海域触雷并起火。报道称，一艘油轮在阿曼海塞卜港（Khasab）以北水域触雷...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T04:27:53.000Z",
+            "knownAt": "2026-12-29T04:32:14.277Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-5834377c59dc6d0c",
+            "type": "event",
+            "label": "The Iran war tested crypto. Here&apos;s how Dubai and bitcoin fared",
+            "summary": "The Iran war disrupted Dubai's crypto industry, but exchange flows recovered within weeks. Oil prices and U.S. sanctions could shape what happens in 2027.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-29T03:44:43.000Z",
+            "knownAt": "2026-12-29T03:46:00.050Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-a7648ce19e50f277",
+            "type": "event",
+            "label": "Dollar Rises After U.S. Inflation Data",
+            "summary": "The dollar climbed after November&#x2019;s personal consumption expenditures data came in above forecasts.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-23T14:34:00.000Z",
+            "knownAt": "2026-12-23T14:37:26.583Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-833dbccda1b633b5",
+            "type": "event",
+            "label": "Oil Returns Gains as Trump Says No Imminent Plans to Attack Iran",
+            "summary": "Oil futures were lower after President Trump said the U.S. and Israel don&#x2019;t have any immediate plans for military action against Iran, removing some geopolitical risk premium.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-23T14:37:00.000Z",
+            "knownAt": "2026-12-23T14:42:23.126Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-64d9dc647d0d9dee",
+            "type": "event",
+            "label": "Nasdaq Slips After Hot Inflation Reading as Trump Casts Uncertainty Over Chip Bill",
+            "summary": "Stocks rose slightly after the November PCE price index, the Fed&#x2019;s preferred measure of inflation, came in slightly hotter than expected.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-23T14:49:00.000Z",
+            "knownAt": "2026-12-23T14:52:23.973Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-21bc4b0785b8dbd3",
+            "type": "event",
+            "label": "Treasury, European Bond Yields Climb After U.S. PCE Data",
+            "summary": "Ten-year Treasury yields rose to 5.032% after the data before retreating, and ten-year German Bund yields rose to 3.260% from 3.252% beforehand.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-23T15:03:00.000Z",
+            "knownAt": "2026-12-23T15:08:14.474Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-7b4026bbe1467c6b",
+            "type": "event",
+            "label": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+            "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-23T15:16:06.000Z",
+            "knownAt": "2026-12-23T15:18:13.191Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "02f8969d59fa2517",
+          "P-RETURN20": "416741f7612f865b",
+          "F-cny": "bc5a09d3281e135b",
+          "F-usd": "c4f0d6f2c667d140",
+          "F-realRates": "da68356de36f98db",
+          "F-risk": "11f9a919b4e7029d",
+          "F-nominal2y": "c259757effb9ebec",
+          "F-yieldCurve": "30249671fcfb2acd",
+          "F-positioning": "b3f2b71037dd0114",
+          "F-inflation": "086a6eb1dc3e1691",
+          "F-broadUsd": "065625c551d7eac9",
+          "F-sofr": "11f974a7af32bb4d",
+          "N-f2a540b873491c14": "c8848288a817f6dc",
+          "N-e9d3cd593e354113": "730854e1140ddec3",
+          "N-f2acb2cba0e43c5d": "7d313b57c6a20227",
+          "N-88f2360876384834": "ca7581e4f201d424",
+          "N-5834377c59dc6d0c": "305311ab25c497e9",
+          "N-7b4026bbe1467c6b": "ea23908a1f0b188c",
+          "N-21bc4b0785b8dbd3": "601c665d2d28012d",
+          "N-64d9dc647d0d9dee": "a08826f18cc818fd",
+          "N-833dbccda1b633b5": "94c8c07bd3f0ab17",
+          "N-a7648ce19e50f277": "5be5c7ec6330475e"
+        }
+      }
     }
   ],
   "accepted": [
