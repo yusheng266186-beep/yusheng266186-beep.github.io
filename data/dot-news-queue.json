@@ -2870,6 +2870,293 @@
           "N-724526e1160c2d03": "9ea4bca8e00e84a4"
         }
       }
+    },
+    {
+      "schema": 1,
+      "key": "75efb18b319aa2bda91fc18b8861ee18797c0633270799c1d894d93875e71f35",
+      "ids": [
+        "N-41bf780a9ae46bb2",
+        "N-5dc8ea09a3605e05",
+        "N-84846b1e66872316",
+        "N-8b5889d27e962f90",
+        "N-8b8d8f6da1232d99",
+        "N-94c054eeecb98b94",
+        "N-a1a1d6ee2124c268",
+        "N-b1946aefee38c33f",
+        "N-bbaf18c659c054d6",
+        "N-e31a497985156135"
+      ],
+      "fingerprints": {
+        "N-41bf780a9ae46bb2": "c52c0fc0906fda62",
+        "N-5dc8ea09a3605e05": "e09682060ac8f03c",
+        "N-84846b1e66872316": "9263a5e6bf7af840",
+        "N-8b5889d27e962f90": "4c9cd67b4909485f",
+        "N-8b8d8f6da1232d99": "d275239e58bb365e",
+        "N-94c054eeecb98b94": "054a283c3ef7447a",
+        "N-a1a1d6ee2124c268": "64b8266fe3c0adfd",
+        "N-b1946aefee38c33f": "3dd5ffc797974135",
+        "N-bbaf18c659c054d6": "0530cc8bec733189",
+        "N-e31a497985156135": "11197dfe592c2dea"
+      },
+      "input": {
+        "asOf": "2026-12-30T00:38:39.670Z",
+        "anchor": "2026-12-29",
+        "inputKey": "bcf0960517850695",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-29T15:30:00+08:00",
+            "knownAt": "2026-12-29T20:12:14.098Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-29T15:30:00+08:00",
+            "knownAt": "2026-12-29T20:12:14.098Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-29T02:40:17.405Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "10 年减 2 年利差上升"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-23T20:30:11.588Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "10 年盈亏平衡通胀近似上升"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-24T00:00:00Z",
+            "knownAt": "2026-12-28T21:24:12.148Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-29T13:03:20.483Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-8b5889d27e962f90",
+            "type": "event",
+            "label": "U.S. Stocks Slip as Treasury Yields Climb",
+            "summary": "U.S. stocks slipped as investors weighed higher borrowing costs against a strong session for artificial-intelligence stocks in Asia.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-29T19:21:00.000Z",
+            "knownAt": "2026-12-29T19:26:41.845Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-bbaf18c659c054d6",
+            "type": "event",
+            "label": "Basic Materials Roundup: Market Talk",
+            "summary": "Find insight on rare earth companies, gold and more in the latest Market Talks covering basic materials.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-29T17:23:00.000Z",
+            "knownAt": "2026-12-29T17:28:55.145Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-84846b1e66872316",
+            "type": "event",
+            "label": "Treasury yields rise, leaving 10-year yield above 5%, as investors look ahead to Fed minutes",
+            "summary": "Treasury yields rose Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-29T14:52:04.000Z",
+            "knownAt": "2026-12-29T14:55:35.430Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-e31a497985156135",
+            "type": "event",
+            "label": "地缘政治担忧推动美国和欧洲国债收益率走高",
+            "summary": "中东地区再度发生袭击事件，加之美国对古巴发动军事打击，地缘政治担忧重燃，推动美国和欧洲国债收益率周二双双上涨。 伦敦证券交易所集团数据显示...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T13:21:09.000Z",
+            "knownAt": "2026-12-29T13:24:07.628Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-94c054eeecb98b94",
+            "type": "event",
+            "label": "Trump says U.S. has &apos;total control&apos; of Hormuz as Iran questions Washington&apos;s commitment to talks",
+            "summary": "Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-29T13:00:11.000Z",
+            "knownAt": "2026-12-29T13:03:22.160Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-8b8d8f6da1232d99",
+            "type": "event",
+            "label": "欧洲天然气价格回落 特朗普称暂无立即打击伊朗的计划",
+            "summary": "欧洲天然气价格下跌，此前美国总统特朗普表示暂无立即打击伊朗的计划，尽管中东地区针对油气运输船的袭击不断升级。 基准天然气期货价格一度下跌3.1%...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T12:56:42.000Z",
+            "knownAt": "2026-12-23T13:00:08.167Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-41bf780a9ae46bb2",
+            "type": "event",
+            "label": "Personal Income and Outlays, November 2026",
+            "summary": "Personal income increased $94.3 billion (0.3 percent at a monthly rate) in November, according to estimates released today by the U.S. Bureau of Economic Analysis (BEA). Disposable personal income (DPI)-personal income less personal current taxes-increased $85.6 billion (0.3 percent), and personal consumption expenditures (PCE) increased $89.2 billion (0.4 percent). Personal outlays-the sum of PCE, personal interest ",
+            "source": "BEA Economic Releases",
+            "publishedAt": "2026-12-23T13:30:00.000Z",
+            "knownAt": "2026-12-23T13:30:56.622Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-b1946aefee38c33f",
+            "type": "event",
+            "label": "GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+            "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the third estimate released today by the U.S. Bureau of Economic Analysis (BEA). In the second quarter, real GDP increased 2.2 percent. The contributors to the increase in real GDP in the third quarter were increases in investment, consumer spending, and government spen",
+            "source": "BEA Economic Releases",
+            "publishedAt": "2026-12-23T13:30:00.000Z",
+            "knownAt": "2026-12-23T13:30:56.622Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-a1a1d6ee2124c268",
+            "type": "event",
+            "label": "盘前：美股抛售压力减弱 纳指期货跌0.02%",
+            "summary": "周三全球股市和美元小幅上涨，美国股市的抛售压力正在减弱，交易员正等待2026年最后一份美国通胀数据，该报告将为美联储决定下个月是否加息提供重要依据。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T13:25:29.000Z",
+            "knownAt": "2026-12-23T13:35:55.437Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-5dc8ea09a3605e05",
+            "type": "event",
+            "label": "美国11月消费支出回升 核心通胀指标如预期降温",
+            "summary": "美国11月消费支出回升，一项衡量潜在通胀的指标有所降温，表明假日购物季表现稳健，帮助美国经济在年底最后几周保持了增长势头。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T13:51:30.000Z",
+            "knownAt": "2026-12-23T14:27:22.398Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "02f8969d59fa2517",
+          "P-RETURN20": "416741f7612f865b",
+          "F-cny": "bc5a09d3281e135b",
+          "F-usd": "c4f0d6f2c667d140",
+          "F-realRates": "da68356de36f98db",
+          "F-risk": "11f9a919b4e7029d",
+          "F-nominal2y": "c259757effb9ebec",
+          "F-yieldCurve": "30249671fcfb2acd",
+          "F-positioning": "b3f2b71037dd0114",
+          "F-inflation": "086a6eb1dc3e1691",
+          "F-broadUsd": "065625c551d7eac9",
+          "F-sofr": "11f974a7af32bb4d",
+          "N-8b5889d27e962f90": "4c9cd67b4909485f",
+          "N-bbaf18c659c054d6": "0530cc8bec733189",
+          "N-84846b1e66872316": "9263a5e6bf7af840",
+          "N-e31a497985156135": "11197dfe592c2dea",
+          "N-94c054eeecb98b94": "054a283c3ef7447a",
+          "N-5dc8ea09a3605e05": "e09682060ac8f03c",
+          "N-41bf780a9ae46bb2": "c52c0fc0906fda62",
+          "N-b1946aefee38c33f": "3dd5ffc797974135",
+          "N-a1a1d6ee2124c268": "64b8266fe3c0adfd",
+          "N-8b8d8f6da1232d99": "d275239e58bb365e"
+        }
+      }
     }
   ],
   "accepted": [
