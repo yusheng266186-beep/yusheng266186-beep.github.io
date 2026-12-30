@@ -2682,6 +2682,304 @@
           "N-bb8bb3ec32e6c94e": "2b199013ddcbafff"
         }
       }
+    },
+    {
+      "schema": 1,
+      "key": "f59fd6f6dbc0fbf150dc2c033e8e1cbfe581b6862b386602701fffb1f9c06214",
+      "ids": [
+        "N-0e4d4c056c231b67",
+        "N-249656a9ac409a83",
+        "N-485553d18fbf025d",
+        "N-4dc325a4aa60b2ae",
+        "N-627572d093318b3a",
+        "N-93f25eabfb8d4e79",
+        "N-a74c373883874582",
+        "N-b760fcdb33ddf2cf",
+        "N-e04a5fa939e894bb",
+        "N-e87d3c632837eec5"
+      ],
+      "fingerprints": {
+        "N-0e4d4c056c231b67": "1156170b2411e33b",
+        "N-249656a9ac409a83": "4c06c60cc7882f3c",
+        "N-485553d18fbf025d": "6ae8e7761e4b505c",
+        "N-4dc325a4aa60b2ae": "d714b3b6becd8634",
+        "N-627572d093318b3a": "dd4c3ca2e5e84b7e",
+        "N-93f25eabfb8d4e79": "880b83b87cc9129c",
+        "N-a74c373883874582": "22efe7b6209cf5fe",
+        "N-b760fcdb33ddf2cf": "405d7d640012e68e",
+        "N-e04a5fa939e894bb": "9f7f2e9782f13207",
+        "N-e87d3c632837eec5": "69334e387c0d0b02"
+      },
+      "input": {
+        "asOf": "2026-12-30T22:06:12.364Z",
+        "anchor": "2026-12-30",
+        "inputKey": "0b21b4dbf6dfbfa9",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-30T15:30:00+08:00",
+            "knownAt": "2026-12-30T20:12:51.079Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-30T15:30:00+08:00",
+            "knownAt": "2026-12-30T20:12:51.079Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-30T15:01:52.135Z",
+            "observedChange": "人民币/美元下降；人民币相对美元走强"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-30T15:01:52.135Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-30T20:48:43.442Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-30T02:30:58.571Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-30T20:48:43.442Z",
+            "observedChange": "美国 2 年名义收益率下降"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-30T20:48:43.442Z",
+            "observedChange": "10 年减 2 年利差上升"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-30T18:25:30.306Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-30T20:33:43.111Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-30T20:48:43.442Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-24T00:00:00Z",
+            "knownAt": "2026-12-28T21:24:12.148Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-30T13:03:59.707Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-485553d18fbf025d",
+            "type": "event",
+            "label": "Ukrainians hope for respite ahead of new year ceasefire",
+            "summary": "Russia and Ukraine have traded deadly strikes before a two-day ceasefire comes into effect to mark the new year.",
+            "source": "BBC World",
+            "publishedAt": "2026-12-30T18:33:47.000Z",
+            "knownAt": "2026-12-30T21:14:47.508Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-e87d3c632837eec5",
+            "type": "event",
+            "label": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+            "summary": "The attacks took place as a large prisoner exchange between Moscow and Kyiv was due to be carried out.",
+            "source": "BBC World",
+            "publishedAt": "2026-12-30T17:46:28.000Z",
+            "knownAt": "2026-12-30T17:49:47.254Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-249656a9ac409a83",
+            "type": "event",
+            "label": "U.S. Crude Oil Stockpiles Post Large Weekly Increase",
+            "summary": "Commercial crude oil inventories rose by 5 million barrels, the EIA said. Crude inventories were expected to have fallen by 900,000 barrels, according to a Wall Street Journal survey of analysts.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-30T16:11:00.000Z",
+            "knownAt": "2026-12-30T16:18:16.029Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-e04a5fa939e894bb",
+            "type": "event",
+            "label": "克里姆林宫：俄乌或于1月在阿布扎比举行新一轮和谈",
+            "summary": "俄罗斯总统普京与美国总统特朗普通话后，克里姆林宫助理乌沙科夫在俄官方媒体发布的录音中表示，俄罗斯和乌克兰可能于明年1月在阿布扎比举行新一轮和平谈判。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-30T16:08:26.000Z",
+            "knownAt": "2026-12-30T16:13:15.565Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-a74c373883874582",
+            "type": "event",
+            "label": "关于做好2027年元旦期间市场风险控制工作的通知",
+            "summary": "上海黄金交易所官方公告",
+            "source": "上海黄金交易所",
+            "publishedAt": "2026-12-30T15:59:59.000Z",
+            "knownAt": "2026-12-30T15:57:42.024Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-4dc325a4aa60b2ae",
+            "type": "event",
+            "label": "金价全年表现或录得2013以来最差，机会成本如何持续压制",
+            "summary": "文章来源：汇通财经 12月下旬，现货黄金在评估美联储利率路径时出现反弹，目前交投3650美元/盎司附近。美国核心个人消费支出价格指数月环比上升0.2%，同比升至3...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T07:26:00.000Z",
+            "knownAt": "2026-12-24T08:25:10.941Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-0e4d4c056c231b67",
+            "type": "event",
+            "label": "俄罗斯称未就延长节日停火进行任何谈判",
+            "summary": "据报道，克里姆林宫新闻秘书德米特里·佩斯科夫表示，俄罗斯与乌克兰已商定三个停火时段，分别为天主教圣诞节、新年和东正教圣诞节，目前没有作出其他决定。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T10:11:56.000Z",
+            "knownAt": "2026-12-24T10:12:35.931Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-93f25eabfb8d4e79",
+            "type": "event",
+            "label": "希腊央行行长：欧洲央行下一次会议可能暂停加息",
+            "summary": "欧洲央行政策制定者扬尼斯・斯图尔纳拉斯周四告诉路透社，欧洲央行很可能在下一次会议上暂停加息，并且认为没有必要对当前通胀上升作出更强硬的回应。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T10:24:50.000Z",
+            "knownAt": "2026-12-24T10:27:34.744Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-b760fcdb33ddf2cf",
+            "type": "event",
+            "label": "希腊央行行长：希腊需削减债务、提升竞争力，以重获A级信用评级",
+            "summary": "希腊央行行长扬尼斯・斯图尔纳拉斯周四表示，希腊需要继续削减公共债务，并提高生产率和竞争力，才能重新获得 A 级信用评级。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T10:26:31.000Z",
+            "knownAt": "2026-12-24T10:27:34.744Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-627572d093318b3a",
+            "type": "event",
+            "label": "欧洲央行决策层将仅剩一名女性 即将卸任的执委Schnabel直言这是耻辱",
+            "summary": "据报道，即将卸任的欧洲央行执行理事会成员Isabel Schnabel对该机构女性成员占比进一步下降表示强烈不满。 “管理委员会27名成员中只有一名女性，这是一种耻辱...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T11:01:58.000Z",
+            "knownAt": "2026-12-24T11:03:14.805Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "6310ca06d9a9de84",
+          "P-RETURN20": "d6244a75edb3bd93",
+          "F-cny": "4a0013b10c4d187f",
+          "F-usd": "7971b24e117c8650",
+          "F-realRates": "f600dd87aa8ffa8f",
+          "F-risk": "30d41d33d0a18281",
+          "F-nominal2y": "11262639448ba987",
+          "F-yieldCurve": "cdb40f0f843b68c7",
+          "F-oil": "a6c3f6f1c281155b",
+          "F-positioning": "1c3a839f23b13d6f",
+          "F-inflation": "c0c8e8fa09abbda6",
+          "F-broadUsd": "065625c551d7eac9",
+          "F-sofr": "811cb8d271726494",
+          "N-485553d18fbf025d": "6ae8e7761e4b505c",
+          "N-e87d3c632837eec5": "69334e387c0d0b02",
+          "N-249656a9ac409a83": "4c06c60cc7882f3c",
+          "N-e04a5fa939e894bb": "9f7f2e9782f13207",
+          "N-a74c373883874582": "22efe7b6209cf5fe",
+          "N-627572d093318b3a": "dd4c3ca2e5e84b7e",
+          "N-b760fcdb33ddf2cf": "405d7d640012e68e",
+          "N-93f25eabfb8d4e79": "880b83b87cc9129c",
+          "N-0e4d4c056c231b67": "1156170b2411e33b",
+          "N-4dc325a4aa60b2ae": "d714b3b6becd8634"
+        }
+      }
     }
   ],
   "accepted": [
