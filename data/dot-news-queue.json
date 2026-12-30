@@ -3157,6 +3157,293 @@
           "N-03a7719751a24b59": "e010ac2f49f65df5"
         }
       }
+    },
+    {
+      "schema": 1,
+      "key": "7ce386aa244d8d8109754d0781f7538880a788383f9a9e63e822a09386209411",
+      "ids": [
+        "N-1b0068018a21b001",
+        "N-21bc4b0785b8dbd3",
+        "N-3c7b9e56a632c80c",
+        "N-477ae973002e8c9d",
+        "N-64d9dc647d0d9dee",
+        "N-78950092b5a261e2",
+        "N-7b4026bbe1467c6b",
+        "N-d3f818dea1fa36b0",
+        "N-f2acb2cba0e43c5d",
+        "N-ff19444abea3a67c"
+      ],
+      "fingerprints": {
+        "N-1b0068018a21b001": "4c9f1edd958e89c3",
+        "N-21bc4b0785b8dbd3": "601c665d2d28012d",
+        "N-3c7b9e56a632c80c": "d710ead876943888",
+        "N-477ae973002e8c9d": "f6efe50e1e1c3192",
+        "N-64d9dc647d0d9dee": "a08826f18cc818fd",
+        "N-78950092b5a261e2": "188fafc1300bb297",
+        "N-7b4026bbe1467c6b": "ea23908a1f0b188c",
+        "N-d3f818dea1fa36b0": "72eefa2bbdaed03d",
+        "N-f2acb2cba0e43c5d": "7d313b57c6a20227",
+        "N-ff19444abea3a67c": "24a85fc72b71fd03"
+      },
+      "input": {
+        "asOf": "2026-12-30T02:10:17.052Z",
+        "anchor": "2026-12-29",
+        "inputKey": "c90f4032f54c8b0c",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-29T15:30:00+08:00",
+            "knownAt": "2026-12-29T20:12:14.098Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-29T15:30:00+08:00",
+            "knownAt": "2026-12-29T20:12:14.098Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-29T02:40:17.405Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "10 年减 2 年利差上升"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-23T20:30:11.588Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "10 年盈亏平衡通胀近似上升"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-24T00:00:00Z",
+            "knownAt": "2026-12-28T21:24:12.148Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-29T13:03:20.483Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-f2acb2cba0e43c5d",
+            "type": "event",
+            "label": "达拉斯联储调查拉响通胀警报，债市定价再加息两次半，高盛只认1月一次：预计2027年底迎降息拐点",
+            "summary": "达拉斯联储12月28日发布的调查显示，得州企业在过去12个月把售价上调3.5%，为三年来最快涨幅，高于9月调查的3.0%；同期工资上涨3.8%、投入成本上涨5%。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T07:15:24.000Z",
+            "knownAt": "2026-12-29T07:35:49.953Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-3c7b9e56a632c80c",
+            "type": "event",
+            "label": "日本国债全线下跌 长期债券跌幅居前",
+            "summary": "日本各期限国债均下跌 20年期国债收益率上涨6.5个基点至3.725%。 30年期国债收益率上升6个基点至4.09%。 40年期国债收益率上涨7.5个基点至4.275%。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T06:20:34.000Z",
+            "knownAt": "2026-12-29T06:24:20.959Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-ff19444abea3a67c",
+            "type": "event",
+            "label": "美国袭击古巴引发财政与通胀担忧，美债收益率走高",
+            "summary": "美国国债12月29日全线下跌，美国对古巴发动军事打击，加剧了市场对美国财政健康状况与通胀前景的担忧。2年期美债收益率上升4个基点至4.88%...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T06:18:01.000Z",
+            "knownAt": "2026-12-29T06:39:28.549Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-477ae973002e8c9d",
+            "type": "event",
+            "label": "黄金涨破3600美元 分析：美元上涨动能放缓，摩根大通预计金价明年有望达到4500美元",
+            "summary": "【宅男财经|专家面对面】12月29日早盘，现货黄金短线冲高，重回3600美元/盎司，涨幅0.36%。 据媒体报道社，KCM Trade首席市场分析师蒂姆・沃特表示...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T05:30:32.000Z",
+            "knownAt": "2026-12-29T07:45:48.630Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-78950092b5a261e2",
+            "type": "event",
+            "label": "韩国拟于2027年起实施个人所得税减免，上调低税率门槛并引入通胀挂钩机制",
+            "summary": "韩国总统府周二正式公布了一项个人所得税减免计划，拟通过上调最低两档应税收入上限、提高餐费补贴免税额度以及建立与通胀挂钩的税级调整机制...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T05:27:17.000Z",
+            "knownAt": "2026-12-29T05:27:53.169Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-64d9dc647d0d9dee",
+            "type": "event",
+            "label": "Nasdaq Slips After Hot Inflation Reading as Trump Casts Uncertainty Over Chip Bill",
+            "summary": "Stocks rose slightly after the November PCE price index, the Fed&#x2019;s preferred measure of inflation, came in slightly hotter than expected.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-23T14:49:00.000Z",
+            "knownAt": "2026-12-23T14:52:23.973Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-21bc4b0785b8dbd3",
+            "type": "event",
+            "label": "Treasury, European Bond Yields Climb After U.S. PCE Data",
+            "summary": "Ten-year Treasury yields rose to 5.032% after the data before retreating, and ten-year German Bund yields rose to 3.260% from 3.252% beforehand.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-23T15:03:00.000Z",
+            "knownAt": "2026-12-23T15:08:14.474Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-7b4026bbe1467c6b",
+            "type": "event",
+            "label": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+            "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-23T15:16:06.000Z",
+            "knownAt": "2026-12-23T15:18:13.191Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-1b0068018a21b001",
+            "type": "event",
+            "label": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
+            "summary": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
+            "source": "BBC World",
+            "publishedAt": "2026-12-23T18:43:15.000Z",
+            "knownAt": "2026-12-23T18:47:44.413Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-d3f818dea1fa36b0",
+            "type": "event",
+            "label": "Gold Futures Edge Up After PCE-Induced Dip",
+            "summary": "Gold futures shook off weakness that followed an above-estimate U.S. PCE inflation reading and settled higher despite a pickup in the U.S. dollar and yields.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-23T19:06:00.000Z",
+            "knownAt": "2026-12-23T19:07:43.835Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "02f8969d59fa2517",
+          "P-RETURN20": "416741f7612f865b",
+          "F-cny": "bc5a09d3281e135b",
+          "F-usd": "c4f0d6f2c667d140",
+          "F-realRates": "da68356de36f98db",
+          "F-risk": "11f9a919b4e7029d",
+          "F-nominal2y": "c259757effb9ebec",
+          "F-yieldCurve": "30249671fcfb2acd",
+          "F-positioning": "b3f2b71037dd0114",
+          "F-inflation": "086a6eb1dc3e1691",
+          "F-broadUsd": "065625c551d7eac9",
+          "F-sofr": "11f974a7af32bb4d",
+          "N-f2acb2cba0e43c5d": "7d313b57c6a20227",
+          "N-3c7b9e56a632c80c": "d710ead876943888",
+          "N-ff19444abea3a67c": "24a85fc72b71fd03",
+          "N-477ae973002e8c9d": "f6efe50e1e1c3192",
+          "N-78950092b5a261e2": "188fafc1300bb297",
+          "N-d3f818dea1fa36b0": "72eefa2bbdaed03d",
+          "N-1b0068018a21b001": "4c9f1edd958e89c3",
+          "N-7b4026bbe1467c6b": "ea23908a1f0b188c",
+          "N-21bc4b0785b8dbd3": "601c665d2d28012d",
+          "N-64d9dc647d0d9dee": "a08826f18cc818fd"
+        }
+      }
     }
   ],
   "accepted": [
