@@ -3,304 +3,6 @@
   "jobs": [
     {
       "schema": 1,
-      "key": "50ad7f75798547ae9b2176bbcb2e4d90aef8dd475738938bb6c38388dfdd695a",
-      "ids": [
-        "N-07253cbf9ecff4ed",
-        "N-18c56ff8f8137ebe",
-        "N-2f0a9e308551c5c0",
-        "N-353a00ba5f10f786",
-        "N-6ad7d22c21a29ef8",
-        "N-889209edcc80ac9b",
-        "N-ae3e5a90472f7eac",
-        "N-ae63e277c2091441",
-        "N-b0e93fac923a2322",
-        "N-e228cb3db57bacf1"
-      ],
-      "fingerprints": {
-        "N-07253cbf9ecff4ed": "5712616d4c1fba8f",
-        "N-18c56ff8f8137ebe": "d0ea8d5c72c1b820",
-        "N-2f0a9e308551c5c0": "5ae7c3603ad8d30e",
-        "N-353a00ba5f10f786": "5b1735785deeb35a",
-        "N-6ad7d22c21a29ef8": "ccaa77dac273acda",
-        "N-889209edcc80ac9b": "02ecc7d35d15429f",
-        "N-ae3e5a90472f7eac": "7346480929532071",
-        "N-ae63e277c2091441": "729036f7192ad8b9",
-        "N-b0e93fac923a2322": "aa920db7053fb8bd",
-        "N-e228cb3db57bacf1": "d4ca34f89c5a7c46"
-      },
-      "input": {
-        "asOf": "2026-12-30T20:28:48.142Z",
-        "anchor": "2026-12-30",
-        "inputKey": "3a83f2ab70b88109",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-30T15:30:00+08:00",
-            "knownAt": "2026-12-30T20:12:51.079Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-30T15:30:00+08:00",
-            "knownAt": "2026-12-30T20:12:51.079Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-30T00:00:00Z",
-            "knownAt": "2026-12-30T15:01:52.135Z",
-            "observedChange": "人民币/美元下降；人民币相对美元走强"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-30T00:00:00Z",
-            "knownAt": "2026-12-30T15:01:52.135Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-29T20:52:54.779Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-30T02:30:58.571Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-29T20:52:54.779Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-29T20:52:54.779Z",
-            "observedChange": "10 年减 2 年利差上升"
-          },
-          {
-            "id": "F-oil",
-            "type": "factor",
-            "factorId": "oil",
-            "label": "WTI 原油",
-            "source": "oil",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-30T18:25:30.306Z",
-            "observedChange": "原油价格下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-23T20:30:11.588Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-29T20:52:54.779Z",
-            "observedChange": "10 年盈亏平衡通胀近似上升"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-24T00:00:00Z",
-            "knownAt": "2026-12-28T21:24:12.148Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-30T13:03:59.707Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-ae63e277c2091441",
-            "type": "event",
-            "label": "开盘：三大股指涨跌不一，圣诞行情动能减弱，交易员等待美联储会议纪要",
-            "summary": "周三美股开盘三大股指涨跌不一，在交易时间缩短的一周内，美股连续下跌，投资者正在等待美联储 12 月会议纪要公布。 道指跌0.03%，标普500指数涨0.08%，纳指涨0.19%。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-30T14:31:09.000Z",
-            "knownAt": "2026-12-30T14:36:09.707Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-2f0a9e308551c5c0",
-            "type": "event",
-            "label": "洲际交易所将推出挂钩美国CPI、非农就业数据的期货市场",
-            "summary": "洲际交易所（Intercontinental Exchange）将推出一个与全球最重要经济数据发布挂钩的新期货市场，加入争夺机构投资者的行列。这些投资者希望直接押注美国通胀和就业报告。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-30T14:22:10.000Z",
-            "knownAt": "2026-12-30T14:26:06.498Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-353a00ba5f10f786",
-            "type": "event",
-            "label": "Stock Market Today: Stocks Continue Slide as Investors Digest Fed Minutes",
-            "summary": "Market was already bracing for more rate increases in 2027",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-30T10:08:56.000Z",
-            "knownAt": "2026-12-30T20:23:45.433Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-18c56ff8f8137ebe",
-            "type": "event",
-            "label": "中东咽喉封锁引爆全球油轮运价，前20大航运巨头9个月狂赚270亿美元",
-            "summary": "2026年，全球能源海运市场经历了现代航运史上最剧烈的一次运力重构与价格狂飙。受中东战事引发的霍尔木兹海峡（Strait of Hormuz）长期封锁以及红海...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-30T07:29:39.000Z",
-            "knownAt": "2026-12-30T07:32:09.814Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-e228cb3db57bacf1",
-            "type": "event",
-            "label": "收评：国内期货主力合约跌多涨少 液化石油气跌超4%",
-            "summary": "2026年12月30日收盘，国内期货主力合约跌多涨少，液化石油气（LPG）、甲醇跌超4%，聚丙烯、聚乙烯、聚丙烯月均、SC原油、沪锡跌超3%，丙烯跌近3%。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-30T07:06:48.000Z",
-            "knownAt": "2026-12-30T07:11:24.754Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-b0e93fac923a2322",
-            "type": "event",
-            "label": "特朗普称俄罗斯与乌克兰圣诞节停火协议已生效",
-            "summary": "美国总统特朗普在社交媒体发帖称，俄罗斯与乌克兰之间的节日停火协议“现已生效，并将持续至12月26日”。特朗普还表示，他预计双方将“全面履行各自承诺”。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-23T23:45:05.000Z",
-            "knownAt": "2026-12-23T23:48:52.333Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-6ad7d22c21a29ef8",
-            "type": "event",
-            "label": "日本11月关键服务业通胀指标维持高位",
-            "summary": "周四公布的数据显示，由于企业持续面临运费和劳动力成本上升，日本服务业通胀的一项关键指标在11月维持高位，令日本央行继续加息的压力不减。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-24T00:26:15.000Z",
-            "knownAt": "2026-12-24T00:29:29.059Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-889209edcc80ac9b",
-            "type": "event",
-            "label": "高利率持续抑制需求，美国11月新屋销售跌至四年多来最低水平",
-            "summary": "美国11月新建单户型住宅销售环比下降11.1%至经季节性调整后年化56.2万套，创下2022年9月以来最低水平，不仅远低于市场预期，同比降幅也高达25.8%。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-24T03:40:16.000Z",
-            "knownAt": "2026-12-24T04:09:58.193Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-07253cbf9ecff4ed",
-            "type": "event",
-            "label": "日本央行行长植田和男称AI是决定加息时机和步伐的一个关键因素",
-            "summary": "日本央行行长植田和男强调了全球人工智能（AI）热潮对日本经济和通胀的影响，称这是决定进一步加息时机和步伐的关键因素。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-24T05:29:14.000Z",
-            "knownAt": "2026-12-24T05:31:35.174Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-ae3e5a90472f7eac",
-            "type": "event",
-            "label": "Kremlin dismisses calls to extend 48-hour Ukraine truce",
-            "summary": "It follows calls by Ukrainian President Volodymyr Zelensky, backed by several European countries, for a longer ceasefire lasting until Orthodox Christmas in January.",
-            "source": "BBC World",
-            "publishedAt": "2026-12-24T13:22:27.000Z",
-            "knownAt": "2026-12-24T13:51:34.121Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "6310ca06d9a9de84",
-          "P-RETURN20": "d6244a75edb3bd93",
-          "F-cny": "4a0013b10c4d187f",
-          "F-usd": "7971b24e117c8650",
-          "F-realRates": "da68356de36f98db",
-          "F-risk": "30d41d33d0a18281",
-          "F-nominal2y": "c259757effb9ebec",
-          "F-yieldCurve": "30249671fcfb2acd",
-          "F-oil": "a6c3f6f1c281155b",
-          "F-positioning": "b3f2b71037dd0114",
-          "F-inflation": "086a6eb1dc3e1691",
-          "F-broadUsd": "065625c551d7eac9",
-          "F-sofr": "811cb8d271726494",
-          "N-ae63e277c2091441": "729036f7192ad8b9",
-          "N-2f0a9e308551c5c0": "5ae7c3603ad8d30e",
-          "N-353a00ba5f10f786": "5b1735785deeb35a",
-          "N-18c56ff8f8137ebe": "d0ea8d5c72c1b820",
-          "N-e228cb3db57bacf1": "d4ca34f89c5a7c46",
-          "N-ae3e5a90472f7eac": "7346480929532071",
-          "N-07253cbf9ecff4ed": "5712616d4c1fba8f",
-          "N-889209edcc80ac9b": "02ecc7d35d15429f",
-          "N-6ad7d22c21a29ef8": "ccaa77dac273acda",
-          "N-b0e93fac923a2322": "aa920db7053fb8bd"
-        }
-      }
-    },
-    {
-      "schema": 1,
       "key": "ccafc659fcfe0b4593d76480dfd9a2c5fa547a90fd80164a01a4327f60c4f28d",
       "ids": [
         "N-322d82d607b7c90e",
@@ -2983,35 +2685,35 @@
     },
     {
       "schema": 1,
-      "key": "6391607aeb73dfe5a2c03fbd772e0ae738e63cb51ff8670623da8f99c1509a1a",
+      "key": "41445ea44cecc5a351c1c4fec77f86532b1f2a0dd7626db1a2ff8c74c5740ae8",
       "ids": [
         "N-048e402bb68dc481",
         "N-389bc35e0810b112",
         "N-3e78d20bc892569d",
+        "N-6ad7d22c21a29ef8",
         "N-6d004a20f2547576",
-        "N-82b0451e183f5a04",
-        "N-b9395044072b7e0e",
-        "N-bfa321c32dc93f35",
+        "N-ac5a5a1614c334e8",
+        "N-b0e93fac923a2322",
+        "N-b7e5f01a7f6dacee",
         "N-d0b3ec34d633ccb8",
-        "N-d927946eca067a3a",
         "N-f648947ed4d82b9e"
       ],
       "fingerprints": {
         "N-048e402bb68dc481": "61bc7e3919240b1f",
         "N-389bc35e0810b112": "9a9552686d387914",
         "N-3e78d20bc892569d": "65b470ed991f7865",
+        "N-6ad7d22c21a29ef8": "ccaa77dac273acda",
         "N-6d004a20f2547576": "b4d44e5386f130c7",
-        "N-82b0451e183f5a04": "14fa204bc25aa261",
-        "N-b9395044072b7e0e": "1c6c036f66cdf13f",
-        "N-bfa321c32dc93f35": "9ecef5dc0b6e7224",
+        "N-ac5a5a1614c334e8": "15957e62fd7e5384",
+        "N-b0e93fac923a2322": "aa920db7053fb8bd",
+        "N-b7e5f01a7f6dacee": "cb8a97f5402ebcdd",
         "N-d0b3ec34d633ccb8": "2da4d67c6ce1f38c",
-        "N-d927946eca067a3a": "b731721c347f5e48",
         "N-f648947ed4d82b9e": "c42fac1fc26e0a6d"
       },
       "input": {
-        "asOf": "2026-12-30T22:26:11.995Z",
+        "asOf": "2026-12-30T22:31:12.346Z",
         "anchor": "2026-12-30",
-        "inputKey": "7410c081c551a109",
+        "inputKey": "37e02b04daf624ea",
         "evidence": [
           {
             "id": "P-CLOSE",
@@ -3142,13 +2844,24 @@
             "observedChange": "纽约联储 SOFR上升"
           },
           {
-            "id": "N-82b0451e183f5a04",
+            "id": "N-b7e5f01a7f6dacee",
             "type": "event",
-            "label": "U.S. Dollar Getting Santa Rally Instead of Stocks",
-            "summary": "The U.S. dollar is on track to appreciate for a fourth consecutive month, driven by dangers of the Federal Reserve overtightening, Interactive Brokers said.",
+            "label": "WSJ Dollar Index Rises 0.08% to 100.87",
+            "summary": "The WSJ Dollar Index rose 0.1%, up for three consecutive trading days.",
             "source": "WSJ Markets",
-            "publishedAt": "2026-12-30T20:55:00.000Z",
-            "knownAt": "2026-12-30T20:59:47.502Z",
+            "publishedAt": "2026-12-30T22:28:00.000Z",
+            "knownAt": "2026-12-30T22:31:10.184Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-ac5a5a1614c334e8",
+            "type": "event",
+            "label": "伊朗称霍尔木兹海峡以东海域过去24小时内6艘油轮起火",
+            "summary": "每经AI快讯，当地时间30日晚，伊朗军队海军表示，又一艘油轮在霍尔木兹海峡以东海域触雷起火。截至目前，过去24小时内，在霍尔木兹海峡以东海域起火的油轮总数已达六艘。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-30T21:13:11.000Z",
+            "knownAt": "2026-12-30T22:31:10.184Z",
             "conditional": false,
             "observedChange": "原文报道，不能仅凭标题证实因果"
           },
@@ -3186,15 +2899,15 @@
             "observedChange": "原文报道，不能仅凭标题证实因果"
           },
           {
-            "id": "N-bfa321c32dc93f35",
+            "id": "N-b0e93fac923a2322",
             "type": "event",
-            "label": "美联储12月会议纪要：通胀回落停滞，加息预期进一步抬升",
-            "summary": "美联储公布12月议息会议纪要，与会者一致同意加息25个基点，联邦基金利率目标区间上调至4%-4.25%。 纪要显示，通胀近三个月持续超预期，涨价范围扩大，数据中心投资...",
+            "label": "特朗普称俄罗斯与乌克兰圣诞节停火协议已生效",
+            "summary": "美国总统特朗普在社交媒体发帖称，俄罗斯与乌克兰之间的节日停火协议“现已生效，并将持续至12月26日”。特朗普还表示，他预计双方将“全面履行各自承诺”。",
             "source": "新浪财经滚动",
-            "publishedAt": "2026-12-30T19:06:55.000Z",
-            "knownAt": "2026-12-30T20:53:44.966Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
+            "publishedAt": "2026-12-23T23:45:05.000Z",
+            "knownAt": "2026-12-23T23:48:52.333Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
           },
           {
             "id": "N-3e78d20bc892569d",
@@ -3219,6 +2932,17 @@
             "observedChange": "原文报道，不能仅凭标题证实因果"
           },
           {
+            "id": "N-6ad7d22c21a29ef8",
+            "type": "event",
+            "label": "日本11月关键服务业通胀指标维持高位",
+            "summary": "周四公布的数据显示，由于企业持续面临运费和劳动力成本上升，日本服务业通胀的一项关键指标在11月维持高位，令日本央行继续加息的压力不减。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T00:26:15.000Z",
+            "knownAt": "2026-12-24T00:29:29.059Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
             "id": "N-f648947ed4d82b9e",
             "type": "event",
             "label": "京能清洁能源现涨超9% 年内收到可再生能源补发电贴近50亿元",
@@ -3226,28 +2950,6 @@
             "source": "新浪财经滚动",
             "publishedAt": "2026-12-24T03:29:37.000Z",
             "knownAt": "2026-12-24T03:33:29.283Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-d927946eca067a3a",
-            "type": "event",
-            "label": "日本央行行长称人工智能是影响加息步伐与时机的关键因素",
-            "summary": "日本央行行长植田和男周四表示，全球范围内对人工智能（AI）的强劲需求正在推高日本国内通胀；他强调，人工智能带来的影响将是决定日本央行加息步伐与时机的关键因素之一。...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-24T05:05:14.000Z",
-            "knownAt": "2026-12-24T05:05:50.588Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-b9395044072b7e0e",
-            "type": "event",
-            "label": "'The silence frightens us': Ceasefire brings uneasy Christmas calm for Ukrainians",
-            "summary": "A family tells the BBC's Paul Adams how the Christmas truce brings little reprieve for the war-weary city of Sumy.",
-            "source": "BBC World",
-            "publishedAt": "2026-12-24T19:53:56.000Z",
-            "knownAt": "2026-12-24T21:46:40.040Z",
             "conditional": false,
             "observedChange": "原文报道，不能仅凭标题证实因果"
           }
@@ -3266,15 +2968,15 @@
           "F-inflation": "c0c8e8fa09abbda6",
           "F-broadUsd": "065625c551d7eac9",
           "F-sofr": "811cb8d271726494",
-          "N-82b0451e183f5a04": "14fa204bc25aa261",
+          "N-b7e5f01a7f6dacee": "cb8a97f5402ebcdd",
+          "N-ac5a5a1614c334e8": "15957e62fd7e5384",
           "N-048e402bb68dc481": "61bc7e3919240b1f",
           "N-d0b3ec34d633ccb8": "2da4d67c6ce1f38c",
           "N-6d004a20f2547576": "b4d44e5386f130c7",
-          "N-bfa321c32dc93f35": "9ecef5dc0b6e7224",
-          "N-b9395044072b7e0e": "1c6c036f66cdf13f",
-          "N-d927946eca067a3a": "b731721c347f5e48",
           "N-f648947ed4d82b9e": "c42fac1fc26e0a6d",
+          "N-6ad7d22c21a29ef8": "ccaa77dac273acda",
           "N-3e78d20bc892569d": "65b470ed991f7865",
+          "N-b0e93fac923a2322": "aa920db7053fb8bd",
           "N-389bc35e0810b112": "9a9552686d387914"
         }
       }
