@@ -3,293 +3,6 @@
   "jobs": [
     {
       "schema": 1,
-      "key": "cbb4d93544fce713cb61b77619855a083fb49709adee74d903a619bc1e785e53",
-      "ids": [
-        "N-1c8c910c10f3dffc",
-        "N-341de46cbe645548",
-        "N-389bc35e0810b112",
-        "N-3e78d20bc892569d",
-        "N-3f2be57a0bb4d3e8",
-        "N-6ad7d22c21a29ef8",
-        "N-962069b0519d7c92",
-        "N-e9d3cd593e354113",
-        "N-f2a540b873491c14",
-        "N-f2acb2cba0e43c5d"
-      ],
-      "fingerprints": {
-        "N-1c8c910c10f3dffc": "db21d839c0825e27",
-        "N-341de46cbe645548": "854024c011a8ae34",
-        "N-389bc35e0810b112": "9a9552686d387914",
-        "N-3e78d20bc892569d": "65b470ed991f7865",
-        "N-3f2be57a0bb4d3e8": "8dfa7b721c78b138",
-        "N-6ad7d22c21a29ef8": "ccaa77dac273acda",
-        "N-962069b0519d7c92": "6fd6ed003e1b0200",
-        "N-e9d3cd593e354113": "730854e1140ddec3",
-        "N-f2a540b873491c14": "c8848288a817f6dc",
-        "N-f2acb2cba0e43c5d": "7d313b57c6a20227"
-      },
-      "input": {
-        "asOf": "2026-12-30T06:51:22.819Z",
-        "anchor": "2026-12-29",
-        "inputKey": "b8c8072b30d78beb",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-29T15:30:00+08:00",
-            "knownAt": "2026-12-30T02:15:12.297Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "东方财富 AU9999 历史行情（上金所）",
-            "publishedAt": "2026-12-29T15:30:00+08:00",
-            "knownAt": "2026-12-30T02:15:12.297Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-29T15:00:33.952Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-29T15:00:33.952Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-29T20:52:54.779Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-30T02:30:58.571Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-29T20:52:54.779Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-29T20:52:54.779Z",
-            "observedChange": "10 年减 2 年利差上升"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-21T00:00:00Z",
-            "knownAt": "2026-12-23T20:30:11.588Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-29T20:52:54.779Z",
-            "observedChange": "10 年盈亏平衡通胀近似上升"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-24T00:00:00Z",
-            "knownAt": "2026-12-28T21:24:12.148Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-29T13:03:20.483Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-3f2be57a0bb4d3e8",
-            "type": "event",
-            "label": "European Energy Stocks Rise After Oil Gains on Stalled U.S.-Iran Peace Negotiations",
-            "summary": "European energy stocks rose in opening trade as oil prices gained.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-29T08:24:00.000Z",
-            "knownAt": "2026-12-29T08:31:49.961Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-962069b0519d7c92",
-            "type": "event",
-            "label": "美古冲突施压避险，FOMC会议纪要将公布，美元指数在21个月高点附近盘整",
-            "summary": "文章来源：汇通财经 周二亚盘时段，美元指数（DXY）交投于 106.40 附近，在前一交易日小幅收涨后维持高位持稳，距离 12 月 16 日触及的 106...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-29T07:58:00.000Z",
-            "knownAt": "2026-12-29T08:16:43.295Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-f2a540b873491c14",
-            "type": "event",
-            "label": "美元兑日元或再现V形反弹",
-            "summary": "美元兑日元看来有望创下本轮周期新高，其熟悉的V形反弹走势正在再次上演。这一走势始于2023年美元上涨，此后美元兑日元虽波动剧烈，但整体仍呈上行趋势。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-29T07:44:21.000Z",
-            "knownAt": "2026-12-29T07:45:48.630Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-e9d3cd593e354113",
-            "type": "event",
-            "label": "日央行路径两难，美元兑日元在 163 关口前高位整理",
-            "summary": "文章来源：汇通财经 周二亚盘时段，美元兑日元（USD/JPY）交投于 162.76 附近，与前一交易日收盘 162.72 基本持平、微涨约 0.006%，日内区间为 162.53—162.84。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-29T07:40:00.000Z",
-            "knownAt": "2026-12-29T08:01:41.080Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-f2acb2cba0e43c5d",
-            "type": "event",
-            "label": "达拉斯联储调查拉响通胀警报，债市定价再加息两次半，高盛只认1月一次：预计2027年底迎降息拐点",
-            "summary": "达拉斯联储12月28日发布的调查显示，得州企业在过去12个月把售价上调3.5%，为三年来最快涨幅，高于9月调查的3.0%；同期工资上涨3.8%、投入成本上涨5%。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-29T07:15:24.000Z",
-            "knownAt": "2026-12-29T07:35:49.953Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-3e78d20bc892569d",
-            "type": "event",
-            "label": "SpaceX承认曾限制乌克兰使用“星链”",
-            "summary": "马斯克旗下的太空探索技术公司（SpaceX）周三承认，该公司曾在10月中旬限制乌克兰使用“星链”（Starlink）卫星网络，从而阻碍了乌克兰针对俄罗斯的军事行动。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-23T23:53:30.000Z",
-            "knownAt": "2026-12-23T23:53:52.496Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-389bc35e0810b112",
-            "type": "event",
-            "label": "极致反转！两油大跌逾3%回吐前日涨幅、SC夜盘跌4.41%，暂不动武与EIA累库共振",
-            "summary": "来源：能源研发中心 期货每日信息 后市观点 市场就是如此的出其不意，周二地缘顶着大涨，但反转紧随而来，随着特朗普短期内无意打击伊朗，周三油价又迅速回落...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-23T22:36:00.000Z",
-            "knownAt": "2026-12-24T00:09:30.030Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-6ad7d22c21a29ef8",
-            "type": "event",
-            "label": "日本11月关键服务业通胀指标维持高位",
-            "summary": "周四公布的数据显示，由于企业持续面临运费和劳动力成本上升，日本服务业通胀的一项关键指标在11月维持高位，令日本央行继续加息的压力不减。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-24T00:26:15.000Z",
-            "knownAt": "2026-12-24T00:29:29.059Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-341de46cbe645548",
-            "type": "event",
-            "label": "日本11月服务业PPI同比上涨3.7%",
-            "summary": "周四公布的数据显示，11月份日本服务业通胀的一项关键指标仍处于高位；由于企业持续面临货运和劳动力成本上升的压力，日本央行仍面临继续加息的压力。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-24T00:33:42.000Z",
-            "knownAt": "2026-12-24T00:34:27.905Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-1c8c910c10f3dffc",
-            "type": "event",
-            "label": "美国圣诞节前燃油价格创千禧年以来最高水平",
-            "summary": "受伊朗战争及俄罗斯炼油厂遇袭持续扰乱全球燃料市场影响，美国驾车者正面临2000年有记录以来的最高12月燃油价格。美国汽车协会（AAA）数据显示，12月1日至21日期间...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-24T00:40:27.000Z",
-            "knownAt": "2026-12-24T00:45:10.117Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "d86f2207d3948a13",
-          "P-RETURN20": "358922c9bc69e447",
-          "F-cny": "bc5a09d3281e135b",
-          "F-usd": "c4f0d6f2c667d140",
-          "F-realRates": "da68356de36f98db",
-          "F-risk": "30d41d33d0a18281",
-          "F-nominal2y": "c259757effb9ebec",
-          "F-yieldCurve": "30249671fcfb2acd",
-          "F-positioning": "b3f2b71037dd0114",
-          "F-inflation": "086a6eb1dc3e1691",
-          "F-broadUsd": "065625c551d7eac9",
-          "F-sofr": "11f974a7af32bb4d",
-          "N-3f2be57a0bb4d3e8": "8dfa7b721c78b138",
-          "N-962069b0519d7c92": "6fd6ed003e1b0200",
-          "N-f2a540b873491c14": "c8848288a817f6dc",
-          "N-e9d3cd593e354113": "730854e1140ddec3",
-          "N-f2acb2cba0e43c5d": "7d313b57c6a20227",
-          "N-1c8c910c10f3dffc": "db21d839c0825e27",
-          "N-341de46cbe645548": "854024c011a8ae34",
-          "N-6ad7d22c21a29ef8": "ccaa77dac273acda",
-          "N-3e78d20bc892569d": "65b470ed991f7865",
-          "N-389bc35e0810b112": "9a9552686d387914"
-        }
-      }
-    },
-    {
-      "schema": 1,
       "key": "e43bc0302fc8e1c363e9a2f4444c4357b421268048a0f6415b2d1820bfe2e145",
       "ids": [
         "N-11f2ab87800f66ef",
@@ -3442,6 +3155,293 @@
           "N-dd244502a345c734": "bcc25b4eff023394",
           "N-fedc283a1c03247c": "75313add00093fa5",
           "N-f00c32480830fa5e": "da4bec4ee60e75f0"
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "key": "bb41fe7e19929f6b7e271ba8c394ae058de81511771bf94b40601ce704eb9534",
+      "ids": [
+        "N-1c8c910c10f3dffc",
+        "N-341de46cbe645548",
+        "N-389bc35e0810b112",
+        "N-3e78d20bc892569d",
+        "N-473807f066b09078",
+        "N-4cf79ce62f82dd58",
+        "N-6ad7d22c21a29ef8",
+        "N-94c054eeecb98b94",
+        "N-d45c89c9b89b07fb",
+        "N-e31a497985156135"
+      ],
+      "fingerprints": {
+        "N-1c8c910c10f3dffc": "db21d839c0825e27",
+        "N-341de46cbe645548": "854024c011a8ae34",
+        "N-389bc35e0810b112": "9a9552686d387914",
+        "N-3e78d20bc892569d": "65b470ed991f7865",
+        "N-473807f066b09078": "b19c7f09469efc8f",
+        "N-4cf79ce62f82dd58": "fa74f720e14e001e",
+        "N-6ad7d22c21a29ef8": "ccaa77dac273acda",
+        "N-94c054eeecb98b94": "054a283c3ef7447a",
+        "N-d45c89c9b89b07fb": "f0f24a9c5b0bca9e",
+        "N-e31a497985156135": "11197dfe592c2dea"
+      },
+      "input": {
+        "asOf": "2026-12-30T08:53:32.182Z",
+        "anchor": "2026-12-30",
+        "inputKey": "2e821db5b8c33e93",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-30T15:30:00+08:00",
+            "knownAt": "2026-12-30T08:07:43.558Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-30T15:30:00+08:00",
+            "knownAt": "2026-12-30T08:07:43.558Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T15:00:33.952Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-30T02:30:58.571Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "10 年减 2 年利差上升"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-21T00:00:00Z",
+            "knownAt": "2026-12-23T20:30:11.588Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-29T20:52:54.779Z",
+            "observedChange": "10 年盈亏平衡通胀近似上升"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-24T00:00:00Z",
+            "knownAt": "2026-12-28T21:24:12.148Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-29T13:03:20.483Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-e31a497985156135",
+            "type": "event",
+            "label": "地缘政治担忧推动美国和欧洲国债收益率走高",
+            "summary": "中东地区再度发生袭击事件，加之美国对古巴发动军事打击，地缘政治担忧重燃，推动美国和欧洲国债收益率周二双双上涨。 伦敦证券交易所集团数据显示...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T13:21:09.000Z",
+            "knownAt": "2026-12-29T13:24:07.628Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-94c054eeecb98b94",
+            "type": "event",
+            "label": "Trump says U.S. has &apos;total control&apos; of Hormuz as Iran questions Washington&apos;s commitment to talks",
+            "summary": "Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-29T13:00:11.000Z",
+            "knownAt": "2026-12-29T13:03:22.160Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-d45c89c9b89b07fb",
+            "type": "event",
+            "label": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
+            "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026.",
+            "source": "CNBC Top News",
+            "publishedAt": "2026-12-29T12:03:33.000Z",
+            "knownAt": "2026-12-29T12:06:53.528Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-473807f066b09078",
+            "type": "event",
+            "label": "Stock Market News, Dec. 29, 2026: Treasury Yields Rise, Stocks Slip",
+            "summary": "High borrowing costs and uncertainty around the fate of the AI trade weigh on investors",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-29T09:59:19.000Z",
+            "knownAt": "2026-12-30T00:32:57.091Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-4cf79ce62f82dd58",
+            "type": "event",
+            "label": "全年行情大反转，金价或创2013年以来最大年度跌幅！明年黄金怎么走？",
+            "summary": "文章来源：国是直通车 黄金价格今年的走势可谓跌宕。 回顾年初，金价一路上行，1月末一度站上5500美元/盎司，刷新历史高点；随后跳水，11月一度跌破3500美元/盎司。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-29T09:04:21.000Z",
+            "knownAt": "2026-12-29T09:33:35.939Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-3e78d20bc892569d",
+            "type": "event",
+            "label": "SpaceX承认曾限制乌克兰使用“星链”",
+            "summary": "马斯克旗下的太空探索技术公司（SpaceX）周三承认，该公司曾在10月中旬限制乌克兰使用“星链”（Starlink）卫星网络，从而阻碍了乌克兰针对俄罗斯的军事行动。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T23:53:30.000Z",
+            "knownAt": "2026-12-23T23:53:52.496Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-389bc35e0810b112",
+            "type": "event",
+            "label": "极致反转！两油大跌逾3%回吐前日涨幅、SC夜盘跌4.41%，暂不动武与EIA累库共振",
+            "summary": "来源：能源研发中心 期货每日信息 后市观点 市场就是如此的出其不意，周二地缘顶着大涨，但反转紧随而来，随着特朗普短期内无意打击伊朗，周三油价又迅速回落...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-23T22:36:00.000Z",
+            "knownAt": "2026-12-24T00:09:30.030Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-6ad7d22c21a29ef8",
+            "type": "event",
+            "label": "日本11月关键服务业通胀指标维持高位",
+            "summary": "周四公布的数据显示，由于企业持续面临运费和劳动力成本上升，日本服务业通胀的一项关键指标在11月维持高位，令日本央行继续加息的压力不减。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T00:26:15.000Z",
+            "knownAt": "2026-12-24T00:29:29.059Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-341de46cbe645548",
+            "type": "event",
+            "label": "日本11月服务业PPI同比上涨3.7%",
+            "summary": "周四公布的数据显示，11月份日本服务业通胀的一项关键指标仍处于高位；由于企业持续面临货运和劳动力成本上升的压力，日本央行仍面临继续加息的压力。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T00:33:42.000Z",
+            "knownAt": "2026-12-24T00:34:27.905Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-1c8c910c10f3dffc",
+            "type": "event",
+            "label": "美国圣诞节前燃油价格创千禧年以来最高水平",
+            "summary": "受伊朗战争及俄罗斯炼油厂遇袭持续扰乱全球燃料市场影响，美国驾车者正面临2000年有记录以来的最高12月燃油价格。美国汽车协会（AAA）数据显示，12月1日至21日期间...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-24T00:40:27.000Z",
+            "knownAt": "2026-12-24T00:45:10.117Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "6310ca06d9a9de84",
+          "P-RETURN20": "d6244a75edb3bd93",
+          "F-cny": "bc5a09d3281e135b",
+          "F-usd": "c4f0d6f2c667d140",
+          "F-realRates": "da68356de36f98db",
+          "F-risk": "30d41d33d0a18281",
+          "F-nominal2y": "c259757effb9ebec",
+          "F-yieldCurve": "30249671fcfb2acd",
+          "F-positioning": "b3f2b71037dd0114",
+          "F-inflation": "086a6eb1dc3e1691",
+          "F-broadUsd": "065625c551d7eac9",
+          "F-sofr": "11f974a7af32bb4d",
+          "N-e31a497985156135": "11197dfe592c2dea",
+          "N-94c054eeecb98b94": "054a283c3ef7447a",
+          "N-d45c89c9b89b07fb": "f0f24a9c5b0bca9e",
+          "N-473807f066b09078": "b19c7f09469efc8f",
+          "N-4cf79ce62f82dd58": "fa74f720e14e001e",
+          "N-1c8c910c10f3dffc": "db21d839c0825e27",
+          "N-341de46cbe645548": "854024c011a8ae34",
+          "N-6ad7d22c21a29ef8": "ccaa77dac273acda",
+          "N-3e78d20bc892569d": "65b470ed991f7865",
+          "N-389bc35e0810b112": "9a9552686d387914"
         }
       }
     }
