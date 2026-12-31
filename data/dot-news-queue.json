@@ -3278,6 +3278,304 @@
           "N-6f596ebe696b8e2a": "ae5a1e8a1e53d668"
         }
       }
+    },
+    {
+      "schema": 1,
+      "key": "be2df98e0cde5ea296419300fca5157edb83e36655448c3fa28618296c253132",
+      "ids": [
+        "N-03c1279e16d287cc",
+        "N-0972dffc65a82632",
+        "N-261a1b6ac98317a2",
+        "N-4540935f3845566d",
+        "N-544dd7cdb3d1fe81",
+        "N-62e1c9abc22554d9",
+        "N-c8f1c0563e865068",
+        "N-cafbd09b243547f7",
+        "N-d0012f5de4e7eba3",
+        "N-d76ba74b7384b3d3"
+      ],
+      "fingerprints": {
+        "N-03c1279e16d287cc": "fdaf79c2e30391f6",
+        "N-0972dffc65a82632": "eeca76b0baef347a",
+        "N-261a1b6ac98317a2": "d74936e07f86cdd0",
+        "N-4540935f3845566d": "de76b795fdac303d",
+        "N-544dd7cdb3d1fe81": "400aa69134ea3793",
+        "N-62e1c9abc22554d9": "d0702a2ff1dfa3ad",
+        "N-c8f1c0563e865068": "bf06809924342ed7",
+        "N-cafbd09b243547f7": "3d62fc0b35a826c9",
+        "N-d0012f5de4e7eba3": "43de1db2c6e33ac6",
+        "N-d76ba74b7384b3d3": "19b6fd931093a4f7"
+      },
+      "input": {
+        "asOf": "2026-12-31T15:07:29.128Z",
+        "anchor": "2026-12-31",
+        "inputKey": "e626f6056360a185",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-31T15:30:00+08:00",
+            "knownAt": "2026-12-31T14:10:50.575Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "东方财富 AU9999 历史行情（上金所）",
+            "publishedAt": "2026-12-31T15:30:00+08:00",
+            "knownAt": "2026-12-31T14:10:50.575Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T14:57:17.021Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T14:57:17.021Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-30T20:48:43.442Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-31T02:26:59.110Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-30T20:48:43.442Z",
+            "observedChange": "美国 2 年名义收益率下降"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-30T20:48:43.442Z",
+            "observedChange": "10 年减 2 年利差上升"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-30T18:25:30.306Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-30T20:33:43.111Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-30T20:48:43.442Z",
+            "observedChange": "10 年盈亏平衡通胀近似下降"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-24T00:00:00Z",
+            "knownAt": "2026-12-28T21:24:12.148Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-31T12:59:32.751Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-4540935f3845566d",
+            "type": "event",
+            "label": "Treasury, Gilt Yields Jump in Shortened Trading Day",
+            "summary": "Treasury yields rose sharply in holiday-thinned trade as higher oil prices added to inflationary pressures.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-31T08:39:00.000Z",
+            "knownAt": "2026-12-31T08:44:33.126Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-cafbd09b243547f7",
+            "type": "event",
+            "label": "美国加息周期多以衰退收尾，机构给出三大指标判断本次是否软着陆",
+            "summary": "文章来源：汇通财经 过去70年美联储加息周期大多最终走向衰退，美国银行基准情景看好2027年实现软着陆，但首席投资策略师仍保持谨慎。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-31T05:58:00.000Z",
+            "knownAt": "2026-12-31T06:57:25.926Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-03c1279e16d287cc",
+            "type": "event",
+            "label": "华泰期货：精炼铜关税落地，沪铜大幅拉涨，后市怎么看？",
+            "summary": "来源：华泰期货 作者： 有色组 美国白宫签署法令，15% 的精炼铜关税将于 2027 年 1 月 1 日执行，向美国运铜的通道就此关闭。12 月 31 日沪铜主力封于涨停 99...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-31T04:26:48.000Z",
+            "knownAt": "2026-12-31T04:29:14.943Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-544dd7cdb3d1fe81",
+            "type": "event",
+            "label": "媒体称特朗普考虑再度大规模打击伊朗 布伦特原油一度涨3.5%",
+            "summary": "媒体援引未具名的美国和以色列官员报道，美国总统唐纳德·特朗普正考虑对伊朗发动新一轮大规模军事打击。 该报指出，特朗普政府官员已开会讨论可能采取的行动方案...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-31T04:05:58.000Z",
+            "knownAt": "2026-12-31T04:09:15.883Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-c8f1c0563e865068",
+            "type": "event",
+            "label": "巨震后金价向何方？华尔街分歧明显：鹰派看低至3200，乐观派剑指4900",
+            "summary": "2026年的黄金市场走出了一轮历史级别的巨震行情。 年初金价延续2025年的强势冲高，1月末盘中最高突破5500美元，随后在美联储重启加息、美元持续走强的双重压制下...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-31T03:48:34.000Z",
+            "knownAt": "2026-12-31T04:09:15.883Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-261a1b6ac98317a2",
+            "type": "event",
+            "label": "Russia and Ukraine Christmas truce holds but Kremlin resists calls to extend it",
+            "summary": "Both sides accused each other of violations but neither reported major strikes on the first of three short ceasefires.",
+            "source": "BBC World",
+            "publishedAt": "2026-12-25T13:03:48.000Z",
+            "knownAt": "2026-12-25T19:53:35.792Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-d76ba74b7384b3d3",
+            "type": "event",
+            "label": "12月26日外盘头条：伊朗旨在摆脱对原油出口的依赖 OpenAI呼吁全面实施AI监管 华尔街看好2027黄金回升",
+            "summary": "全球财经媒体昨夜今晨共同关注的头条新闻主要有： 1、伊朗革命卫队：若遭袭将打击美国人工智能中心 军舰是潜在打击目标 2、伊朗革命卫队发言人：伊朗旨在摆脱对原油出口的...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-25T21:00:07.000Z",
+            "knownAt": "2026-12-25T21:15:32.528Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-0972dffc65a82632",
+            "type": "event",
+            "label": "黄金高点回撤34%、创十三年最惨！但华尔街依然看好：2027年或重返5000美元",
+            "summary": "来源：华尔街见闻 经历了13年来最惨烈的年度抛售后，华尔街仍然看好黄金，预计随着美国货币政策转向宽松，叠加全球央行持续购金及黄金ETF需求回升...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-26T01:19:01.000Z",
+            "knownAt": "2026-12-26T01:35:16.624Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-d0012f5de4e7eba3",
+            "type": "event",
+            "label": "印度央行就金价下跌征求黄金放贷机构纾困意见",
+            "summary": "知情人士称，印度央行正面向主营黄金贷款的大型非银行放贷机构征集意见，研讨可出台哪些监管举措，缓解金价下跌带来的冲击。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-26T03:56:20.000Z",
+            "knownAt": "2026-12-26T03:57:49.205Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-62e1c9abc22554d9",
+            "type": "event",
+            "label": "AI一旦“熄火”美国经济会怎样？德银推演：GDP骤降，美联储或被迫降息100-150基点！",
+            "summary": "智通财经网 AI投资热潮是美国经济韧性的关键支柱，也正成为最突出的下行风险。德意志银行（DB.US）认为，一旦AI资本开支显著降温，美国经济增速将逼近失速...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-26T09:42:48.000Z",
+            "knownAt": "2026-12-26T09:55:10.725Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "540d17e9951656db",
+          "P-RETURN20": "32b42a243b99c4c6",
+          "F-cny": "7bf51e1ba6c10f2f",
+          "F-usd": "cbdc9af08334f8b0",
+          "F-realRates": "f600dd87aa8ffa8f",
+          "F-risk": "316324dcada988f2",
+          "F-nominal2y": "11262639448ba987",
+          "F-yieldCurve": "cdb40f0f843b68c7",
+          "F-oil": "a6c3f6f1c281155b",
+          "F-positioning": "1c3a839f23b13d6f",
+          "F-inflation": "c0c8e8fa09abbda6",
+          "F-broadUsd": "065625c551d7eac9",
+          "F-sofr": "59b6c23bc829e719",
+          "N-4540935f3845566d": "de76b795fdac303d",
+          "N-cafbd09b243547f7": "3d62fc0b35a826c9",
+          "N-03c1279e16d287cc": "fdaf79c2e30391f6",
+          "N-544dd7cdb3d1fe81": "400aa69134ea3793",
+          "N-c8f1c0563e865068": "bf06809924342ed7",
+          "N-62e1c9abc22554d9": "d0702a2ff1dfa3ad",
+          "N-d0012f5de4e7eba3": "43de1db2c6e33ac6",
+          "N-0972dffc65a82632": "eeca76b0baef347a",
+          "N-d76ba74b7384b3d3": "19b6fd931093a4f7",
+          "N-261a1b6ac98317a2": "d74936e07f86cdd0"
+        }
+      }
     }
   ],
   "accepted": [
