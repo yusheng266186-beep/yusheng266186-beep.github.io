@@ -3,304 +3,6 @@
   "jobs": [
     {
       "schema": 1,
-      "key": "3742660f48f100f2162a40a2cf937e263d6616ff8ccfe1a54d45f5fddba76d1d",
-      "ids": [
-        "N-12642a0999ced643",
-        "N-13fe2f5a9478d808",
-        "N-1515f351bcf8f917",
-        "N-1b442e7088cccac6",
-        "N-3d97a2c5e0c5c255",
-        "N-88cd918d7c55babb",
-        "N-d736f3f5ef573cbb",
-        "N-d76ba74b7384b3d3",
-        "N-e49be6b2473d63de",
-        "N-fc30d435d443a06b"
-      ],
-      "fingerprints": {
-        "N-12642a0999ced643": "51529ea9b000bd97",
-        "N-13fe2f5a9478d808": "989f925557df7b31",
-        "N-1515f351bcf8f917": "d35886326baff436",
-        "N-1b442e7088cccac6": "4c1c8ef0735a749c",
-        "N-3d97a2c5e0c5c255": "9ee6c681d8e393c7",
-        "N-88cd918d7c55babb": "c72ff481f8adfb05",
-        "N-d736f3f5ef573cbb": "e8fc71a439865f8a",
-        "N-d76ba74b7384b3d3": "19b6fd931093a4f7",
-        "N-e49be6b2473d63de": "40e6ecc15d6cc183",
-        "N-fc30d435d443a06b": "dbf4f205aa6bb185"
-      },
-      "input": {
-        "asOf": "2026-12-31T21:54:53.814Z",
-        "anchor": "2026-12-31",
-        "inputKey": "1d4c66aa7b37b8e2",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-12-31T15:30:00+08:00",
-            "knownAt": "2026-12-31T20:13:32.640Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-12-31T15:30:00+08:00",
-            "knownAt": "2026-12-31T20:13:32.640Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T14:57:17.021Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T14:57:17.021Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T19:42:50.239Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-30T00:00:00Z",
-            "knownAt": "2026-12-31T02:26:59.110Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T19:42:50.239Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T19:42:50.239Z",
-            "observedChange": "10 年减 2 年利差上升"
-          },
-          {
-            "id": "F-oil",
-            "type": "factor",
-            "factorId": "oil",
-            "label": "WTI 原油",
-            "source": "oil",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-30T18:25:30.306Z",
-            "observedChange": "原油价格下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-30T20:33:43.111Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T19:42:50.239Z",
-            "observedChange": "10 年盈亏平衡通胀近似上升"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-24T00:00:00Z",
-            "knownAt": "2026-12-28T21:24:12.148Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-30T00:00:00Z",
-            "knownAt": "2026-12-31T12:59:32.751Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-88cd918d7c55babb",
-            "type": "event",
-            "label": "荷兰央行：荷兰银行遭遇的网络安全事件 “急剧增加”",
-            "summary": "荷兰央行表示，随着人工智能使攻击者更容易利用漏洞，荷兰银行正面临网络安全事件数量的急剧上升。 DNB 在一份声明中称，目前尚未发现这些事件存在共同原因。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-31T12:19:48.000Z",
-            "knownAt": "2026-12-31T12:23:25.844Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-1b442e7088cccac6",
-            "type": "event",
-            "label": "金价势创2013年以来最差年度表现 地缘冲突及加息带来双重打击",
-            "summary": "文章来源：商业周刊 金价势将创2013年以来最大年跌幅，为动荡的一年画上句号。在这一年中，美伊冲突、人工智能押注冲击、全球货币政策趋紧...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-31T06:38:16.000Z",
-            "knownAt": "2026-12-31T06:47:27.750Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-fc30d435d443a06b",
-            "type": "event",
-            "label": "国泰君安期货：美国铜关税落地，铜价的上涨能持续吗？",
-            "summary": "国泰君安期货市场分析师 陈骏昊 投资咨询证号：Z0021546 今天早间，美国铜关税终于落地。美国总统特朗普签署公告，调整美国铜进口政策。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-31T06:18:12.000Z",
-            "knownAt": "2026-12-31T06:21:31.804Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-d736f3f5ef573cbb",
-            "type": "event",
-            "label": "新浪国际财经2026年度盘点：地缘、通胀与AI是三大主线",
-            "summary": "伊朗战事封锁霍尔木兹海峡 油价创新高 2月28日，美以对伊朗发动大规模空袭，伊朗最高领袖哈梅内伊及多名高官、将领身亡，伊朗革命卫队随即宣布封锁霍尔木兹海峡...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-31T06:15:59.000Z",
-            "knownAt": "2026-12-31T06:26:33.270Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-12642a0999ced643",
-            "type": "event",
-            "label": "国泰君安期货：美联储年终交卷，加息仍是答案",
-            "summary": "国泰君安期货市场分析师 张驰宁 Z0020302 近期的黄金像一位大病初愈的人，好不容易攒足了力气想站起来，到底还是没撑住，晃晃悠悠又跌回了原点。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-31T06:12:04.000Z",
-            "knownAt": "2026-12-31T06:16:32.442Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-d76ba74b7384b3d3",
-            "type": "event",
-            "label": "12月26日外盘头条：伊朗旨在摆脱对原油出口的依赖 OpenAI呼吁全面实施AI监管 华尔街看好2027黄金回升",
-            "summary": "全球财经媒体昨夜今晨共同关注的头条新闻主要有： 1、伊朗革命卫队：若遭袭将打击美国人工智能中心 军舰是潜在打击目标 2、伊朗革命卫队发言人：伊朗旨在摆脱对原油出口的...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-25T21:00:07.000Z",
-            "knownAt": "2026-12-25T21:15:32.528Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-13fe2f5a9478d808",
-            "type": "event",
-            "label": "伊朗称又有两艘油轮在霍尔木兹海峡附近触雷",
-            "summary": "伊朗伊斯兰革命卫队称，继此前两艘油轮触雷之后，又有两艘油轮在霍尔木兹海峡附近触雷，发生爆炸并起火。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-25T21:01:17.000Z",
-            "knownAt": "2026-12-25T21:15:32.528Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-1515f351bcf8f917",
-            "type": "event",
-            "label": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
-            "summary": "His warning comes after one person was killed and 13 others injured in a strike in Kyiv, with attacks also reported in Zaporizhzhia and Odesa.",
-            "source": "BBC World",
-            "publishedAt": "2026-12-26T13:05:14.000Z",
-            "knownAt": "2026-12-26T17:49:07.924Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-3d97a2c5e0c5c255",
-            "type": "event",
-            "label": "An Affordable Youth Sport Becomes a Gold Rush for Private Equity",
-            "summary": "Plus, immigration is already dividing Democrats ahead of 2028, and China&#x2019;s navy is extending its reach in the Pacific.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-27T12:18:00.000Z",
-            "knownAt": "2026-12-27T12:25:07.469Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-e49be6b2473d63de",
-            "type": "event",
-            "label": "李在明敦促韩国央行工会支持总部搬迁方案",
-            "summary": "面对韩国央行工会的反对，韩国总统李在明周日敦促韩国银行（BOK，韩国央行）工会，支持政府的央行总部搬迁计划。 为推动区域均衡发展...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-27T13:14:11.000Z",
-            "knownAt": "2026-12-27T13:16:25.127Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "88ab5097dfa69b7f",
-          "P-RETURN20": "42b799ce7d8ec762",
-          "F-cny": "7bf51e1ba6c10f2f",
-          "F-usd": "cbdc9af08334f8b0",
-          "F-realRates": "ec409c951079839f",
-          "F-risk": "316324dcada988f2",
-          "F-nominal2y": "93d9c4f1b392f46b",
-          "F-yieldCurve": "aa0665040aca7f70",
-          "F-oil": "a6c3f6f1c281155b",
-          "F-positioning": "1c3a839f23b13d6f",
-          "F-inflation": "12595b0b3f0b1f3d",
-          "F-broadUsd": "065625c551d7eac9",
-          "F-sofr": "59b6c23bc829e719",
-          "N-88cd918d7c55babb": "c72ff481f8adfb05",
-          "N-1b442e7088cccac6": "4c1c8ef0735a749c",
-          "N-fc30d435d443a06b": "dbf4f205aa6bb185",
-          "N-d736f3f5ef573cbb": "e8fc71a439865f8a",
-          "N-12642a0999ced643": "51529ea9b000bd97",
-          "N-e49be6b2473d63de": "40e6ecc15d6cc183",
-          "N-3d97a2c5e0c5c255": "9ee6c681d8e393c7",
-          "N-1515f351bcf8f917": "d35886326baff436",
-          "N-13fe2f5a9478d808": "989f925557df7b31",
-          "N-d76ba74b7384b3d3": "19b6fd931093a4f7"
-        }
-      }
-    },
-    {
-      "schema": 1,
       "key": "e4bc83073bb685db12fc9fd174970ae6c709ce5e8716a8f8886137e3f6c17479",
       "ids": [
         "N-10ee32f2f915d45a",
@@ -2978,6 +2680,304 @@
           "N-59feb63d2ee05777": "aa4372977290c37d",
           "N-fcb832f2c64937d4": "28f7114c548f3f2c",
           "N-0b1d9a6f97ea7487": "d10e7dc69204c266"
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "key": "004831c4fecb911e57436671ad66c114795009bb0568f749d3500e007f32f862",
+      "ids": [
+        "N-13fe2f5a9478d808",
+        "N-196309135b3fde77",
+        "N-261a1b6ac98317a2",
+        "N-4c1407d096f14236",
+        "N-571ccfa53b3f919b",
+        "N-6d8d135a0e06cf88",
+        "N-6fe22d87116f4fb3",
+        "N-88cd918d7c55babb",
+        "N-988b4c81c141e745",
+        "N-d76ba74b7384b3d3"
+      ],
+      "fingerprints": {
+        "N-13fe2f5a9478d808": "989f925557df7b31",
+        "N-196309135b3fde77": "9cbf427b02d59e29",
+        "N-261a1b6ac98317a2": "d74936e07f86cdd0",
+        "N-4c1407d096f14236": "fc69cd53f3628f23",
+        "N-571ccfa53b3f919b": "528d4bb2e0ce54ca",
+        "N-6d8d135a0e06cf88": "9fca5f9d0ef93da1",
+        "N-6fe22d87116f4fb3": "fbee9bc79a5b4cb5",
+        "N-88cd918d7c55babb": "c72ff481f8adfb05",
+        "N-988b4c81c141e745": "225716f6d1a5afc8",
+        "N-d76ba74b7384b3d3": "19b6fd931093a4f7"
+      },
+      "input": {
+        "asOf": "2026-12-31T23:57:43.001Z",
+        "anchor": "2026-12-31",
+        "inputKey": "878bf2dfbbe08fa3",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-31T15:30:00+08:00",
+            "knownAt": "2026-12-31T20:13:32.640Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-31T15:30:00+08:00",
+            "knownAt": "2026-12-31T20:13:32.640Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T14:57:17.021Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T14:57:17.021Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T19:42:50.239Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-31T02:26:59.110Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T19:42:50.239Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T19:42:50.239Z",
+            "observedChange": "10 年减 2 年利差上升"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-30T18:25:30.306Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-30T20:33:43.111Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T19:42:50.239Z",
+            "observedChange": "10 年盈亏平衡通胀近似上升"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-24T00:00:00Z",
+            "knownAt": "2026-12-28T21:24:12.148Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-31T12:59:32.751Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-571ccfa53b3f919b",
+            "type": "event",
+            "label": "1月1日隔夜要闻：美股以四连跌结束2026年交易 油价大涨 国债收益率创新高",
+            "summary": "市场 1月1日美股收盘：美股以四连跌结束2026年交易，标普500指数全年涨幅收窄至6% 1月1日热门中概股涨跌不一，阿里巴巴涨0.75% 原油：油价年末再度飙升...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-31T20:36:40.000Z",
+            "knownAt": "2026-12-31T21:49:51.347Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-196309135b3fde77",
+            "type": "event",
+            "label": "1月1日外盘头条：特朗普称尚未决定是否打击伊朗 原油价格大幅上涨 美国首次申请失业救济人数接近历史低位",
+            "summary": "全球财经媒体昨夜今晨共同关注的头条新闻主要有： 1、特朗普：尚未就对伊朗发动新打击“做出决定” 2、美国圣诞节当周首次申请失业救济人数18.8万人 仍接近历史低位 3...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-31T19:36:12.000Z",
+            "knownAt": "2026-12-31T21:44:51.552Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-6d8d135a0e06cf88",
+            "type": "event",
+            "label": "Gold and Silver Suffer Worst Years on Record",
+            "summary": "Gold and silver rose on the day, but suffered some of their worst years on record.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-31T19:20:00.000Z",
+            "knownAt": "2026-12-31T19:22:16.884Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-988b4c81c141e745",
+            "type": "event",
+            "label": "特朗普对精炼铜进口征收15%关税",
+            "summary": "美国总统唐纳德・特朗普自 2027 年 1 月 1 日起对精炼铜进口征收 15% 关税。白宫试图降低对海外供应的依赖并扩大国内精炼产业，消息推动全球铜价大幅上涨。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-31T12:21:56.000Z",
+            "knownAt": "2026-12-31T12:23:25.844Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-88cd918d7c55babb",
+            "type": "event",
+            "label": "荷兰央行：荷兰银行遭遇的网络安全事件 “急剧增加”",
+            "summary": "荷兰央行表示，随着人工智能使攻击者更容易利用漏洞，荷兰银行正面临网络安全事件数量的急剧上升。 DNB 在一份声明中称，目前尚未发现这些事件存在共同原因。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-31T12:19:48.000Z",
+            "knownAt": "2026-12-31T12:23:25.844Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-6fe22d87116f4fb3",
+            "type": "event",
+            "label": "2026年度能源市场盘点：全球进口额外支出6800亿美元 美俄获益千亿",
+            "summary": "一项最新分析显示，受伊朗战争、乌克兰袭击俄罗斯炼油厂双重冲击，油价大幅飙升，今年石油、天然气及成品油进口国的能源进口额外支出达到6800亿美元。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-25T08:26:36.000Z",
+            "knownAt": "2026-12-25T08:34:51.423Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-261a1b6ac98317a2",
+            "type": "event",
+            "label": "Russia and Ukraine Christmas truce holds but Kremlin resists calls to extend it",
+            "summary": "Both sides accused each other of violations but neither reported major strikes on the first of three short ceasefires.",
+            "source": "BBC World",
+            "publishedAt": "2026-12-25T13:03:48.000Z",
+            "knownAt": "2026-12-25T19:53:35.792Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-d76ba74b7384b3d3",
+            "type": "event",
+            "label": "12月26日外盘头条：伊朗旨在摆脱对原油出口的依赖 OpenAI呼吁全面实施AI监管 华尔街看好2027黄金回升",
+            "summary": "全球财经媒体昨夜今晨共同关注的头条新闻主要有： 1、伊朗革命卫队：若遭袭将打击美国人工智能中心 军舰是潜在打击目标 2、伊朗革命卫队发言人：伊朗旨在摆脱对原油出口的...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-25T21:00:07.000Z",
+            "knownAt": "2026-12-25T21:15:32.528Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-13fe2f5a9478d808",
+            "type": "event",
+            "label": "伊朗称又有两艘油轮在霍尔木兹海峡附近触雷",
+            "summary": "伊朗伊斯兰革命卫队称，继此前两艘油轮触雷之后，又有两艘油轮在霍尔木兹海峡附近触雷，发生爆炸并起火。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-25T21:01:17.000Z",
+            "knownAt": "2026-12-25T21:15:32.528Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-4c1407d096f14236",
+            "type": "event",
+            "label": "12月26日隔夜要闻：美股圣诞休市 汇市清淡交投 伊朗寻求摆脱对原油出口的依赖",
+            "summary": "市场 圣诞节美股债市全天休市，汇市清淡交投，下周一恢复交易 宏观 报道：伊朗寻求摆脱对原油出口的依赖 伊朗革命卫队：若遭袭将打击美国人工智能中心 军舰是潜在打击目标...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-25T22:18:57.000Z",
+            "knownAt": "2026-12-25T22:46:55.789Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "88ab5097dfa69b7f",
+          "P-RETURN20": "42b799ce7d8ec762",
+          "F-cny": "7bf51e1ba6c10f2f",
+          "F-usd": "cbdc9af08334f8b0",
+          "F-realRates": "ec409c951079839f",
+          "F-risk": "316324dcada988f2",
+          "F-nominal2y": "93d9c4f1b392f46b",
+          "F-yieldCurve": "aa0665040aca7f70",
+          "F-oil": "a6c3f6f1c281155b",
+          "F-positioning": "1c3a839f23b13d6f",
+          "F-inflation": "12595b0b3f0b1f3d",
+          "F-broadUsd": "065625c551d7eac9",
+          "F-sofr": "59b6c23bc829e719",
+          "N-571ccfa53b3f919b": "528d4bb2e0ce54ca",
+          "N-196309135b3fde77": "9cbf427b02d59e29",
+          "N-6d8d135a0e06cf88": "9fca5f9d0ef93da1",
+          "N-988b4c81c141e745": "225716f6d1a5afc8",
+          "N-88cd918d7c55babb": "c72ff481f8adfb05",
+          "N-4c1407d096f14236": "fc69cd53f3628f23",
+          "N-13fe2f5a9478d808": "989f925557df7b31",
+          "N-d76ba74b7384b3d3": "19b6fd931093a4f7",
+          "N-261a1b6ac98317a2": "d74936e07f86cdd0",
+          "N-6fe22d87116f4fb3": "fbee9bc79a5b4cb5"
         }
       }
     }
