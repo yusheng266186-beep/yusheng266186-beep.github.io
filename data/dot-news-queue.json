@@ -3,304 +3,6 @@
   "jobs": [
     {
       "schema": 1,
-      "key": "02ca598635ec92a45bd5c52803e2ec348985a9ed891a4e28c7420cf97ae07a82",
-      "ids": [
-        "N-006318050a89abf7",
-        "N-0714cb4281d9a3be",
-        "N-0972dffc65a82632",
-        "N-0f01898f71cc5339",
-        "N-8c02322140720aa3",
-        "N-93ba52d757c87439",
-        "N-a0bbf008f5eded3c",
-        "N-cef2868c36e28ebc",
-        "N-d9fc8b11c257455d",
-        "N-fbf2d146ecbea8f4"
-      ],
-      "fingerprints": {
-        "N-006318050a89abf7": "682753ec3f499d68",
-        "N-0714cb4281d9a3be": "3e629e901d210154",
-        "N-0972dffc65a82632": "eeca76b0baef347a",
-        "N-0f01898f71cc5339": "2f6914fd48827513",
-        "N-8c02322140720aa3": "245a79b42beb7d36",
-        "N-93ba52d757c87439": "871301aa45a22290",
-        "N-a0bbf008f5eded3c": "be5145098328a7cd",
-        "N-cef2868c36e28ebc": "e8f3817b3c3eb875",
-        "N-d9fc8b11c257455d": "8da4727e93f86056",
-        "N-fbf2d146ecbea8f4": "b98cb3afa9dc5627"
-      },
-      "input": {
-        "asOf": "2027-01-01T11:46:46.347Z",
-        "anchor": "2026-12-31",
-        "inputKey": "ba6ad9b2bdcc01ca",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-12-31T15:30:00+08:00",
-            "knownAt": "2027-01-01T11:46:30.402Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-12-31T15:30:00+08:00",
-            "knownAt": "2027-01-01T11:46:30.402Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T14:57:17.021Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T14:57:17.021Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T19:42:50.239Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2027-01-01T02:40:15.260Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T19:42:50.239Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T19:42:50.239Z",
-            "observedChange": "10 年减 2 年利差上升"
-          },
-          {
-            "id": "F-oil",
-            "type": "factor",
-            "factorId": "oil",
-            "label": "WTI 原油",
-            "source": "oil",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-30T18:25:30.306Z",
-            "observedChange": "原油价格下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-30T20:33:43.111Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T19:42:50.239Z",
-            "observedChange": "10 年盈亏平衡通胀近似上升"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-24T00:00:00Z",
-            "knownAt": "2026-12-28T21:24:12.148Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-30T00:00:00Z",
-            "knownAt": "2026-12-31T12:59:32.751Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-cef2868c36e28ebc",
-            "type": "event",
-            "label": "美国30年期固定抵押贷款平均利率升至六周新高",
-            "summary": "美国长期住房抵押贷款平均利率升至六周新高，对购房者而言又是一重打击。今年大部分时间房贷利率持续走高，购房者一直承受着高昂借贷成本的压力。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2027-01-01T07:09:55.000Z",
-            "knownAt": "2027-01-01T07:11:01.975Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-fbf2d146ecbea8f4",
-            "type": "event",
-            "label": "Trump raises US auto tariffs on Canada in trade war escalation",
-            "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
-            "source": "BBC World",
-            "publishedAt": "2027-01-01T04:10:27.000Z",
-            "knownAt": "2027-01-01T04:12:02.609Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-93ba52d757c87439",
-            "type": "event",
-            "label": "美对加汽车关税升至35%，留10%豁免口子——北美供应链再迎震荡",
-            "summary": "美国总统特朗普于12月31日采取行动，将美国对加拿大汽车及零部件的进口关税上调至35%。尽管这一举措相较于他此前发出的更高关税威胁有所退步...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2027-01-01T03:26:24.000Z",
-            "knownAt": "2027-01-01T03:26:30.406Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-0f01898f71cc5339",
-            "type": "event",
-            "label": "伊朗局势再生变数：10年期美债收益率收破5%，创2001年以来年末新高",
-            "summary": "由于对美伊外交缺乏进展以及伊朗在霍尔木兹海峡持续袭击船只感到日益受挫，美国总统特朗普及其高级顾问正在权衡对伊朗发动新一轮军事打击...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2027-01-01T03:25:10.000Z",
-            "knownAt": "2027-01-01T03:26:30.406Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-0714cb4281d9a3be",
-            "type": "event",
-            "label": "精炼铜突遭15%关税、2028年翻倍至30%！期铜盘中创历史最大涨幅",
-            "summary": "美国政府意外宣布对进口精炼铜征收15%的关税，直接点燃了市场对全球铜供应进一步紧缩的担忧，推动国际铜价在2026年最后一个交易日出现历史性飙升。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2027-01-01T03:23:29.000Z",
-            "knownAt": "2027-01-01T03:26:30.406Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-8c02322140720aa3",
-            "type": "event",
-            "label": "伊朗革命卫队发言人：伊朗旨在摆脱对原油出口的依赖 目前经济占比已不足10%",
-            "summary": "伊朗伊斯兰革命卫队发言人侯赛因·穆赫比表示，伊朗旨在摆脱对原油出口的依赖，转而加强国内加工产业。 据半官方的塔斯尼姆通讯社报道，穆赫比称...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-25T13:54:56.000Z",
-            "knownAt": "2026-12-25T13:56:36.827Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-a0bbf008f5eded3c",
-            "type": "event",
-            "label": "The Premium Card War Is Coming With a Steep Price Tag for American Express",
-            "summary": "Card companies have stepped up their courtship of customers willing to pay $500 or more in annual fees.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-25T15:19:00.000Z",
-            "knownAt": "2026-12-25T15:23:49.375Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-0972dffc65a82632",
-            "type": "event",
-            "label": "黄金高点回撤34%、创十三年最惨！但华尔街依然看好：2027年或重返5000美元",
-            "summary": "来源：华尔街见闻 经历了13年来最惨烈的年度抛售后，华尔街仍然看好黄金，预计随着美国货币政策转向宽松，叠加全球央行持续购金及黄金ETF需求回升...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-26T01:19:01.000Z",
-            "knownAt": "2026-12-26T01:35:16.624Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-006318050a89abf7",
-            "type": "event",
-            "label": "印度黄金价格大幅回落，千亿美元黄金抵押贷款市场风险上升",
-            "summary": "文章来源：格隆汇 据英国金融时报，印度规模约1000亿美元的黄金抵押贷款市场面临偿债压力。受金价从1月历史高点大幅回落影响，黄金抵押品价值缩水...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-28T05:52:31.000Z",
-            "knownAt": "2026-12-28T06:31:25.608Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-d9fc8b11c257455d",
-            "type": "event",
-            "label": "金价剧烈波动冲击印度千亿美元黄金贷款市场",
-            "summary": "金价今年大幅震荡，令印度规模达1000亿美元的黄金抵押贷款市场陷入混乱。随着金价暴跌，数百万借款人被要求追加保证金，也加剧了这个全球人口最多经济体中消费者的压力。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-28T07:14:38.000Z",
-            "knownAt": "2026-12-28T07:17:17.978Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "88ab5097dfa69b7f",
-          "P-RETURN20": "42b799ce7d8ec762",
-          "F-cny": "7bf51e1ba6c10f2f",
-          "F-usd": "cbdc9af08334f8b0",
-          "F-realRates": "ec409c951079839f",
-          "F-risk": "1db3fc6c69b63b92",
-          "F-nominal2y": "93d9c4f1b392f46b",
-          "F-yieldCurve": "aa0665040aca7f70",
-          "F-oil": "a6c3f6f1c281155b",
-          "F-positioning": "1c3a839f23b13d6f",
-          "F-inflation": "12595b0b3f0b1f3d",
-          "F-broadUsd": "065625c551d7eac9",
-          "F-sofr": "59b6c23bc829e719",
-          "N-cef2868c36e28ebc": "e8f3817b3c3eb875",
-          "N-fbf2d146ecbea8f4": "b98cb3afa9dc5627",
-          "N-93ba52d757c87439": "871301aa45a22290",
-          "N-0f01898f71cc5339": "2f6914fd48827513",
-          "N-0714cb4281d9a3be": "3e629e901d210154",
-          "N-d9fc8b11c257455d": "8da4727e93f86056",
-          "N-006318050a89abf7": "682753ec3f499d68",
-          "N-0972dffc65a82632": "eeca76b0baef347a",
-          "N-a0bbf008f5eded3c": "be5145098328a7cd",
-          "N-8c02322140720aa3": "245a79b42beb7d36"
-        }
-      }
-    },
-    {
-      "schema": 1,
       "key": "a638dca4d6f9180dfbe775bab622f6094e29ee7819b110f1c0f5f880df08026c",
       "ids": [
         "N-13e31a453f0b2527",
@@ -3574,6 +3276,304 @@
           "N-98679a8a3549b494": "f99b67a82d8f8996",
           "N-f3a33d0e9b1ecac2": "c99f0f7ca713ada2",
           "N-0a2f7ba48e042700": "36338f04ea64953c"
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "key": "02ca598635ec92a45bd5c52803e2ec348985a9ed891a4e28c7420cf97ae07a82",
+      "ids": [
+        "N-006318050a89abf7",
+        "N-0714cb4281d9a3be",
+        "N-0972dffc65a82632",
+        "N-0f01898f71cc5339",
+        "N-8c02322140720aa3",
+        "N-93ba52d757c87439",
+        "N-a0bbf008f5eded3c",
+        "N-cef2868c36e28ebc",
+        "N-d9fc8b11c257455d",
+        "N-fbf2d146ecbea8f4"
+      ],
+      "fingerprints": {
+        "N-006318050a89abf7": "682753ec3f499d68",
+        "N-0714cb4281d9a3be": "3e629e901d210154",
+        "N-0972dffc65a82632": "eeca76b0baef347a",
+        "N-0f01898f71cc5339": "2f6914fd48827513",
+        "N-8c02322140720aa3": "245a79b42beb7d36",
+        "N-93ba52d757c87439": "871301aa45a22290",
+        "N-a0bbf008f5eded3c": "be5145098328a7cd",
+        "N-cef2868c36e28ebc": "e8f3817b3c3eb875",
+        "N-d9fc8b11c257455d": "8da4727e93f86056",
+        "N-fbf2d146ecbea8f4": "b98cb3afa9dc5627"
+      },
+      "input": {
+        "asOf": "2027-01-01T13:48:49.518Z",
+        "anchor": "2026-12-31",
+        "inputKey": "4b77746a0e5d9aa8",
+        "evidence": [
+          {
+            "id": "P-CLOSE",
+            "type": "price",
+            "label": "最近已确认收盘",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-31T15:30:00+08:00",
+            "knownAt": "2027-01-01T13:22:58.848Z",
+            "observedChange": "最近已确认收盘，非正在成交的实时报价"
+          },
+          {
+            "id": "P-RETURN20",
+            "type": "price",
+            "label": "20个交易记录涨跌",
+            "source": "上海黄金交易所 Au99.99 每日行情",
+            "publishedAt": "2026-12-31T15:30:00+08:00",
+            "knownAt": "2027-01-01T13:22:58.848Z",
+            "observedChange": "过去窗口的价格下降"
+          },
+          {
+            "id": "F-cny",
+            "type": "factor",
+            "factorId": "cny",
+            "label": "人民币 / 美元",
+            "source": "ecb",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T14:57:17.021Z",
+            "observedChange": "人民币/美元上升；人民币相对美元走弱"
+          },
+          {
+            "id": "F-usd",
+            "type": "factor",
+            "factorId": "usd",
+            "label": "美元 / 欧元代理",
+            "source": "ecb",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T14:57:17.021Z",
+            "observedChange": "美元/欧元上升；美元相对欧元走强"
+          },
+          {
+            "id": "F-realRates",
+            "type": "factor",
+            "factorId": "realRates",
+            "label": "美国 10 年实际收益率",
+            "source": "treasury",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T19:42:50.239Z",
+            "observedChange": "实际收益率上升"
+          },
+          {
+            "id": "F-risk",
+            "type": "factor",
+            "factorId": "risk",
+            "label": "VIX 风险情绪",
+            "source": "cboe",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2027-01-01T02:40:15.260Z",
+            "observedChange": "权益波动代理下降"
+          },
+          {
+            "id": "F-nominal2y",
+            "type": "factor",
+            "factorId": "nominal2y",
+            "label": "美国 2 年名义收益率",
+            "source": "nominal",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T19:42:50.239Z",
+            "observedChange": "美国 2 年名义收益率上升"
+          },
+          {
+            "id": "F-yieldCurve",
+            "type": "factor",
+            "factorId": "yieldCurve",
+            "label": "10 年减 2 年利差",
+            "source": "nominal",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T19:42:50.239Z",
+            "observedChange": "10 年减 2 年利差上升"
+          },
+          {
+            "id": "F-oil",
+            "type": "factor",
+            "factorId": "oil",
+            "label": "WTI 原油",
+            "source": "oil",
+            "publishedAt": "2026-12-29T00:00:00Z",
+            "knownAt": "2026-12-30T18:25:30.306Z",
+            "observedChange": "原油价格下降"
+          },
+          {
+            "id": "F-positioning",
+            "type": "factor",
+            "factorId": "positioning",
+            "label": "CFTC 管理资金净持仓占比",
+            "source": "positioning",
+            "publishedAt": "2026-12-28T00:00:00Z",
+            "knownAt": "2026-12-30T20:33:43.111Z",
+            "observedChange": "没有可核对的窗口变化值"
+          },
+          {
+            "id": "F-inflation",
+            "type": "factor",
+            "factorId": "inflation",
+            "label": "10 年盈亏平衡通胀近似",
+            "source": "treasury-derived",
+            "publishedAt": "2026-12-31T00:00:00Z",
+            "knownAt": "2026-12-31T19:42:50.239Z",
+            "observedChange": "10 年盈亏平衡通胀近似上升"
+          },
+          {
+            "id": "F-broadUsd",
+            "type": "factor",
+            "factorId": "broadUsd",
+            "label": "美联储广义美元指数",
+            "source": "美联储 H.10 / FRED",
+            "publishedAt": "2026-12-24T00:00:00Z",
+            "knownAt": "2026-12-28T21:24:12.148Z",
+            "observedChange": "美联储广义美元指数上升"
+          },
+          {
+            "id": "F-sofr",
+            "type": "factor",
+            "factorId": "sofr",
+            "label": "纽约联储 SOFR",
+            "source": "纽约联储",
+            "publishedAt": "2026-12-30T00:00:00Z",
+            "knownAt": "2026-12-31T12:59:32.751Z",
+            "observedChange": "纽约联储 SOFR上升"
+          },
+          {
+            "id": "N-cef2868c36e28ebc",
+            "type": "event",
+            "label": "美国30年期固定抵押贷款平均利率升至六周新高",
+            "summary": "美国长期住房抵押贷款平均利率升至六周新高，对购房者而言又是一重打击。今年大部分时间房贷利率持续走高，购房者一直承受着高昂借贷成本的压力。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2027-01-01T07:09:55.000Z",
+            "knownAt": "2027-01-01T07:11:01.975Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-fbf2d146ecbea8f4",
+            "type": "event",
+            "label": "Trump raises US auto tariffs on Canada in trade war escalation",
+            "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
+            "source": "BBC World",
+            "publishedAt": "2027-01-01T04:10:27.000Z",
+            "knownAt": "2027-01-01T04:12:02.609Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-93ba52d757c87439",
+            "type": "event",
+            "label": "美对加汽车关税升至35%，留10%豁免口子——北美供应链再迎震荡",
+            "summary": "美国总统特朗普于12月31日采取行动，将美国对加拿大汽车及零部件的进口关税上调至35%。尽管这一举措相较于他此前发出的更高关税威胁有所退步...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2027-01-01T03:26:24.000Z",
+            "knownAt": "2027-01-01T03:26:30.406Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-0f01898f71cc5339",
+            "type": "event",
+            "label": "伊朗局势再生变数：10年期美债收益率收破5%，创2001年以来年末新高",
+            "summary": "由于对美伊外交缺乏进展以及伊朗在霍尔木兹海峡持续袭击船只感到日益受挫，美国总统特朗普及其高级顾问正在权衡对伊朗发动新一轮军事打击...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2027-01-01T03:25:10.000Z",
+            "knownAt": "2027-01-01T03:26:30.406Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-0714cb4281d9a3be",
+            "type": "event",
+            "label": "精炼铜突遭15%关税、2028年翻倍至30%！期铜盘中创历史最大涨幅",
+            "summary": "美国政府意外宣布对进口精炼铜征收15%的关税，直接点燃了市场对全球铜供应进一步紧缩的担忧，推动国际铜价在2026年最后一个交易日出现历史性飙升。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2027-01-01T03:23:29.000Z",
+            "knownAt": "2027-01-01T03:26:30.406Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-8c02322140720aa3",
+            "type": "event",
+            "label": "伊朗革命卫队发言人：伊朗旨在摆脱对原油出口的依赖 目前经济占比已不足10%",
+            "summary": "伊朗伊斯兰革命卫队发言人侯赛因·穆赫比表示，伊朗旨在摆脱对原油出口的依赖，转而加强国内加工产业。 据半官方的塔斯尼姆通讯社报道，穆赫比称...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-25T13:54:56.000Z",
+            "knownAt": "2026-12-25T13:56:36.827Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-a0bbf008f5eded3c",
+            "type": "event",
+            "label": "The Premium Card War Is Coming With a Steep Price Tag for American Express",
+            "summary": "Card companies have stepped up their courtship of customers willing to pay $500 or more in annual fees.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-25T15:19:00.000Z",
+            "knownAt": "2026-12-25T15:23:49.375Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-0972dffc65a82632",
+            "type": "event",
+            "label": "黄金高点回撤34%、创十三年最惨！但华尔街依然看好：2027年或重返5000美元",
+            "summary": "来源：华尔街见闻 经历了13年来最惨烈的年度抛售后，华尔街仍然看好黄金，预计随着美国货币政策转向宽松，叠加全球央行持续购金及黄金ETF需求回升...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-26T01:19:01.000Z",
+            "knownAt": "2026-12-26T01:35:16.624Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
+          },
+          {
+            "id": "N-006318050a89abf7",
+            "type": "event",
+            "label": "印度黄金价格大幅回落，千亿美元黄金抵押贷款市场风险上升",
+            "summary": "文章来源：格隆汇 据英国金融时报，印度规模约1000亿美元的黄金抵押贷款市场面临偿债压力。受金价从1月历史高点大幅回落影响，黄金抵押品价值缩水...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-28T05:52:31.000Z",
+            "knownAt": "2026-12-28T06:31:25.608Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-d9fc8b11c257455d",
+            "type": "event",
+            "label": "金价剧烈波动冲击印度千亿美元黄金贷款市场",
+            "summary": "金价今年大幅震荡，令印度规模达1000亿美元的黄金抵押贷款市场陷入混乱。随着金价暴跌，数百万借款人被要求追加保证金，也加剧了这个全球人口最多经济体中消费者的压力。",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-28T07:14:38.000Z",
+            "knownAt": "2026-12-28T07:17:17.978Z",
+            "conditional": false,
+            "observedChange": "原文报道，不能仅凭标题证实因果"
+          }
+        ],
+        "evidenceByFingerprint": {
+          "P-CLOSE": "88ab5097dfa69b7f",
+          "P-RETURN20": "42b799ce7d8ec762",
+          "F-cny": "7bf51e1ba6c10f2f",
+          "F-usd": "cbdc9af08334f8b0",
+          "F-realRates": "ec409c951079839f",
+          "F-risk": "1db3fc6c69b63b92",
+          "F-nominal2y": "93d9c4f1b392f46b",
+          "F-yieldCurve": "aa0665040aca7f70",
+          "F-oil": "a6c3f6f1c281155b",
+          "F-positioning": "1c3a839f23b13d6f",
+          "F-inflation": "12595b0b3f0b1f3d",
+          "F-broadUsd": "065625c551d7eac9",
+          "F-sofr": "59b6c23bc829e719",
+          "N-cef2868c36e28ebc": "e8f3817b3c3eb875",
+          "N-fbf2d146ecbea8f4": "b98cb3afa9dc5627",
+          "N-93ba52d757c87439": "871301aa45a22290",
+          "N-0f01898f71cc5339": "2f6914fd48827513",
+          "N-0714cb4281d9a3be": "3e629e901d210154",
+          "N-d9fc8b11c257455d": "8da4727e93f86056",
+          "N-006318050a89abf7": "682753ec3f499d68",
+          "N-0972dffc65a82632": "eeca76b0baef347a",
+          "N-a0bbf008f5eded3c": "be5145098328a7cd",
+          "N-8c02322140720aa3": "245a79b42beb7d36"
         }
       }
     }
