@@ -3,304 +3,6 @@
   "jobs": [
     {
       "schema": 1,
-      "key": "27a65a3e1a9722e1d95a5a56b47bbd350e0e7690dc43c6600dffc4eee0d8fc75",
-      "ids": [
-        "N-0972dffc65a82632",
-        "N-469bfc31915d22e7",
-        "N-535c2b767a51df44",
-        "N-6037dfac09e31ebe",
-        "N-8c9b1290163b9232",
-        "N-98be3a3109b728cb",
-        "N-a0bbf008f5eded3c",
-        "N-c106ce4edefcd11a",
-        "N-d7098f0b7cebb673",
-        "N-ed33368eb94e225e"
-      ],
-      "fingerprints": {
-        "N-0972dffc65a82632": "eeca76b0baef347a",
-        "N-469bfc31915d22e7": "d30c6288cbfa4376",
-        "N-535c2b767a51df44": "131482e6a9d8de50",
-        "N-6037dfac09e31ebe": "df581b9b01aafa1d",
-        "N-8c9b1290163b9232": "38e588be3cb16200",
-        "N-98be3a3109b728cb": "48226bd24ce96d52",
-        "N-a0bbf008f5eded3c": "be5145098328a7cd",
-        "N-c106ce4edefcd11a": "d94b6f1db3701497",
-        "N-d7098f0b7cebb673": "6d429d58e7d96e92",
-        "N-ed33368eb94e225e": "8b7734a2fb48e79c"
-      },
-      "input": {
-        "asOf": "2027-01-01T05:18:25.784Z",
-        "anchor": "2026-12-31",
-        "inputKey": "45d8d8092fdf465b",
-        "evidence": [
-          {
-            "id": "P-CLOSE",
-            "type": "price",
-            "label": "最近已确认收盘",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-12-31T15:30:00+08:00",
-            "knownAt": "2027-01-01T02:15:15.018Z",
-            "observedChange": "最近已确认收盘，非正在成交的实时报价"
-          },
-          {
-            "id": "P-RETURN20",
-            "type": "price",
-            "label": "20个交易记录涨跌",
-            "source": "上海黄金交易所 Au99.99 每日行情",
-            "publishedAt": "2026-12-31T15:30:00+08:00",
-            "knownAt": "2027-01-01T02:15:15.018Z",
-            "observedChange": "过去窗口的价格下降"
-          },
-          {
-            "id": "F-cny",
-            "type": "factor",
-            "factorId": "cny",
-            "label": "人民币 / 美元",
-            "source": "ecb",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T14:57:17.021Z",
-            "observedChange": "人民币/美元上升；人民币相对美元走弱"
-          },
-          {
-            "id": "F-usd",
-            "type": "factor",
-            "factorId": "usd",
-            "label": "美元 / 欧元代理",
-            "source": "ecb",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T14:57:17.021Z",
-            "observedChange": "美元/欧元上升；美元相对欧元走强"
-          },
-          {
-            "id": "F-realRates",
-            "type": "factor",
-            "factorId": "realRates",
-            "label": "美国 10 年实际收益率",
-            "source": "treasury",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T19:42:50.239Z",
-            "observedChange": "实际收益率上升"
-          },
-          {
-            "id": "F-risk",
-            "type": "factor",
-            "factorId": "risk",
-            "label": "VIX 风险情绪",
-            "source": "cboe",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2027-01-01T02:40:15.260Z",
-            "observedChange": "权益波动代理下降"
-          },
-          {
-            "id": "F-nominal2y",
-            "type": "factor",
-            "factorId": "nominal2y",
-            "label": "美国 2 年名义收益率",
-            "source": "nominal",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T19:42:50.239Z",
-            "observedChange": "美国 2 年名义收益率上升"
-          },
-          {
-            "id": "F-yieldCurve",
-            "type": "factor",
-            "factorId": "yieldCurve",
-            "label": "10 年减 2 年利差",
-            "source": "nominal",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T19:42:50.239Z",
-            "observedChange": "10 年减 2 年利差上升"
-          },
-          {
-            "id": "F-oil",
-            "type": "factor",
-            "factorId": "oil",
-            "label": "WTI 原油",
-            "source": "oil",
-            "publishedAt": "2026-12-29T00:00:00Z",
-            "knownAt": "2026-12-30T18:25:30.306Z",
-            "observedChange": "原油价格下降"
-          },
-          {
-            "id": "F-positioning",
-            "type": "factor",
-            "factorId": "positioning",
-            "label": "CFTC 管理资金净持仓占比",
-            "source": "positioning",
-            "publishedAt": "2026-12-28T00:00:00Z",
-            "knownAt": "2026-12-30T20:33:43.111Z",
-            "observedChange": "没有可核对的窗口变化值"
-          },
-          {
-            "id": "F-inflation",
-            "type": "factor",
-            "factorId": "inflation",
-            "label": "10 年盈亏平衡通胀近似",
-            "source": "treasury-derived",
-            "publishedAt": "2026-12-31T00:00:00Z",
-            "knownAt": "2026-12-31T19:42:50.239Z",
-            "observedChange": "10 年盈亏平衡通胀近似上升"
-          },
-          {
-            "id": "F-broadUsd",
-            "type": "factor",
-            "factorId": "broadUsd",
-            "label": "美联储广义美元指数",
-            "source": "美联储 H.10 / FRED",
-            "publishedAt": "2026-12-24T00:00:00Z",
-            "knownAt": "2026-12-28T21:24:12.148Z",
-            "observedChange": "美联储广义美元指数上升"
-          },
-          {
-            "id": "F-sofr",
-            "type": "factor",
-            "factorId": "sofr",
-            "label": "纽约联储 SOFR",
-            "source": "纽约联储",
-            "publishedAt": "2026-12-30T00:00:00Z",
-            "knownAt": "2026-12-31T12:59:32.751Z",
-            "observedChange": "纽约联储 SOFR上升"
-          },
-          {
-            "id": "N-6037dfac09e31ebe",
-            "type": "event",
-            "label": "WSJ Dollar Index Rises 5.50% This Year to 101.20",
-            "summary": "The WSJ Dollar Index rose 0.3%, up for four consecutive trading days.",
-            "source": "WSJ Markets",
-            "publishedAt": "2027-01-01T00:05:00.000Z",
-            "knownAt": "2027-01-01T00:07:41.080Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-98be3a3109b728cb",
-            "type": "event",
-            "label": "加拿大总理卡尼称美国新关税措施“完全毫无道理”",
-            "summary": "加拿大总理马克·卡尼（Mark Carney）在社交平台 X 上发帖称，美国针对加拿大制造的汽车及汽车零部件征收的新关税“完全毫无道理，且直接违反了美国在《美墨加协定》（USMCA...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-31T23:08:50.000Z",
-            "knownAt": "2026-12-31T23:12:05.367Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-d7098f0b7cebb673",
-            "type": "event",
-            "label": "加拿大总理卡尼回应美拟将加汽车及核心零部件关税提至35%：若实施将毫不犹豫采取适当行动",
-            "summary": "针对美国宣布计划将对加拿大汽车及核心零部件的关税提高至35%，加拿大总理马克·卡尼发表声明称：“这些关税举措毫无正当理由，且直接违反了美国在《美墨加协定》（CUSMA）下...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-31T23:07:12.000Z",
-            "knownAt": "2026-12-31T23:12:05.367Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-8c9b1290163b9232",
-            "type": "event",
-            "label": "国际油价31日显著上涨",
-            "summary": "国际油价12月31日显著上涨。 截至当天收盘，纽约商品交易所2月交货的轻质原油期货价格上涨4.51美元，收于每桶80.87美元，涨幅为5...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-31T22:22:00.000Z",
-            "knownAt": "2026-12-31T23:12:05.367Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-469bfc31915d22e7",
-            "type": "event",
-            "label": "Oil Futures Bounce as Trump Said Mulling New Strikes on Iran",
-            "summary": "Oil futures settled sharply higher on reports that President Trump is considering a renewal of strikes against Iran.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-31T20:58:00.000Z",
-            "knownAt": "2026-12-31T21:04:14.346Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-a0bbf008f5eded3c",
-            "type": "event",
-            "label": "The Premium Card War Is Coming With a Steep Price Tag for American Express",
-            "summary": "Card companies have stepped up their courtship of customers willing to pay $500 or more in annual fees.",
-            "source": "WSJ Markets",
-            "publishedAt": "2026-12-25T15:19:00.000Z",
-            "knownAt": "2026-12-25T15:23:49.375Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-0972dffc65a82632",
-            "type": "event",
-            "label": "黄金高点回撤34%、创十三年最惨！但华尔街依然看好：2027年或重返5000美元",
-            "summary": "来源：华尔街见闻 经历了13年来最惨烈的年度抛售后，华尔街仍然看好黄金，预计随着美国货币政策转向宽松，叠加全球央行持续购金及黄金ETF需求回升...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-26T01:19:01.000Z",
-            "knownAt": "2026-12-26T01:35:16.624Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          },
-          {
-            "id": "N-c106ce4edefcd11a",
-            "type": "event",
-            "label": "圣诞节停火两天后 俄罗斯恢复对乌克兰发动袭击",
-            "summary": "乌克兰总理谢尔盖·科列茨基表示，在美国总统唐纳德·特朗普斡旋促成的圣诞节停火持续两天后，俄罗斯恢复袭击，波及乌克兰10个地区。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-27T04:46:47.000Z",
-            "knownAt": "2026-12-27T04:56:55.712Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-ed33368eb94e225e",
-            "type": "event",
-            "label": "Iran&apos;s nuclear activities are &apos;stronger than before,&apos; atomic energy chief says",
-            "summary": "The head of the Atomic Energy Organization of Iran said his country has no plans on allowing in international inspectors.",
-            "source": "CNBC Top News",
-            "publishedAt": "2026-12-27T13:42:06.000Z",
-            "knownAt": "2026-12-27T13:47:07.619Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
-            "id": "N-535c2b767a51df44",
-            "type": "event",
-            "label": "金价将创13年来最大年度跌幅，华尔街预计明年底将回升至4500美元",
-            "summary": "来源：金十期货 据英国《金融时报》周五公布的调查，华尔街分析师对2027年底金价的预测中位数约为每盎司4500美元，较目前的3630美元高出两成多。",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-27T23:12:00.000Z",
-            "knownAt": "2026-12-27T23:17:52.522Z",
-            "conditional": true,
-            "observedChange": "条件或预期报道，未视为已发生事实"
-          }
-        ],
-        "evidenceByFingerprint": {
-          "P-CLOSE": "88ab5097dfa69b7f",
-          "P-RETURN20": "42b799ce7d8ec762",
-          "F-cny": "7bf51e1ba6c10f2f",
-          "F-usd": "cbdc9af08334f8b0",
-          "F-realRates": "ec409c951079839f",
-          "F-risk": "1db3fc6c69b63b92",
-          "F-nominal2y": "93d9c4f1b392f46b",
-          "F-yieldCurve": "aa0665040aca7f70",
-          "F-oil": "a6c3f6f1c281155b",
-          "F-positioning": "1c3a839f23b13d6f",
-          "F-inflation": "12595b0b3f0b1f3d",
-          "F-broadUsd": "065625c551d7eac9",
-          "F-sofr": "59b6c23bc829e719",
-          "N-6037dfac09e31ebe": "df581b9b01aafa1d",
-          "N-98be3a3109b728cb": "48226bd24ce96d52",
-          "N-d7098f0b7cebb673": "6d429d58e7d96e92",
-          "N-8c9b1290163b9232": "38e588be3cb16200",
-          "N-469bfc31915d22e7": "d30c6288cbfa4376",
-          "N-535c2b767a51df44": "131482e6a9d8de50",
-          "N-ed33368eb94e225e": "8b7734a2fb48e79c",
-          "N-c106ce4edefcd11a": "d94b6f1db3701497",
-          "N-0972dffc65a82632": "eeca76b0baef347a",
-          "N-a0bbf008f5eded3c": "be5145098328a7cd"
-        }
-      }
-    },
-    {
-      "schema": 1,
       "key": "afb9369638c62392985a3eee83d5c7a36039b29f512dfc52d066c3038221374d",
       "ids": [
         "N-13e14ab4684646c4",
@@ -3281,35 +2983,35 @@
     },
     {
       "schema": 1,
-      "key": "1a058a7e8bb45ca72fc67463feb1a7b59dfa7401b43029376d83ffb67a2cace4",
+      "key": "510ced01300de9350c032c19022809eaa28bd8184779aa000b96805266b1fe32",
       "ids": [
         "N-0714cb4281d9a3be",
+        "N-0972dffc65a82632",
         "N-0f01898f71cc5339",
-        "N-5bd54a2057e96560",
         "N-8c02322140720aa3",
         "N-93ba52d757c87439",
+        "N-a0bbf008f5eded3c",
         "N-b2a5ad5026d5cbfa",
         "N-cef2868c36e28ebc",
         "N-ee2d644c637ef7a6",
-        "N-f22ded483e8bbff0",
         "N-fbf2d146ecbea8f4"
       ],
       "fingerprints": {
         "N-0714cb4281d9a3be": "3e629e901d210154",
+        "N-0972dffc65a82632": "eeca76b0baef347a",
         "N-0f01898f71cc5339": "2f6914fd48827513",
-        "N-5bd54a2057e96560": "f4eeef9acfc1170c",
         "N-8c02322140720aa3": "245a79b42beb7d36",
         "N-93ba52d757c87439": "871301aa45a22290",
+        "N-a0bbf008f5eded3c": "be5145098328a7cd",
         "N-b2a5ad5026d5cbfa": "21d0c3641d7ae42a",
         "N-cef2868c36e28ebc": "e8f3817b3c3eb875",
         "N-ee2d644c637ef7a6": "861c5bb01487d246",
-        "N-f22ded483e8bbff0": "08881231b7155027",
         "N-fbf2d146ecbea8f4": "b98cb3afa9dc5627"
       },
       "input": {
-        "asOf": "2027-01-01T07:11:04.709Z",
+        "asOf": "2027-01-01T07:21:05.251Z",
         "anchor": "2026-12-31",
-        "inputKey": "7df8180eaef7f29c",
+        "inputKey": "dda11d6b96f19947",
         "evidence": [
           {
             "id": "P-CLOSE",
@@ -3506,17 +3208,6 @@
             "observedChange": "原文报道，不能仅凭标题证实因果"
           },
           {
-            "id": "N-5bd54a2057e96560",
-            "type": "event",
-            "label": "资管大佬称美联储或比预期更早转向 贵金属将迎重大利好",
-            "summary": "Crescat Capital创始人兼首席执行官Kevin Smith最新表示，为应对迫在眉睫的经济衰退威胁，美联储将不得不比市场目前预期的更早改变其鹰派政策路线——这一转变将对贵金属市场...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-25T07:19:46.000Z",
-            "knownAt": "2026-12-25T08:55:51.280Z",
-            "conditional": false,
-            "observedChange": "原文报道，不能仅凭标题证实因果"
-          },
-          {
             "id": "N-ee2d644c637ef7a6",
             "type": "event",
             "label": "韩国关税厅称疑似AI网络攻击致约86万人信息或泄露",
@@ -3539,15 +3230,26 @@
             "observedChange": "原文报道，不能仅凭标题证实因果"
           },
           {
-            "id": "N-f22ded483e8bbff0",
+            "id": "N-a0bbf008f5eded3c",
             "type": "event",
-            "label": "韩国外汇当局与国民年金公团达成协议，将650亿美元外汇互换协议期限延长至2027年底",
-            "summary": "韩国央行在新闻稿中表示，韩国外汇当局（韩国银行及企划财政部）已与国民年金公团（NPS）达成一致，将规模上限为650亿美元的外汇互换（FX...",
-            "source": "新浪财经滚动",
-            "publishedAt": "2026-12-28T05:09:50.000Z",
-            "knownAt": "2026-12-28T05:14:57.010Z",
+            "label": "The Premium Card War Is Coming With a Steep Price Tag for American Express",
+            "summary": "Card companies have stepped up their courtship of customers willing to pay $500 or more in annual fees.",
+            "source": "WSJ Markets",
+            "publishedAt": "2026-12-25T15:19:00.000Z",
+            "knownAt": "2026-12-25T15:23:49.375Z",
             "conditional": false,
             "observedChange": "原文报道，不能仅凭标题证实因果"
+          },
+          {
+            "id": "N-0972dffc65a82632",
+            "type": "event",
+            "label": "黄金高点回撤34%、创十三年最惨！但华尔街依然看好：2027年或重返5000美元",
+            "summary": "来源：华尔街见闻 经历了13年来最惨烈的年度抛售后，华尔街仍然看好黄金，预计随着美国货币政策转向宽松，叠加全球央行持续购金及黄金ETF需求回升...",
+            "source": "新浪财经滚动",
+            "publishedAt": "2026-12-26T01:19:01.000Z",
+            "knownAt": "2026-12-26T01:35:16.624Z",
+            "conditional": true,
+            "observedChange": "条件或预期报道，未视为已发生事实"
           }
         ],
         "evidenceByFingerprint": {
@@ -3569,11 +3271,11 @@
           "N-93ba52d757c87439": "871301aa45a22290",
           "N-0f01898f71cc5339": "2f6914fd48827513",
           "N-0714cb4281d9a3be": "3e629e901d210154",
-          "N-f22ded483e8bbff0": "08881231b7155027",
+          "N-0972dffc65a82632": "eeca76b0baef347a",
+          "N-a0bbf008f5eded3c": "be5145098328a7cd",
           "N-8c02322140720aa3": "245a79b42beb7d36",
           "N-ee2d644c637ef7a6": "861c5bb01487d246",
-          "N-b2a5ad5026d5cbfa": "21d0c3641d7ae42a",
-          "N-5bd54a2057e96560": "f4eeef9acfc1170c"
+          "N-b2a5ad5026d5cbfa": "21d0c3641d7ae42a"
         }
       }
     }
